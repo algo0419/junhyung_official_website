@@ -135,12 +135,6 @@
   $("#oops").addEventListener("close", () => $("#oops .warning").replaceWith(originalWarning.cloneNode(true)));
 
   const email = $("#contact a");
-  $("#guestbook form").addEventListener("submit", event => {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const note = data.get("message").trim() + "\r\n\r\n— " + data.get("author").trim();
-    location.href = email.href + "?subject=" + encodeURIComponent("junhyu.ng guestbook") + "&body=" + encodeURIComponent(note);
-  });
   const copyButton = $("#copy-email");
   if (navigator.clipboard) {
     let cleanup;

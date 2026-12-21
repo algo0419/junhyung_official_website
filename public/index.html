@@ -12,6 +12,7 @@
   <link rel="icon" href="assets/diamond.png">
   <link rel="stylesheet" href="style.css">
   <script src="main.js" defer></script>
+  <script src="guestbook.js" defer></script>
   <script src="jukebox.js" defer></script>
 </head>
 <body id="home">
@@ -203,16 +204,57 @@
   </dialog>
 
   <dialog class="window" id="guestbook" aria-labelledby="guest-title">
-    <h2 class="titlebar" id="guest-title"><img src="assets/book.png" alt="">Sign my Guestbook<button class="win-button close" aria-label="Close">×</button></h2>
-    <form class="dialog-body">
-      <p>This guestbook travels by e-mail. Your note goes to junhyungcho@kaist.ac.kr when you send it from your mail app.</p>
-      <label>Your name <input name="author" maxlength="48" required autocomplete="nickname"></label>
-      <label>Message <textarea name="message" maxlength="480" rows="4" required></textarea></label>
-      <div class="dialog-buttons">
-        <button class="win-button" type="submit">Open mail app</button>
-        <button class="win-button close" type="button">Cancel</button>
+    <h2 class="titlebar" id="guest-title"><img src="assets/book.png" alt="">Guestbook.exe<button class="win-button close" aria-label="Close">×</button></h2>
+    <div class="book-banner inset"><span>★</span> Junhyung’s Guestbook <span>★</span></div>
+    <form id="guest-form" method="post" action="/api/guestbook">
+      <div class="signature">
+        <label>Your name<input name="author" maxlength="32" required autocomplete="nickname"></label>
+        <fieldset class="stamps">
+          <legend>Pick a stamp</legend>
+          <label title="Diamond"><input type="radio" name="stamp" value="diamond" checked><img src="assets/diamond.png" alt="Diamond"></label>
+          <label title="Earth"><input type="radio" name="stamp" value="earth"><img src="assets/earth.png" alt="Earth"></label>
+          <label title="CD"><input type="radio" name="stamp" value="cd"><img src="assets/cd.png" alt="CD"></label>
+          <label title="Atom"><input type="radio" name="stamp" value="atom"><img src="assets/atom.png" alt="Atom"></label>
+          <label title="Computer"><input type="radio" name="stamp" value="computer"><img src="assets/computer.png" alt="Computer"></label>
+          <label title="Hard hat"><input type="radio" name="stamp" value="hat"><img src="assets/hat.png" alt="Hard hat"></label>
+        </fieldset>
+      </div>
+      <label>Message <span id="book-length">0 / 480</span>
+        <textarea name="message" maxlength="480" rows="3" required aria-describedby="public-note" placeholder="Leave a little note..."></textarea>
+      </label>
+      <input name="website" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="book-actions">
+        <small id="public-note">Everyone can read your entry.</small>
+        <button class="win-button" type="submit"><img class="pixel" src="assets/floppy.png" width="20" height="20" alt="">Sign Guestbook</button>
       </div>
     </form>
+    <div class="book-actions book-tools">
+      <strong id="book-total">Guestbook entries</strong>
+      <button class="win-button" id="book-refresh">Refresh</button>
+    </div>
+    <p id="book-status" role="status"></p>
+    <div class="book-paper inset" tabindex="0" role="region" aria-label="Guestbook entries" aria-busy="false">
+      <div id="book-empty" hidden>
+        <img src="assets/book.png" class="pixel" width="52" height="52" alt="">
+        <strong>No signatures yet!</strong>
+        <p>You get the first page.</p>
+      </div>
+      <ol id="book-entries"></ol>
+    </div>
+    <div class="book-actions book-pages" hidden>
+      <button class="win-button" id="book-newer">◄ Newer</button>
+      <span id="book-page"></span>
+      <button class="win-button" id="book-older">Older ►</button>
+    </div>
+    <template id="book-entry">
+      <li>
+        <img class="pixel" width="42" height="42" alt="">
+        <div>
+          <div class="byline"><span></span><strong dir="auto"></strong><time></time></div>
+          <p dir="auto"></p>
+        </div>
+      </li>
+    </template>
   </dialog>
 
   <dialog class="window" id="oops" aria-labelledby="oops-title">

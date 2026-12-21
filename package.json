@@ -1,0 +1,13 @@
+{
+  "name": "junhyung-homepage",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.x" },
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@vercel/blob": "^3.0.0"
+  }
+}
