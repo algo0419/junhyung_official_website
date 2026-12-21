@@ -4,7 +4,7 @@
 
 ## 미리보기
 
-Node.js 24에서 다음 명령으로 서버를 시작하고 [로컬 방명록](http://127.0.0.1:8000/#guestbook)을 엽니다. 미리보기 글은 Git에서 제외한 `.local/guestbook.json`에만 저장됩니다. 운영 데이터와 분리되어 있습니다.
+Node.js 24에서 다음 명령으로 서버를 시작하고 [홈페이지](http://127.0.0.1:8000/)나 [방명록](http://127.0.0.1:8000/guestbook.html)을 엽니다. 미리보기 글은 Git에서 제외한 `.local/guestbook.json`에만 저장됩니다. 운영 데이터와 분리되어 있습니다.
 
 ```sh
 node scripts/dev.js
@@ -18,7 +18,7 @@ node scripts/dev.js
 
 ## 방명록 관리
 
-- `/#guestbook`으로 바로 열 수 있습니다. 이름, 도장, 내용, 글 번호와 작성 시간이 공개됩니다. 운영 글은 비공개 Blob의 `guestbook.json`, 프리뷰 글은 `preview/guestbook.json`에 저장합니다.
+- `/guestbook.html`에서 열 수 있고 예전 `/#guestbook` 링크도 이 페이지로 연결됩니다. 이름, 도장, 내용, 글 번호와 작성 시간이 공개됩니다. 운영 글은 비공개 Blob의 `guestbook.json`, 프리뷰 글은 `preview/guestbook.json`에 저장합니다.
 - 같은 IP에서 1분에 세 건까지 받습니다. 서버는 원본 IP를 글에 기록하지 않습니다. 요청 제한에 사용하는 해시와 시각은 공개하지 않으며, 다음 저장 때 1분이 지난 기록을 정리합니다.
 - 작은 개인 홈페이지에 맞춰 방명록 전체를 한 파일로 읽고 버전을 확인해 갱신합니다. 동시 등록 시 최신 데이터를 다시 읽습니다. 이미지와 HTML은 글에 삽입할 수 없습니다.
 - 운영 글을 삭제하려면 프로젝트에 연결된 Vercel CLI와 설치된 의존성(`pnpm install`)이 필요합니다. 아래 명령의 `42`를 삭제할 글 번호로 바꾸고, 표시된 내용을 확인한 뒤 번호를 다시 입력합니다. 삭제한 글은 되돌릴 수 없습니다.
@@ -27,13 +27,15 @@ node scripts/dev.js
 vercel env run -e production -- node scripts/remove-entry.js 42
 ```
 
-API 테스트는 `node --test`로 실행합니다. 테스트에는 실제 저장소가 필요 없습니다.
+방명록 API와 정적 페이지의 링크, 파일 경로, 순환 탐색 테스트는 `node --test`로 실행합니다. 테스트에는 실제 저장소가 필요 없습니다.
 
 ## 홈페이지 사용법
 
 - 양옆의 다이아몬드나 **Fire photon!** 을 누르면 검출 횟수가 늘어납니다. 카운터는 브라우저의 로컬 저장소에 기록됩니다.
-- 픽셀 컴퓨터를 클릭하면 빛의 궤적을 그린 작품 세 점을 볼 수 있습니다. 화살표 키로 넘기거나 Esc로 창을 닫을 수 있습니다.
-- 주크박스는 재생 버튼을 누를 때 브라우저에서 세 곡의 연주음을 합성합니다.
+- 방 그림에서 스마일, 창문, 프리즘 포스터, 레코드, 책장, 모니터, 공책, 베이스를 누르면 해당 페이지로 갑니다. 그림 대신 **Site Map**에서 전체 목록을 볼 수 있습니다.
+- 하단의 **Prev**와 **Next**는 모든 페이지를 순서대로 돌고 **Random**은 다른 페이지를 무작위로 고릅니다. 새 페이지를 추가할 때는 앞뒤 페이지의 링크와 `map.html`, `common.js`의 목록도 함께 수정합니다.
+- 모니터를 클릭하면 빛의 궤적을 그린 작품 세 점을 볼 수 있습니다. 작품별 페이지에서는 좌우 화살표 키로 그림을 넘깁니다.
+- 음악실에서 주크박스의 세 곡을 듣거나 베이스 줄을 클릭해 연주합니다. 키보드의 E, A, D, G 키로도 소리가 납니다.
 - **Sign my Guestbook!** 에서 닉네임과 도장을 고르고 글을 남깁니다. 다른 방문자의 글은 최신순으로 5개씩 표시됩니다. **Refresh**로 새 글을 확인합니다.
 - 전광판 오른쪽 버튼으로 애니메이션을 끄거나 켭니다. 운영체제에서 동작 줄이기를 설정했다면 정지된 상태로 시작합니다.
 
@@ -41,12 +43,20 @@ API 테스트는 `node --test`로 실행합니다. 테스트에는 실제 저장
 
 | 파일 | 내용 |
 | --- | --- |
-| [public/index.html](public/index.html) | 연구 프로젝트, 글 목록, 소개, 연락처와 메뉴 |
+| [public/index.html](public/index.html) | 대문, 그림 지도, 메뉴와 연구 바로가기 |
+| [public/map.html](public/map.html) | 개별 HTML 문서의 전체 목록 |
 | [public/style.css](public/style.css) | 별 배경, 윈도우 스타일, 모바일 레이아웃 |
-| [public/main.js](public/main.js) | 광자 카운터, 시계, 화면 보호기, 팝업과 애니메이션 제어 |
+| [public/pages.css](public/pages.css) | 연구실, 글 목록, 음악실 등 각 페이지의 테마 |
+| [public/main.js](public/main.js) | 광자 카운터, 시계, 그림 지도, 기존 주소 연결 |
+| [public/common.js](public/common.js) | 무작위 이동, 갤러리 키보드 탐색, 메일 주소 복사, 애니메이션 제어 |
 | [public/guestbook.js](public/guestbook.js) | 방명록 작성, 도장 선택, 페이지 이동 |
 | [api/guestbook.js](api/guestbook.js)와 [lib](lib) | 방명록 API, 입력 검사와 저장 처리 |
 | [public/jukebox.js](public/jukebox.js) | Web Audio 기반 주크박스의 악보와 재생 동작 |
-| [public/assets](public/assets) | 워드아트, 회전하는 다이아몬드, 픽셀 아이콘과 일러스트 |
+| [public/assets](public/assets) | 도트 글자, 방 그림, 88×31 배너, 다이아몬드, 픽셀 아이콘과 일러스트 |
 
-연구 그림은 홈페이지를 위해 그린 일러스트입니다. PhOracle의 코드와 데이터는 [프로젝트 저장소](https://github.com/algo0419/PhOracle-ICLR2027)에 있습니다.
+## 참고한 사이트와 자료
+
+- [Space Jam 1996](https://www.spacejam.com/1996/)의 그림 지도와 [텍스트 목차](https://www.spacejam.com/1996/cmp/sitemap.html), [초기 웹](https://www.w3.org/History/19921103-hypertext/hypertext/WWW/TheProject.html)의 문장 속 링크를 참고했습니다.
+- [Wortelus](https://wortelus.eu/)의 방명록 초대, [Noah’s Site](https://noahs.site/)의 물결, [Clifford Pickover](https://sprott.physics.wisc.edu/pickover/home.htm)와 [Murderous Maths](https://www.murderousmaths.co.uk/)의 탐색형 실험을 참고했습니다.
+- [assets/mosaic](public/assets/mosaic)의 GIF는 Kevin Hughes 등이 만든 [Mosaic 및 Apache의 퍼블릭 도메인 아이콘](https://github.com/apache/httpd/blob/trunk/docs/icons/README)입니다.
+- PhOracle 상세 페이지의 그림은 [프로젝트 공식 저장소의 Fig. 1](https://github.com/algo0419/PhOracle-ICLR2027/blob/main/assets/phoracle-overview.png)입니다. 연구 목록의 그림은 홈페이지용 일러스트이며 SiV 조절기는 개념을 설명하는 모의 예제입니다.

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Music ★ Junhyung Cho</title>
+  <link rel="icon" href="assets/music.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pages.css">
+  <script src="common.js" defer></script>
+  <script src="jukebox.js" defer></script>
+</head>
+<body class="inside music">
+  <div class="sheet">
+    <nav class="path" aria-label="Location">
+      <a href="index.html"><img class="pixel" src="assets/home.png" width="22" height="22" alt=""> Home</a>
+      » Music
+      <button id="motion" class="win-button" title="Pause animations" aria-label="Pause animations" hidden>Ⅱ</button>
+    </nav>
+    <main>
+      <h1><img class="pixel" src="assets/music.png" alt=""> Music Room <img class="pixel" src="assets/music.png" alt=""></h1>
+      <div class="stereo-shelf">
+      <section class="window" id="jukebox">
+        <h2 class="titlebar">
+          <img src="assets/cd.png" alt="">Jukebox
+        </h2>
+        <div class="panel" id="player">
+          <div class="stereo inset">
+            <div class="display">
+              <img class="pixel" src="assets/cd.png" alt="" width="43" height="43">
+              <div>
+                <div id="elapsed">00:00</div>
+                <div class="equalizer" aria-hidden="true"></div>
+              </div>
+            </div>
+            <div id="track" aria-live="polite">01. 737 nm</div>
+          </div>
+          <div class="transport">
+            <button id="previous" class="win-button" title="Previous track" aria-label="Previous track"><i></i></button>
+            <button id="play" class="win-button" title="Play" aria-label="Play"><i></i></button>
+            <button id="stop" class="win-button" title="Stop" aria-label="Stop"><i></i></button>
+            <button id="next" class="win-button" title="Next track" aria-label="Next track"><i></i></button>
+          </div>
+          <label class="volume"><img class="pixel" src="assets/music.png" alt="Volume" width="19" height="19"><input id="volume" type="range" min="0" max="100" value="40" aria-label="Volume"></label>
+        </div>
+      </section>
+        <div class="tracklist">
+          <h2>Side A</h2>
+          <ol>
+            <li><button data-song="0" hidden>► 737 nm</button> <small>104 BPM</small></li>
+            <li><button data-song="1" hidden>► Bass.exe</button> <small>119 BPM</small></li>
+            <li><button data-song="2" hidden>► Night Bus</button> <small>81 BPM</small></li>
+          </ol>
+          <p>Three short loops. Your browser plays every note.</p>
+        </div>
+      </div>
+      <section id="bass">
+        <h2>Borrow my bass!</h2>
+        <p>Click a string or press its letter on the keyboard. Play along with the jukebox if you like.</p>
+        <div class="strings">
+          <button data-note="G" aria-label="Play G string"><kbd>G</kbd><i style="height:2px"></i></button>
+          <button data-note="D" aria-label="Play D string"><kbd>D</kbd><i style="height:3px"></i></button>
+          <button data-note="A" aria-label="Play A string"><kbd>A</kbd><i style="height:4px"></i></button>
+          <button data-note="E" aria-label="Play E string"><kbd>E</kbd><i style="height:5px"></i></button>
+        </div>
+        <p class="aside-note">The title of track 1 is a clue. <a href="siv.html">Where did 737 come from?</a></p>
+      </section>
+      <script src="bass.js" defer></script>
+    </main>
+    <nav class="ring" aria-label="Junhyung’s site tour">
+      <a href="writing.html" rel="prev">« Prev</a>
+      <a href="index.html"><img class="pixel" src="assets/home.png" width="20" height="20" alt="">Home</a>
+      <a href="map.html">Site Map</a>
+      <a href="map.html" data-random hidden>Random</a>
+      <a href="gallery.html" rel="next">Next »</a>
+    </nav>
+  </div>
+</body>
+</html>

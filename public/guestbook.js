@@ -1,7 +1,6 @@
 (() => {
-  const dialog = document.getElementById("guestbook");
-  const $ = selector => dialog.querySelector(selector);
-  const opener = document.querySelector('[data-open="guestbook"]');
+  const book = document.getElementById("guestbook");
+  const $ = selector => book.querySelector(selector);
   const form = $("#guest-form");
   const list = $("#book-entries");
   const paper = $(".book-paper");
@@ -104,14 +103,6 @@
   refresh.addEventListener("click", () => load());
   newer.addEventListener("click", () => load(pages.slice(0, -1)));
   older.addEventListener("click", () => load([...pages, list.lastElementChild.dataset.id]));
-  opener.addEventListener("click", () => load());
-
-  function openFromLink() {
-    if (location.hash === "#guestbook" && !dialog.open) opener.click();
-  }
-  window.addEventListener("hashchange", openFromLink);
-  dialog.addEventListener("close", () => {
-    if (location.hash === "#guestbook") window.history.replaceState(null, "", location.pathname + location.search);
-  });
-  openFromLink();
+  load();
+  window.addEventListener("pageshow", event => { if (event.persisted) load(); });
 })();

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Me ★ Junhyung Cho</title>
+  <link rel="icon" href="assets/about.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pages.css">
+  <script src="common.js" defer></script>
+</head>
+<body class="inside about">
+  <div class="sheet">
+    <nav class="path" aria-label="Location">
+      <a href="index.html"><img class="pixel" src="assets/home.png" width="22" height="22" alt=""> Home</a>
+      » About Me
+    </nav>
+    <main>
+      <h1>Meet the Webmaster!</h1>
+      <div class="id-card">
+        <div class="id-picture">
+          <img class="pixel" src="assets/about.png" alt="A yellow smiley face" width="100" height="100">
+          <small>Actual size</small>
+        </div>
+        <dl>
+          <dt>Name</dt><dd>Junhyung Cho</dd>
+          <dt>Location</dt><dd>Daejeon, South Korea</dd>
+          <dt>School</dt><dd><a href="https://www.kaist.ac.kr/en/">KAIST</a></dd>
+          <dt>Major</dt><dd>Electrical engineering</dd>
+          <dt>GitHub</dt><dd><a href="https://github.com/algo0419">algo0419</a></dd>
+        </dl>
+      </div>
+      <h2>What do I do?</h2>
+      <p>I like working backwards. Say I know how I want light to travel through a chip. What shape should I give the chip? That’s the idea behind <a href="research.html">inverse design</a>.</p>
+      <p>When I put down the circuits, I pick up the <a href="music.html#bass">bass</a>. I also <a href="writing.html">write in Korean</a> about books, jokes and the odd things words do.</p>
+      <h2>Drop me a line</h2>
+      <div id="contact">
+        <img src="assets/mail.png" alt="E-mail" width="30" height="30">
+        <a href="mailto:junhyungcho@kaist.ac.kr">junhyungcho@kaist.ac.kr</a>
+        <button class="win-button" id="copy-email" hidden>Copy</button>
+        <span role="status" id="copy-status"></span>
+      </div>
+      <aside class="invite window" aria-label="Guestbook invitation">
+        <h2 class="titlebar"><img src="assets/book.png" alt="">Guestbook.exe</h2>
+        <p><img class="pixel" src="assets/book.png" width="40" height="40" alt="">Would you like to sign my guestbook?</p>
+        <div>
+          <a class="win-button" href="guestbook.html">Yes</a>
+          <button class="win-button" id="decline" hidden>Not now</button>
+        </div>
+      </aside>
+    </main>
+    <nav class="ring" aria-label="Junhyung’s site tour">
+      <a href="index.html" rel="prev">« Prev</a>
+      <a href="index.html"><img class="pixel" src="assets/home.png" width="20" height="20" alt="">Home</a>
+      <a href="map.html">Site Map</a>
+      <a href="map.html" data-random hidden>Random</a>
+      <a href="research.html" rel="next">Next »</a>
+    </nav>
+  </div>
+</body>
+</html>

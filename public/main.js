@@ -30,25 +30,6 @@
     ticker.append(copy);
   });
   ticker.classList.add("scrolling");
-  const motion = $("#motion");
-  const preference = matchMedia("(prefers-reduced-motion: reduce)");
-  const animations = Array.from(all("[data-gif]"), img => ({ img, still: img.getAttribute("src") }));
-  function setPaused(paused) {
-    document.body.classList.toggle("paused", paused);
-    animations.forEach(({img, still}) => { img.src = paused ? still : img.dataset.gif; });
-    motion.textContent = paused ? "▶" : "Ⅱ";
-    motion.title = paused ? "Play animations" : "Pause animations";
-    motion.setAttribute("aria-label", motion.title);
-  }
-  setPaused(preference.matches || read("junhyung:paused") === "yes");
-  motion.hidden = false;
-  motion.addEventListener("click", () => {
-    const paused = !document.body.classList.contains("paused");
-    setPaused(paused);
-    save("junhyung:paused", paused ? "yes" : "no");
-  });
-  preference.addEventListener("change", () => setPaused(preference.matches));
-
   all(".collapse").forEach(button => {
     const section = document.getElementById(button.getAttribute("aria-controls"));
     const name = button.getAttribute("aria-label").replace("Minimize ", "");
@@ -105,26 +86,10 @@
   }
   all("[data-fire]").forEach(button => button.addEventListener("click", fire));
 
-  const gallery = ["Interference", "Harmonics", "Trefoil"];
-  let index = 0;
-  function showArt(step) {
-    index = (index + step + gallery.length) % gallery.length;
-    $("#artwork").src = "assets/" + gallery[index].toLowerCase() + ".webp";
-    $("#artwork").alt = gallery[index] + " – a study in light";
-    $("#caption").textContent = (index + 1) + " / " + gallery.length + " • " + gallery[index];
-  }
-  $("#prev-art").addEventListener("click", () => showArt(-1));
-  $("#next-art").addEventListener("click", () => showArt(1));
-  $("#screensaver").addEventListener("keydown", event => {
-    if (event.key === "ArrowLeft") showArt(-1);
-    if (event.key === "ArrowRight") showArt(1);
-  });
-
   all("[data-open]").forEach(button => {
     button.hidden = false;
     button.addEventListener("click", () => {
       const dialog = document.getElementById(button.dataset.open);
-      if (dialog.id === "screensaver") showArt(0);
       dialog.showModal();
     });
   });
@@ -134,20 +99,26 @@
   const originalWarning = $("#oops .warning").cloneNode(true);
   $("#oops").addEventListener("close", () => $("#oops .warning").replaceWith(originalWarning.cloneNode(true)));
 
-  const email = $("#contact a");
-  const copyButton = $("#copy-email");
-  if (navigator.clipboard) {
-    let cleanup;
-    copyButton.hidden = false;
-    copyButton.addEventListener("click", async () => {
-      clearTimeout(cleanup);
-      try {
-        await navigator.clipboard.writeText(email.textContent);
-        $("#copy-status").textContent = "Copied!";
-      } catch {
-        $("#copy-status").textContent = "Select the address to copy it.";
-      }
-      cleanup = setTimeout(() => { $("#copy-status").textContent = ""; }, 2200);
-    });
+  const hint = $("#hint");
+  const prompt = hint.textContent;
+  all(".spot").forEach(link => {
+    function point() { hint.textContent = "» " + link.dataset.label + " «"; }
+    function clear() { hint.textContent = prompt; }
+    link.addEventListener("mouseenter", point);
+    link.addEventListener("focus", point);
+    link.addEventListener("mouseleave", clear);
+    link.addEventListener("blur", clear);
+  });
+
+  // Preserve old links to sections which now live on their own pages.
+  function oldLink() {
+    const pages = {
+      "#guestbook": "guestbook.html", "#projects": "research.html",
+      "#writing": "writing.html", "#about": "about.html", "#contact": "about.html#contact",
+      "#jukebox": "music.html", "#screensaver": "gallery.html"
+    };
+    if (pages[location.hash]) location.replace(pages[location.hash]);
   }
+  window.addEventListener("hashchange", oldLink);
+  oldLink();
 })();

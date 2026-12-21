@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SiV tuning ★ Junhyung Cho</title>
+  <link rel="icon" href="assets/diamond.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pages.css">
+  <script src="common.js" defer></script>
+  <script src="spectrum.js" defer></script>
+</head>
+<body class="inside siv">
+  <div class="sheet">
+    <nav class="path" aria-label="Location">
+      <a href="index.html"><img class="pixel" src="assets/home.png" width="22" height="22" alt=""> Home</a>
+      » <a href="research.html">Research</a> » SiV tuning
+      <button id="motion" class="win-button" title="Pause animations" aria-label="Pause animations" hidden>Ⅱ</button>
+    </nav>
+    <main>
+      <h1><img src="assets/diamond.png" data-gif="assets/diamond.gif" alt=""> SiV tuning <img src="assets/diamond.png" data-gif="assets/diamond.gif" alt=""></h1>
+      <h2>Why does the homepage say 737&nbsp;nm?</h2>
+      <p>It’s a wavelength of light emitted by a <a href="https://www.nature.com/articles/ncomms5739">silicon-vacancy center</a> in diamond. Two of these tiny light sources can have slightly different optical transition frequencies. I’m interested in how to tune them into agreement.</p>
+      <section class="scope window" aria-labelledby="scope-title">
+        <h2 class="titlebar" id="scope-title"><img src="assets/bolt.png" alt="">Spectrum.exe</h2>
+        <div class="scope-screen inset">
+          <svg viewBox="0 0 360 96" role="img" aria-label="A fixed green line and a movable pink line on a frequency axis">
+            <path fill="none" stroke="#8eff38" stroke-width="3" d="M4 86 H148 Q175 86 178 25 Q180 -1 182 25 Q185 86 212 86 H356"/>
+            <path id="signal" transform="translate(-90 0)" fill="none" stroke="#ff68ca" stroke-width="2" d="M-120 86 H148 Q175 86 178 25 Q180 -1 182 25 Q185 86 212 86 H480"/>
+          </svg>
+          <output id="offset" for="tune">−30 GHz</output>
+        </div>
+        <label for="tune">Move the pink peak onto the green one.</label>
+        <div class="dial"><span>−40</span><input id="tune" type="range" min="-40" max="40" value="-30" step="1"><span>+40</span></div>
+        <small>Illustration with simulated frequency offsets</small>
+      </section>
+      <p>I can also think of this as <a href="music.html#bass">tuning two strings</a> until they play the same note.</p>
+      <p class="aside-note">More reading &nbsp; [ <a href="https://arxiv.org/abs/1801.09833">Strain tuning in diamond</a> ] &nbsp; [ <a href="phoracle.html">PhOracle</a> ]</p>
+    </main>
+    <nav class="ring" aria-label="Junhyung’s site tour">
+      <a href="phoracle.html" rel="prev">« Prev</a>
+      <a href="index.html"><img class="pixel" src="assets/home.png" width="20" height="20" alt="">Home</a>
+      <a href="map.html">Site Map</a>
+      <a href="map.html" data-random hidden>Random</a>
+      <a href="writing.html" rel="next">Next »</a>
+    </nav>
+  </div>
+</body>
+</html>

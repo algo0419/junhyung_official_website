@@ -123,8 +123,13 @@
     bar.style.animationDelay = -Math.random() + "s";
     document.querySelector(".equalizer").append(bar);
   }
-  document.querySelector('a[href="#jukebox"]').addEventListener("click", () => {
-    if (player.hidden) document.querySelector("#jukebox .collapse").click();
+  document.querySelectorAll("[data-song]").forEach(button => {
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      stop();
+      current = Number(button.dataset.song);
+      start();
+    });
   });
   window.addEventListener("pagehide", () => stop());
 })();
