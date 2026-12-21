@@ -11,8 +11,8 @@
   }
 
   const tour = [
-    "index", "about", "research", "phoracle", "siv", "writing", "music", "gallery",
-    "interference", "harmonics", "trefoil", "links", "guestbook", "secret", "map"
+    "index", "about", "research", "phoracle", "siv", "writing",
+    "music", "links", "guestbook", "secret", "map"
   ];
   const file = location.pathname.split("/").pop() || "index.html";
   const choices = tour.map(name => name + ".html").filter(name => name !== file);
@@ -24,14 +24,6 @@
   }
   shuffle();
   window.addEventListener("pageshow", event => { if (event.persisted) shuffle(); });
-
-  if ($(".viewer")) {
-    document.addEventListener("keydown", event => {
-      if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
-      if (event.key === "ArrowLeft") $(".viewer [rel=prev]").click();
-      if (event.key === "ArrowRight") $(".viewer [rel=next]").click();
-    });
-  }
 
   if ($("#decline")) {
     $("#decline").hidden = false;

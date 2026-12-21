@@ -1,4 +1,4 @@
-/* junhyu.ng • best viewed at 737 nm */
+/* junhyu.ng */
 :root {
   --gray: #c4c4c4;
   --lemon: #fffb43;
@@ -329,9 +329,6 @@ footer { text-align: center; font: 14px var(--ui); color: #c9c8f5; margin-top: 2
   border: 2px outset #c8c8c8; color: #fff; text-shadow: 1px 1px black;
   font: bold 10px/1 Arial,sans-serif;
 }
-.wavelength { background: linear-gradient(105deg,#0c004b,#4537b7); flex-direction: column; padding-left: 24px; font-size: 8px; }
-.wavelength img { position: absolute; left: 0; width: 26px; }
-.wavelength b { color: #ffff47; font-size: 13px; }
 .html { background: #000; font-size: 13px; gap: 3px; }
 .html b { color: red; font-size: 20px; }
 .bass { background: repeating-linear-gradient(#36273b 0 2px,#151522 2px 4px); color: #67ffa1; font: bold 12px/.97 var(--mono); }

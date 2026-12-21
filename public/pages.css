@@ -20,8 +20,7 @@
 .inside main > h2, .inside #bass > h2, .tracklist h2 { font: bold italic 27px/1.25 "Times New Roman", serif; margin: 22px 0 7px; }
 .inside main > p + p { margin-top: 12px; }
 .inside .lede, .aside-note { text-align: center; }
-.inside main > p.aside-note, .inside #bass .aside-note { border-top: 2px groove silver; padding-top: 15px; margin-top: 27px; font-size: 17px; }
-.aside-note img { display: inline; vertical-align: middle; }
+.inside main > p.aside-note { border-top: 2px groove silver; padding-top: 15px; margin-top: 27px; font-size: 17px; }
 .inside main a:not(.win-button):visited { color: #f4a4ff; }
 .inside main a:not(.win-button):hover { color: var(--lemon); }
 
@@ -128,24 +127,7 @@
 }
 @keyframes twang { from { transform: translateY(3px); } to { transform: translateY(-3px); } }
 
-/* Screensavers, links and the directory */
-.gallery .sheet { width: min(890px,94%); }
-.gallery main, .picture main { background: #000; }
-.contact-sheet {
-  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 13px;
-  padding: 27px 0; margin: 28px 0 0; text-align: center;
-  background: repeating-linear-gradient(to right, #777 0 12px,transparent 12px 21px) center top/100% 9px no-repeat,
-    repeating-linear-gradient(to right, #777 0 12px,transparent 12px 21px) center bottom/100% 9px no-repeat;
-}
-.contact-sheet img { border: 3px ridge silver; margin-bottom: 7px; }
-.contact-sheet a { position: relative; }
-.contact-sheet canvas { pointer-events: none; position: absolute; inset: 3px auto auto 3px; width: calc(100% - 6px); }
-.contact-sheet a:hover img { border-color: yellow; }
-.inside.picture main { padding: 11px; }
-.viewer h1 { color: #ffff8b; text-align: center; font-size: 30px; margin: 5px 0 15px; }
-.full-image img { margin: 0 auto; width: min(100%,60vh); border: 2px ridge #adaab9; }
-.viewer nav { display: flex; justify-content: space-evenly; flex-wrap: wrap; margin-top: 10px; font-size: 17px; }
-.picture main > p.aside-note { margin: 13px auto 5px; padding-top: 8px; }
+/* Links and the directory */
 .links { background: #ebedff radial-gradient(#b5c1fa 1px,transparent 1.5px) 0 0/5px 5px; }
 .links main { background: #fff; border: 3px double navy; }
 .links main > h1:not(.titlebar) { color: #b50000; font-family: Georgia,serif; text-shadow: 2px 2px #ffdb30; }
@@ -196,9 +178,6 @@
   .writing main > h2 { font-size: 19px; line-height: 32px; }
   .inside.writing main { background-position: -17px 0,0 0; padding: 26px 12px 22px 31px; }
   .writing ol { padding-left: 25px; }
-  .contact-sheet { grid-template-columns: 1fr; width: 90%; margin: 24px auto 0; gap: 23px; }
-  .contact-sheet img { width: 100%; }
-  .viewer nav { font-size: 15px; justify-content: space-between; }
   .map main > h1:not(.titlebar) { font-size: 27px; }
   .map table { font-size: clamp(12px,3.2vw,15px); }
   .map td img { margin-right: 4px; }

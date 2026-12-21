@@ -2,7 +2,7 @@
   // Three original loops. Each group of eight steps is one bar of eighth notes.
   const tracks = [
     {
-      title: "737 nm", bpm: 104, bass: [38, 43, 36, 41, 38, 43, 36, 33],
+      title: "Dial-Up", bpm: 104, bass: [38, 43, 36, 41, 38, 43, 36, 33],
       melody: [
         [69, 0, 72, 76, 0, 72, 69, 67], [71, 0, 0, 69, 67, 0, 64, 62],
         [64, 67, 0, 71, 0, 72, 0, 67], [69, 0, 67, 0, 64, 0, 0, 0],

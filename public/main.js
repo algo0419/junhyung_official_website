@@ -115,7 +115,7 @@
     const pages = {
       "#guestbook": "guestbook.html", "#projects": "research.html",
       "#writing": "writing.html", "#about": "about.html", "#contact": "about.html#contact",
-      "#jukebox": "music.html", "#screensaver": "gallery.html"
+      "#jukebox": "music.html"
     };
     if (pages[location.hash]) location.replace(pages[location.hash]);
   }

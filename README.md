@@ -34,7 +34,7 @@ vercel env run -e production -- node scripts/remove-entry.js 42
 - 양옆의 다이아몬드나 **Fire photon!** 을 누르면 검출 횟수가 늘어납니다. 카운터는 브라우저의 로컬 저장소에 기록됩니다.
 - 방 그림에서 스마일, 창문, 프리즘 포스터, 레코드, 책장, 모니터, 공책, 베이스를 누르면 해당 페이지로 갑니다. 그림 대신 **Site Map**에서 전체 목록을 볼 수 있습니다.
 - 하단의 **Prev**와 **Next**는 모든 페이지를 순서대로 돌고 **Random**은 다른 페이지를 무작위로 고릅니다. 새 페이지를 추가할 때는 앞뒤 페이지의 링크와 `map.html`, `common.js`의 목록도 함께 수정합니다.
-- 모니터를 클릭하면 빛의 궤적을 그린 작품 세 점을 볼 수 있습니다. 작품별 페이지에서는 좌우 화살표 키로 그림을 넘깁니다.
+- 모니터를 클릭하면 디렉터리 형식의 사이트맵이 열립니다.
 - 음악실에서 주크박스의 세 곡을 듣거나 베이스 줄을 클릭해 연주합니다. 키보드의 E, A, D, G 키로도 소리가 납니다.
 - **Sign my Guestbook!** 에서 닉네임과 도장을 고르고 글을 남깁니다. 다른 방문자의 글은 최신순으로 5개씩 표시됩니다. **Refresh**로 새 글을 확인합니다.
 - 전광판 오른쪽 버튼으로 애니메이션을 끄거나 켭니다. 운영체제에서 동작 줄이기를 설정했다면 정지된 상태로 시작합니다.
@@ -48,7 +48,7 @@ vercel env run -e production -- node scripts/remove-entry.js 42
 | [public/style.css](public/style.css) | 별 배경, 윈도우 스타일, 모바일 레이아웃 |
 | [public/pages.css](public/pages.css) | 연구실, 글 목록, 음악실 등 각 페이지의 테마 |
 | [public/main.js](public/main.js) | 광자 카운터, 시계, 그림 지도, 기존 주소 연결 |
-| [public/common.js](public/common.js) | 무작위 이동, 갤러리 키보드 탐색, 메일 주소 복사, 애니메이션 제어 |
+| [public/common.js](public/common.js) | 무작위 이동, 메일 주소 복사, 애니메이션 제어 |
 | [public/guestbook.js](public/guestbook.js) | 방명록 작성, 도장 선택, 페이지 이동 |
 | [api/guestbook.js](api/guestbook.js)와 [lib](lib) | 방명록 API, 입력 검사와 저장 처리 |
 | [public/jukebox.js](public/jukebox.js) | Web Audio 기반 주크박스의 악보와 재생 동작 |
@@ -57,6 +57,6 @@ vercel env run -e production -- node scripts/remove-entry.js 42
 ## 참고한 사이트와 자료
 
 - [Space Jam 1996](https://www.spacejam.com/1996/)의 그림 지도와 [텍스트 목차](https://www.spacejam.com/1996/cmp/sitemap.html), [초기 웹](https://www.w3.org/History/19921103-hypertext/hypertext/WWW/TheProject.html)의 문장 속 링크를 참고했습니다.
-- [Wortelus](https://wortelus.eu/)의 방명록 초대, [Noah’s Site](https://noahs.site/)의 물결, [Clifford Pickover](https://sprott.physics.wisc.edu/pickover/home.htm)와 [Murderous Maths](https://www.murderousmaths.co.uk/)의 탐색형 실험을 참고했습니다.
+- [Wortelus](https://wortelus.eu/)의 방명록 초대, [Clifford Pickover](https://sprott.physics.wisc.edu/pickover/home.htm)와 [Murderous Maths](https://www.murderousmaths.co.uk/)의 탐색형 실험을 참고했습니다.
 - [assets/mosaic](public/assets/mosaic)의 GIF는 Kevin Hughes 등이 만든 [Mosaic 및 Apache의 퍼블릭 도메인 아이콘](https://github.com/apache/httpd/blob/trunk/docs/icons/README)입니다.
 - PhOracle 상세 페이지의 그림은 [프로젝트 공식 저장소의 Fig. 1](https://github.com/algo0419/PhOracle-ICLR2027/blob/main/assets/phoracle-overview.png)입니다. 연구 목록의 그림은 홈페이지용 일러스트이며 SiV 조절기는 개념을 설명하는 모의 예제입니다.
