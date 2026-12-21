@@ -1,6 +1,6 @@
 # Junhyung Cho
 
-광회로 설계와 머신러닝 프로젝트, 글, 자기소개를 모은 영문 개인 홈페이지입니다. HTML, CSS, JavaScript로 구성되어 있으며 패키지 설치나 빌드가 필요 없습니다.
+PhOracle과 SiV tuning 프로젝트, 글, 자기소개를 모은 영문 개인 홈페이지입니다. HTML, CSS, JavaScript로 구성되어 있으며 패키지 설치나 빌드가 필요 없습니다.
 
 ## 로컬 미리보기
 
@@ -25,6 +25,7 @@ Vercel에서 이 GitHub 저장소를 가져옵니다. 프로젝트 루트는 저
 
 ## 자료
 
-- 소개, 공연 사진과 블로그 글 목록은 [기존 개인 홈페이지](https://github.com/algo0419/my_first_homepage)를 바탕으로 구성했습니다.
+- 소개와 블로그 글 목록은 기존 개인 홈페이지를 바탕으로 구성했습니다.
+- PhOracle 소개와 코드 링크는 [프로젝트 저장소](https://github.com/algo0419/PhOracle-ICLR2027)를 참고했습니다.
 - 빛의 궤적과 프로젝트 이미지는 이 페이지를 위해 수식으로 그린 일러스트입니다.
 - [Geist](https://github.com/vercel/geist-font)는 [SIL Open Font License 1.1](public/assets/Geist-OFL.txt)로 제공됩니다.
