@@ -35,6 +35,7 @@ vercel env run -e production -- node scripts/remove-entry.js 42
 - 방 그림에서 스마일, 창문, 프리즘 포스터, 레코드, 책장, 모니터, 공책, 베이스를 누르면 해당 페이지로 갑니다. 그림 대신 **Site Map**에서 전체 목록을 볼 수 있습니다.
 - 하단의 **Prev**와 **Next**는 모든 페이지를 순서대로 돌고 **Random**은 다른 페이지를 무작위로 고릅니다. 새 페이지를 추가할 때는 앞뒤 페이지의 링크와 `map.html`, `common.js`의 목록도 함께 수정합니다.
 - 모니터를 클릭하면 디렉터리 형식의 사이트맵이 열립니다.
+- 책장을 누르면 [Stay Tune](public/writing.html) 목차가 열립니다. 세 장의 삽화와 각 문장의 링크로 글을 찾아갈 수 있습니다. 발췌문 아래에서 한국어 원문을 펼치거나 제목을 눌러 네이버 블로그에서 전문을 읽을 수 있습니다.
 - 음악실에서 주크박스의 세 곡을 듣거나 베이스 줄을 클릭해 연주합니다. 키보드의 E, A, D, G 키로도 소리가 납니다.
 - **Sign my Guestbook!** 에서 닉네임과 도장을 고르고 글을 남깁니다. 다른 방문자의 글은 최신순으로 5개씩 표시됩니다. **Refresh**로 새 글을 확인합니다.
 - 전광판 오른쪽 버튼으로 애니메이션을 끄거나 켭니다. 운영체제에서 동작 줄이기를 설정했다면 정지된 상태로 시작합니다.
@@ -47,6 +48,8 @@ vercel env run -e production -- node scripts/remove-entry.js 42
 | [public/map.html](public/map.html) | 개별 HTML 문서의 전체 목록 |
 | [public/style.css](public/style.css) | 별 배경, 윈도우 스타일, 모바일 레이아웃 |
 | [public/pages.css](public/pages.css) | 연구실, 글 목록, 음악실 등 각 페이지의 테마 |
+| [public/writing.html](public/writing.html)과 [public/stay-tune.css](public/stay-tune.css) | Stay Tune 목차와 발췌 페이지의 서식 |
+| [The Fourth Floor](public/fourth-floor.html), [A Paper Boat](public/paper-boat.html), [Helsinki](public/helsinki.html) | 영어 번역, 한국어 발췌문과 네이버 원문 링크 |
 | [public/main.js](public/main.js) | 광자 카운터, 시계, 그림 지도, 기존 주소 연결 |
 | [public/common.js](public/common.js) | 무작위 이동, 메일 주소 복사, 애니메이션 제어 |
 | [public/guestbook.js](public/guestbook.js) | 방명록 작성, 도장 선택, 페이지 이동 |
@@ -55,6 +58,8 @@ vercel env run -e production -- node scripts/remove-entry.js 42
 | [public/assets](public/assets) | 도트 글자, 방 그림, 88×31 배너, 다이아몬드, 픽셀 아이콘과 일러스트 |
 
 ## 참고한 사이트와 자료
+
+- 글은 Junhyung Cho의 [Stay Tune](https://blog.naver.com/algo7112)에서 발췌했습니다. 세 편의 제목은 이 홈페이지의 묶음 제목입니다. 각 글의 원제와 발행일은 본문에 표시합니다. 영어 번역과 삽화는 AI로 제작했습니다.
 
 - [Space Jam 1996](https://www.spacejam.com/1996/)의 그림 지도와 [텍스트 목차](https://www.spacejam.com/1996/cmp/sitemap.html), [초기 웹](https://www.w3.org/History/19921103-hypertext/hypertext/WWW/TheProject.html)의 문장 속 링크를 참고했습니다.
 - [Wortelus](https://wortelus.eu/)의 방명록 초대, [Clifford Pickover](https://sprott.physics.wisc.edu/pickover/home.htm)와 [Murderous Maths](https://www.murderousmaths.co.uk/)의 탐색형 실험을 참고했습니다.

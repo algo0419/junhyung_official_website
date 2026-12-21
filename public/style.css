@@ -177,6 +177,8 @@ section, #contact { scroll-margin-top: 16px; }
 #intro h2 { justify-content: center; }
 #intro strong a { color: #ffa9f0; }
 #intro strong a:hover { color: var(--lemon); }
+.hello { margin: 6px 0 0; font: italic 18px/1.35 "Times New Roman", serif; color: #fff2ba; text-wrap: balance; }
+.hello a:last-child { color: #ffabe2; }
 .room { margin: 14px 0 0; }
 .room figcaption {
   font: bold 16px "Comic Sans MS", var(--ui); color: #91ff61;
@@ -194,6 +196,7 @@ section, #contact { scroll-margin-top: 16px; }
 #intro .new-stuff h2 img { width: 60px; height: auto; }
 .new-stuff ul { font-size: 17px; line-height: 1.6; padding-left: 27px; list-style: square; }
 .new-stuff li::marker { color: #ff9cfa; }
+.new-stuff li span { white-space: nowrap; }
 .new-stuff li > a:first-child { font-weight: bold; }
 .new-stuff .venue { margin-left: 5px; font-size: 14px; }
 .mailbox { display: flex; gap: 7px; align-items: center; justify-content: center; font: bold italic 17px "Comic Sans MS", var(--ui); }
@@ -466,7 +469,7 @@ dialog::backdrop { background: #020116b0; }
   .ring a + a::before { display: none; }
   #intro { padding: 14px 9px 0; }
   #intro .new-stuff h2 { font-size: 23px; }
-  #intro > p br { display: none; }
+  .hello { font-size: 16px; }
 }
 @media (max-width: 380px) {
   .menu-items a { font-size: 12px; gap: 3px; }

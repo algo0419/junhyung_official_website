@@ -85,20 +85,15 @@
 .siv h2 { text-wrap: balance; }
 .dial input { width: 100%; min-width: 0; accent-color: #a20066; height: 26px; cursor: pointer; }
 
-/* Lined paper */
-.writing { background: repeating-linear-gradient(90deg,#603435 0 1px,#703a2b 1px 6px,#63332b 6px 9px,#57312c 9px 12px); }
-.inside.writing main {
-  background: linear-gradient(90deg,transparent 38px,#ed93939c 38px 40px,transparent 40px),
-    repeating-linear-gradient(#fffde7 0 31px,#b8cfe5 31px 32px);
-  border: 1px solid #655446; padding: 28px 30px 37px 61px; box-shadow: 4px 4px #341622;
-  line-height: 32px;
+/* A passage from Stay Tune links each room back to the illustrated text. */
+.clipping {
+  display: flex; align-items: center; gap: 18px; margin: 26px 0 0; padding-top: 20px;
+  border-top: 2px groove silver; font: italic 18px/1.35 "Times New Roman", serif; color: #fff2cf;
 }
-.writing main > h1:not(.titlebar) { color: #5b2217; text-shadow: 1px 2px #f1c576; font-size: 40px; }
-.writing main > h2 { color: #a80030; font: bold 24px/32px var(--mono); margin-top: 32px; margin-bottom: 0; }
-.writing ol { margin: 0; padding-left: 33px; }
-.writing li::marker { color: #7a3d20; font: 16px var(--mono); }
-.margin-note { margin: 32px 0 22px; font-size: 16px; }
-.pencil { display: flex; gap: 9px; align-items: center; font-weight: bold; }
+.clipping > a { flex: none; width: 33%; transform: rotate(-2deg); }
+.clipping img { border: 3px solid #fff6d9; box-shadow: 2px 3px #09072c; }
+.clipping a:hover img { border-color: yellow; }
+.guestbook .clipping { background: #060431; padding: 12px; border: 2px outset #9898c8; margin-top: 14px; }
 
 /* Side A */
 .music { background: repeating-conic-gradient(#260b44 0 25%,#330b55 0 50%) 0 0 / 32px 32px; }
@@ -175,9 +170,8 @@
   .id-card dl { margin: 10px; font: 14px/1.45 var(--mono); gap: 4px 7px; }
   .research .project-links, .research .projects p { font-size: 17px; }
   .research .projects h3 { font-size: 23px; }
-  .writing main > h2 { font-size: 19px; line-height: 32px; }
-  .inside.writing main { background-position: -17px 0,0 0; padding: 26px 12px 22px 31px; }
-  .writing ol { padding-left: 25px; }
+  .clipping { display: flow-root; font-size: 17px; }
+  .clipping > a { float: left; width: 40%; margin: 4px 14px 6px 0; }
   .map main > h1:not(.titlebar) { font-size: 27px; }
   .map table { font-size: clamp(12px,3.2vw,15px); }
   .map td img { margin-right: 4px; }

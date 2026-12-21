@@ -12,7 +12,7 @@
 
   const tour = [
     "index", "about", "research", "phoracle", "siv", "writing",
-    "music", "links", "guestbook", "secret", "map"
+    "fourth-floor", "paper-boat", "helsinki", "music", "links", "guestbook", "secret", "map"
   ];
   const file = location.pathname.split("/").pop() || "index.html";
   const choices = tour.map(name => name + ".html").filter(name => name !== file);

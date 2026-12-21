@@ -80,9 +80,6 @@
       clearTimeout(hideMessage);
       hideMessage = setTimeout(() => { message.hidden = true; }, 1450);
     }
-    if (event.currentTarget.id === "again") {
-      $("#oops .warning").textContent = "Photon #" + total + " is now observing you.";
-    }
   }
   all("[data-fire]").forEach(button => button.addEventListener("click", fire));
 
@@ -96,8 +93,6 @@
   all(".close").forEach(button => {
     button.addEventListener("click", () => button.closest("dialog").close());
   });
-  const originalWarning = $("#oops .warning").cloneNode(true);
-  $("#oops").addEventListener("close", () => $("#oops .warning").replaceWith(originalWarning.cloneNode(true)));
 
   const hint = $("#hint");
   const prompt = hint.textContent;

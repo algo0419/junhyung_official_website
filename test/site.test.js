@@ -44,3 +44,25 @@ test("the room and site map work as alternative entrances", () => {
     if (name !== "map.html") assert.ok(pages.get("map.html").includes('href="' + name + '"'), name);
   }
 });
+
+test("Stay Tune links each passage to its translation, Korean text and public source", () => {
+  const contents = pages.get("writing.html").split('<ol class="contents">')[1].split("</ol>")[0];
+  const links = [...contents.matchAll(/href="([^"]+)"/g)].map(match => match[1]);
+  const expected = [];
+  for (const [name, html] of pages) {
+    if (!html.includes('class="excerpts"')) continue;
+    const entries = [...html.matchAll(/<article id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
+    assert.ok(entries.length, name);
+    for (const [index, [, id, entry]] of entries.entries()) {
+      expected.push(index ? name + "#" + id : name);
+      const source = entry.match(/<blockquote cite="(https:\/\/blog\.naver\.com\/algo7112\/\d+)">/)?.[1];
+      assert.ok(source, id);
+      const [english, korean] = entry.split('<details lang="ko">');
+      assert.match(english, /<p>[\s\S]+<\/p>/, id);
+      assert.match(korean, /<p[^>]*>[\s\S]*[가-힣]/, id);
+      for (const text of [english, korean]) assert.ok(text.includes('href="' + source + '"'), id);
+    }
+  }
+  assert.ok(expected.length);
+  assert.deepEqual(links.sort(), expected.sort());
+});

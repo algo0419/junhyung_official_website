@@ -1,0 +1,103 @@
+/* Stay Tune's contents page is written on the old sheet of ruled paper. */
+.writing { background: repeating-linear-gradient(90deg,#603435 0 1px,#703a2b 1px 6px,#63332b 6px 9px,#57312c 9px 12px); }
+.inside.writing main {
+  background: linear-gradient(90deg,transparent 38px,#ed93939c 38px 40px,transparent 40px),
+    repeating-linear-gradient(#fffde7 0 31px,#b8cfe5 31px 32px);
+  border: 1px solid #655446; padding: 28px 30px 30px 61px; box-shadow: 4px 4px #341622;
+  line-height: 32px;
+}
+.inside.writing main > h1:not(.titlebar) {
+  font: bold italic 55px/64px "Times New Roman",serif; margin: 0; color: #192278;
+  text-shadow: 2px 2px #ff83ab,4px 4px #ffd585;
+}
+.writing main > h2 { color: #a80030; font: bold 23px/32px var(--mono); margin: 32px 0 0; }
+.writing h2 small { font: bold 14px var(--ui); color: #534263; white-space: nowrap; }
+.manifesto { font-style: italic; text-align: center; margin: 32px 0 0; text-wrap: balance; }
+.contents { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 15px; padding: 0; margin: 0; list-style: none; }
+.contents a { display: block; font-size: 17px; }
+.contents .print { font-weight: bold; font-size: 19px; }
+.print img {
+  height: 128px; width: 100%; object-fit: cover; margin: 12px 0 8px;
+  border: 4px solid #fffff5; outline: 1px solid #785958; box-shadow: 2px 3px #77523580;
+  transform: rotate(-2deg);
+}
+li:nth-child(2) .print img { transform: rotate(2deg); }
+.print:is(:hover,:focus-visible) img { transform: none; outline: 2px solid #b10036; }
+.archive { padding-left: 20px; font-size: 17px; list-style-type: square; }
+.archive li::marker { color: #a80030; }
+.margin-note { margin: 32px 0; font-size: 18px; }
+.margin-note a { font-size: 15px; word-break: keep-all; }
+.pencil { display: flex; gap: 9px; align-items: center; font-weight: bold; }
+.colophon { color: #5a3c2f; font: 13px/1.4 var(--ui); }
+
+/* Three numbered leaves. Keep the illustration tied to its opening passage. */
+.issue {
+  --ink: #161643;
+  --print: #101c9c;
+  --spot: #c00046;
+  --paper: #fff6de;
+  --wall: #172075;
+  background: radial-gradient(#090734 1px,transparent 1.5px) 0 0/6px 6px var(--wall);
+}
+.boat { --wall: #007982; --paper: #fff8eb; }
+.helsinki { --wall: #93114d; --paper: #fff0ea; }
+.inside.issue main {
+  margin-top: 16px; padding: 16px clamp(15px,4vw,34px) 26px;
+  background: var(--paper); color: var(--ink); border: 1px solid var(--ink);
+  box-shadow: 4px 4px #ff559c,7px 7px #141337;
+}
+.issue main a:not(.win-button) { color: #001cc5; }
+.inside.issue main a:not(.win-button):visited { color: #651788; }
+.inside.issue main a:not(.win-button):hover, .issue summary:hover { color: var(--spot); }
+.issue main :focus-visible { outline-color: var(--spot); }
+.issue-nav {
+  display: flex; align-items: center; gap: 10px; padding-bottom: 7px; border-bottom: 4px double var(--print);
+  font: bold 17px var(--mono);
+}
+.issue-nav a { padding: 5px; }
+.issue-nav a:first-child { margin-right: auto; padding: 0; font: bold italic 25px Georgia,serif; }
+.inside.issue .issue-nav a[aria-current] { color: white; background: var(--print); text-decoration: none; }
+.inside.issue main > h1:not(.titlebar) {
+  margin: 12px 0 16px; color: var(--print); text-shadow: 2px 2px #ff91ba;
+  font: bold italic clamp(32px,7vw,61px)/1 "Times New Roman",serif;
+}
+.issue figure { margin: 0; }
+.issue figure img { width: 100%; border: 1px solid var(--ink); }
+.issue figcaption { font: 13px/1.4 var(--mono); text-align: right; margin-top: 4px; text-wrap: balance; }
+.excerpts { padding-inline: clamp(0px,3vw,28px); }
+.excerpts article { padding: 26px 0 21px; scroll-margin: 14px; }
+.excerpts article + article { border-top: 1px dashed var(--print); }
+.excerpts blockquote { font: 20px/1.5 Georgia,"Times New Roman",serif; margin: 0; }
+.excerpts article:first-child blockquote { font: bold italic 25px/1.3 "Times New Roman",serif; }
+.excerpts article:target blockquote { box-shadow: -4px 0 var(--spot); padding-left: 13px; }
+.excerpts p { text-wrap: pretty; }
+.excerpts p + p { margin-top: .7em; }
+.excerpts h2 { font: bold 15px/1.5 "Times New Roman",serif; margin-top: 14px; }
+.excerpts time { font: bold 14px var(--mono); color: var(--spot); margin-right: 8px; }
+.excerpts details { font: 15px/1.8 var(--ui); word-break: keep-all; }
+.excerpts summary { width: fit-content; cursor: pointer; color: var(--print); padding: 5px 8px 5px 0; font-weight: bold; font-size: 14px; }
+.excerpts details[open] p { margin-bottom: 10px; }
+.excerpts details a { font-size: 14px; }
+.endnote { border-top: 4px double var(--print); padding-top: 14px; text-align: center; color: var(--spot); font-weight: bold; }
+.endnote a { margin: 0 6px; }
+
+@media (max-width: 700px) {
+  .inside.writing main { background-position: -17px 0,0 0; padding: 26px 14px 22px 31px; }
+  .writing main > h2 { font-size: 19px; }
+  .contents { display: block; }
+  .contents li { position: relative; padding-left: 41%; margin-top: 32px; }
+  .contents a { font-size: 16px; }
+  .contents .print { font-size: 18px; }
+  .print img { position: absolute; top: 6px; left: 0; width: 36%; height: auto; margin: 0; }
+  .excerpts { padding: 0; }
+  .excerpts blockquote { font-size: 18px; }
+  .excerpts article:first-child blockquote { font-size: 22px; }
+  .issue-nav { gap: 4px; }
+  .issue-nav a:first-child { font-size: 21px; }
+  .issue figcaption { font-size: 12px; }
+  .endnote a { margin: 0 2px; }
+}
+@media (max-width: 360px) {
+  .contents li { padding: 0; }
+  .print img { position: static; width: 100%; margin-bottom: 8px; }
+}
