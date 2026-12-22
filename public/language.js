@@ -26,7 +26,7 @@
       birds.setAttribute("aria-label", birds.title);
     }
   }
-  for (const a of document.querySelectorAll('a[href^="archive.html"], a[href^="books"], a[href^="collage.html"], a[href^="attic/"]')) {
+  for (const a of document.querySelectorAll('a[href^="archive.html"], a[href^="books"], a[href^="collage.html"], a[href^="attic/"], a[data-keep-lang]')) {
     if (a.classList.contains("language")) continue;
     const target = new URL(a.href);
     target.searchParams.set("lang", lang);

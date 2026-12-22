@@ -38,6 +38,9 @@ html:lang(ko) body { font: 17px/1.55 Batang, AppleMyungjo, serif; }
   color: #1f3d60;
 }
 .skyline .language { white-space: nowrap; font: 14px/1.3 "Times New Roman", Batang, serif; color: var(--wine); }
+.timetable:any-link, .rights:any-link { color: inherit; text-decoration: none; padding-block: 6px; }
+.rights { display: inline-block; padding: 3px 7px; margin-right: -6px; }
+.timetable:hover, .rights:hover { color: var(--wine); text-decoration: underline dotted; }
 .masthead h1 { grid-area: 1/1/3/2; position: relative; width: 96%; margin: 0 0 14px; transform: rotate(-1.8deg); }
 .nameplate { display: block; overflow: hidden; padding: 1% 0; }
 .nameplate img { display: block; margin: -6% 0; width: 100%; }
@@ -130,6 +133,11 @@ html:lang(ko) body { font: 17px/1.55 Batang, AppleMyungjo, serif; }
 .room figcaption { margin-top: 4px; min-height: 25px; }
 .birds, .emitter { position: absolute; }
 .birds { left: 53%; top: 9%; width: 13%; height: 9%; }
+.sugar, .dish { position: absolute; min-width: 24px; min-height: 24px; }
+.sugar { left: 19.6%; top: 93%; width: 8%; height: 10%; transform: translate(-50%,-50%); }
+.sugar:is(:hover,:focus-visible) { outline: 2px dotted white; border-radius: 50%; }
+.dish { right: .2%; bottom: 1.2%; width: 12%; transform: rotate(-4deg); }
+.dish:is(:hover,:focus-visible) { transform: rotate(6deg); }
 .birds:hover, .birds:focus-visible { outline: 2px dashed var(--wine); outline-offset: -2px; }
 .emitter { left: 13.5%; top: 23%; width: 9%; height: 11%; cursor: crosshair; }
 .emitter:is(:hover,:focus-visible)::after {
@@ -172,7 +180,23 @@ html:lang(ko) body { font: 17px/1.55 Batang, AppleMyungjo, serif; }
 .lab b { color: var(--navy); }
 .lab i { width: 23%; margin: -7px 0 0 -7px; }
 .bulletin > a:last-child { font-size: 17px; font-weight: bold; }
+.sleeve, .worldwide { position: relative; }
 .music-room { display: flex; align-items: center; transform: rotate(5deg); }
+.flip:any-link {
+  position: absolute;
+  left: 4px;
+  bottom: 2px;
+  font: bold 14px/19px "Times New Roman", serif;
+  text-decoration: none;
+  width: 19px;
+  color: #190f08;
+  background: #ffeff4;
+  border-radius: 50%;
+  outline: 1px solid #5d2c16;
+  transform: rotate(-17deg);
+}
+.flip::after, .little-flag::after { content: ""; position: absolute; inset: -4px; }
+.flip:is(:hover,:focus-visible) { background: yellow; outline: 2px dotted var(--wine); }
 .music-room i { width: min(7.5vw,92px); }
 .music-room b, .worldwide b { font: bold 18px/1.1 var(--pen); margin-left: -8px; background: #fff1e0; text-decoration: underline; }
 .found {
@@ -204,7 +228,19 @@ html:lang(ko) body { font: 17px/1.55 Batang, AppleMyungjo, serif; }
 .worldwide i { float: left; width: min(6vw,78px); transform: rotate(-12deg); }
 .worldwide a:first-child { display: block; transform: rotate(3deg); }
 .worldwide b { display: inline-block; margin: 11px 0 1px -7px; background: #ffd5d9; }
-.worldwide > a + a { font-size: 16px; }
+.worldwide > a + a { font-size: 16px; white-space: nowrap; }
+.little-flag {
+  position: absolute;
+  top: -4px;
+  left: 4px;
+  width: 26px;
+  height: 17px;
+  background: linear-gradient(to bottom right, #18984b 38%, #ffda13 38% 42%, #19141c 42% 58%, #ffda13 58% 62%, #00a1d8 62%);
+  border: 1px solid #493021;
+  transform: rotate(-19deg);
+}
+.little-flag::before { content: ""; position: absolute; left: -2px; top: -2px; height: 160%; border-left: 2px solid #453025; }
+.little-flag:is(:hover,:focus-visible) { transform: rotate(-5deg); }
 .newsstand { grid-area: 1/3/3/4; padding-left: 7%; }
 .snip { position: relative; display: block; width: 78%; margin: 0 0 3px 2%; transform: rotate(5deg); }
 .snip img { display: block; }
@@ -332,8 +368,11 @@ footer address { margin-top: 7px; }
   .lab i { display: none; }
   .music-room b, .worldwide b { font-size: clamp(14px,3.6vw,17px); margin: 0 0 0 -4px; }
   .music-room i, .worldwide i { width: min(9vw,58px); }
+  .flip:any-link { left: 0; bottom: -3px; font-size: 12px; line-height: 15px; width: 15px; }
+  .flip::after, .little-flag::after { inset: -6px; }
+  .little-flag { top: 1px; left: 2px; width: 19px; height: 13px; }
   .worldwide a:first-child { display: flex; align-items: center; justify-content: center; padding-block: 4px; }
-  .worldwide > a + a { font-size: 14px; white-space: nowrap; }
+  .worldwide > a + a { font-size: 14px; }
   .found { display: flex; align-items: center; padding: 1px 3px; font-size: 13px; }
   .found span { font-family: "Times New Roman", Batang, serif; }
   .found::before { left: 38%; width: 33px; height: 10px; }
@@ -384,6 +423,7 @@ footer address { margin-top: 7px; }
   .post i, .guest i { width: 8vw; }
   .welcome { font-size: 14px; }
   .music-room, .worldwide { line-height: 1; }
+  .worldwide b:lang(ko) { font-size: 13px; white-space: nowrap; }
   .bulletin { font-size: 12px; }
   .found-books { font-size: 14px; }
   .shelf a { font-size: 14px; }

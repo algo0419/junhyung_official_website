@@ -19,6 +19,8 @@
 
 `node scripts/print.js`가 각 글의 대표 주소와 설명, `public/sitemap.xml`, `public/robots.txt`도 생성합니다. 기본 주소를 바꾸면 `scripts/print.js`의 `site`와 테스트의 도메인을 갱신하고 다시 생성합니다. 검색 조건과 개별 댓글 주소는 사이트맵에 추가하지 않습니다. 댓글은 자료실에서 계속 공개됩니다.
 
+대문 곳곳에 숨겨 둔 댓글은 `scripts/clippings.js`에서 골라 한영판을 만듭니다. 아카이브의 글이나 댓글을 고친 뒤 `node scripts/print.js`를 실행하면 `public/attic/`의 해당 페이지들도 갱신됩니다. 이 페이지들은 사이트맵과 무작위 탐방에서 제외합니다.
+
 ## 그림 목차
 
 [그림 목차](public/books.html)는 2,500자 이상인 83편과 짧은 글 7편을 열 권으로 묶은 선집입니다. 각 글은 `public/books/`에 한영 본문을 함께 넣은 독립 HTML 파일입니다. 표지를 누르면 그림이 가리키는 문단으로 갑니다. [노르웨이 전기](public/books/norway.html?lang=ko#p7)처럼 영구 주소에 `?lang=ko`, `?lang=en`, `?compare=1`과 `#p문단번호`를 조합할 수 있습니다.

@@ -1,0 +1,269 @@
+/* Individual scraps tucked into the front page. */
+:root { --ink: #251e1c; --red: #981b12; --stock: url(../assets/grain.svg); }
+body {
+  width: min(94%, 740px);
+  margin: 0 auto;
+  padding: 14px 0 46px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+:lang(ko) { word-break: keep-all; }
+body:lang(ko) { font-family: Batang, AppleMyungjo, serif; }
+nav, footer { display: flex; align-items: center; justify-content: space-between; gap: .8em; flex-wrap: wrap; }
+nav { margin-bottom: 24px; font-size: 15px; }
+nav a { background: #fffbd9; padding: 2px 6px; }
+main { text-align: center; }
+a:focus-visible { outline-color: currentColor; }
+h1, blockquote { margin: 0; color: inherit; }
+h1 { text-wrap: balance; }
+blockquote { text-wrap: pretty; }
+footer { font-size: 16px; }
+.source { font: 15px/1.3 var(--mono); }
+.turn { font-weight: bold; }
+.turn img { vertical-align: text-bottom; }
+
+/* A single correction in three impressions of the same newspaper. */
+.press {
+  background: #aecacc;
+  background-image: var(--stock), repeating-linear-gradient(90deg, #849fa035 0 1px, transparent 1px 4px);
+  background-blend-mode: soft-light, normal;
+}
+.press main {
+  padding: 17px clamp(14px, 4vw, 38px) 23px;
+  background: #fffbec var(--stock);
+  background-blend-mode: soft-light;
+  border: 1px solid #756758;
+  box-shadow: 3px 3px #d9d3b8, 4px 4px #776757, 6px 6px #efe7cc, 7px 7px #776757;
+}
+.mast {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  margin-bottom: 1.2em;
+  padding: 9px 2px;
+  border-top: 2px solid;
+  border-bottom: 5px double;
+}
+.mast b { font: bold italic clamp(29px, 6vw, 53px)/1 "Times New Roman", serif; letter-spacing: -.055em; }
+.mast time { justify-self: start; font-size: clamp(11px, 2.5vw, 16px); }
+.mast > span {
+  justify-self: end;
+  border: 3px double;
+  padding: 0 5px;
+  font: bold clamp(15px, 3vw, 23px)/1.3 Batang, serif;
+  color: var(--red);
+  transform: rotate(-8deg);
+}
+.press h1 { font-size: clamp(23px, 4.5vw, 32px); line-height: 1.24; }
+.press h1:lang(ko) { font-size: clamp(21px, 3.6vw, 29px); }
+.press .slug { margin: 10px 0 20px; font-size: 15px; color: #605047; text-wrap: balance; }
+.press blockquote { text-align: left; font-size: 21px; line-height: 1.55; display: flow-root; }
+.press blockquote:lang(ko) { font-size: 19px; line-height: 1.94; }
+.bowl { float: right; width: 22%; margin: 0 1% 1% 3%; transform: rotate(6deg); }
+.press del { text-decoration: line-through 2px #bc0a0bba; background: #ffe6bb; }
+.press ins { color: #781a0e; text-decoration: underline 1px #b8261c; text-underline-offset: .22em; }
+.press footer { margin-top: 1.25em; padding-top: .9em; border-top: 1px solid; }
+.press .turn { margin-left: auto; font-size: 18px; }
+.press aside { border-top: 1px dashed; margin-top: 18px; padding: 14px 0 0; text-align: left; font-size: 16px; }
+.press aside b { font-style: italic; color: var(--red); }
+.reprint blockquote .source { font: inherit; color: inherit; text-decoration: underline dotted; text-underline-offset: 4px; }
+.reprint blockquote .source:hover { color: #0000cc; }
+@media (max-width: 530px) {
+  .press blockquote { font-size: 18px; }
+  .press blockquote:lang(ko) { font-size: 16px; line-height: 1.8; }
+  .press .slug { font-size: 13px; }
+  .press .turn { font-size: 16px; }
+}
+
+/* The ticket tucked into the clock. */
+.rail { background: #132644 var(--stock); background-blend-mode: multiply; }
+.rail main::before {
+  content: "";
+  display: block;
+  margin: 0 auto -6%;
+  width: 90%;
+  aspect-ratio: 1.65;
+  background: url(../assets/folio-rail.webp) 50% 2% / 310% auto;
+  border: 6px solid #e9d2a5;
+  outline: 1px solid #310d00;
+  transform: rotate(1deg);
+}
+.rail article {
+  display: flex;
+  text-align: left;
+  background: #ffdfb0 var(--stock);
+  background-blend-mode: soft-light;
+  transform: rotate(-2deg);
+  box-shadow: 1px 2px 5px #0008;
+  font: 17px var(--mono);
+  color: #211f28;
+}
+.ticket { flex: 1; margin: 9px; position: relative; border: 2px solid; padding: 12px 3%; }
+.ticket header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3px; }
+.ticket h1 { font-size: clamp(19px, 5.5vw, 45px); margin: .55em 0; text-align: center; }
+.ticket h1 > span:not(.local) { color: #a02100; }
+.ticket p { font-size: 14px; border-top: 1px solid; padding-top: .6em; margin: 0; }
+.punch {
+  position: absolute;
+  bottom: -6px;
+  right: 3%;
+  font-size: clamp(14px, 3vw, 19px);
+  color: #b00d08;
+  font-weight: bold;
+  border: 5px double;
+  border-radius: 100%;
+  padding: 1.1em .52em;
+  line-height: 1;
+  transform: rotate(-23deg);
+}
+.stub {
+  width: 18%;
+  flex: none;
+  display: grid;
+  align-content: space-around;
+  text-align: center;
+  border-left: 2px dashed;
+  color: #76161d;
+}
+.stub b { border-block: 2px solid; padding-block: 5px; background: #deaf8a; font-size: 1.5em; }
+.rail blockquote { color: #ffeab1; font-size: clamp(19px, 4vw, 27px); margin: 1.5em auto 0; max-width: 28em; text-wrap: balance; }
+@media (max-width: 610px) {
+  .rail article, .ticket p, .ticket .source { font-size: clamp(10px, 2.5vw, 14px); }
+  .ticket { margin: 5px; padding: 8px 2%; }
+  .punch { font-size: 11px; padding: .8em .3em; right: 0; border-width: 3px; }
+}
+
+/* The strawberry has its own continuous stationery. */
+.candy { background: #e8ccca; font-family: var(--mono); }
+.candy::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url(../assets/strawberries.webp) center top / cover no-repeat;
+}
+.candy main {
+  margin: 0 auto;
+  width: min(380px, 90%);
+  box-shadow: 3px 2px 6px #28150d71;
+  background: #fffdf3 var(--stock);
+  background-blend-mode: soft-light;
+  padding: 22px 21px;
+  border-inline: 6px dotted #dccdbe;
+  transform: rotate(-.8deg);
+  font: 16px/1.55 var(--mono), Gulim, monospace;
+}
+.candy header { color: var(--red); font-weight: bold; letter-spacing: .09em; border-bottom: 2px dashed; padding-bottom: 12px; }
+.candy h1 { margin: 14px auto 5px; font-size: 1.55em; }
+.candy blockquote { margin: 1em auto; padding-block: .6em; border-block: 1px dashed; text-align: left; }
+.item { display: block; white-space: nowrap; }
+.item:nth-child(5n+1) { border-top: 1px dotted #967d67; margin-top: 6px; padding-top: 5px; }
+.item i { color: #846f69; font-size: .9em; font-style: normal; margin-right: .8em; }
+.candy footer { display: block; }
+.barcode { height: 37px; margin: 12px 5% 6px; background: repeating-linear-gradient(90deg,#17120e 0 2px, transparent 2px 5px, #17120e 5px 6px, transparent 6px 8px,#17120e 8px 12px, transparent 12px 13px,#17120e 13px 14px,transparent 14px 16px); }
+@media (max-width: 720px) {
+  .candy::before { background-size: 138% auto; background-position: 5% top; background-repeat: repeat-y; }
+  .candy nav { margin-bottom: 26vw; }
+  .candy main { font-size: clamp(13px, 3.7vw, 16px); padding: 15px 10px; }
+}
+
+/* Two facing leaves, fifty seconds apart. */
+.folio {
+  width: min(94%, 590px);
+  background: #16483d var(--stock);
+  background-blend-mode: multiply;
+}
+.folio main {
+  position: relative;
+  padding: clamp(16px, 5vw, 38px);
+  background: #fff5da var(--stock);
+  background-blend-mode: soft-light;
+  border: 5px double #491010;
+  box-shadow: 0 0 0 4px #ead1a1, 0 0 0 6px #6c1608, 8px 9px 4px #001c17;
+}
+.folio header { padding-bottom: 12px; border-bottom: 1px solid; text-transform: uppercase; letter-spacing: .1em; color: #852307; font-weight: bold; }
+.folio header i { font: 1.7em/1 Georgia, serif; margin-inline: .22em; }
+.folio h1 { font: normal clamp(23px, 5vw, 32px)/1.5 Georgia, Batang, serif; margin: .75em 0; white-space: pre-line; }
+.folio h1 b { display: inline-block; font-size: .82em; margin: 0 0 15px; text-wrap: balance; }
+.folio h1 strong { color: #ab260f; }
+.folio h1::before {
+  content: "";
+  display: block;
+  width: 50%;
+  aspect-ratio: 1.65;
+  margin: 0 auto 16px;
+  outline: 3px double #744521;
+  outline-offset: 3px;
+  background: url(../assets/folio-streets.webp) 1% 1% / 310% auto;
+}
+.verse { display: inline-block; width: 6em; text-align: left; padding-left: 1em; }
+.folio footer { padding-top: .9em; border-top: 1px solid #9c7760; }
+.folio .source { font-size: 14px; }
+.finis h1 { margin: 1.35em auto; text-wrap: balance; }
+.finis h1::before { width: 32%; aspect-ratio: 1; background: url(../assets/scraps.webp) 100% 100% / 300% 300%; outline: none; }
+.flourish { font: italic 26px "Times New Roman", serif; color: var(--red); margin-bottom: 2.1em; }
+@media (max-width: 470px) {
+  .folio { width: 91%; }
+  .folio header { font-size: clamp(12px, 3.55vw, 15px); letter-spacing: .05em; }
+  .folio h1::before { width: 68%; }
+  .finis h1::before { width: 44%; }
+  .folio footer { justify-content: center; }
+  .folio footer a { padding: 4px; }
+}
+
+/* Lyrics for the silent side of the single. */
+.record {
+  width: min(94%, 940px);
+  background: #ffb134 var(--stock);
+  background-blend-mode: soft-light;
+}
+.record article { display: flex; align-items: center; justify-content: center; margin-top: 6%; }
+.disc {
+  flex: 0 1 42%;
+  background: #f6e337 var(--stock);
+  background-blend-mode: soft-light;
+  transform: rotate(-6deg);
+  border: 2px solid;
+  padding: 12px 6% 16px 3%;
+  box-shadow: 3px 4px 0 #301202;
+}
+.disc i { width: 83%; }
+.disc h1 { font: bold clamp(32px, 6vw, 57px)/1 Impact, sans-serif; color: #a5111b; letter-spacing: -.04em; }
+.disc blockquote { margin: .6em auto; font-weight: bold; text-wrap: balance; }
+.record section {
+  position: relative;
+  margin-left: -3%;
+  transform: rotate(2deg);
+  padding: 0 2.5% 20px;
+  background: #fffce7;
+  border: 1px solid;
+  box-shadow: 3px 4px 0 #301202;
+}
+.record header {
+  font: bold 24px/1.2 "Times New Roman", serif;
+  color: #fff4d7;
+  background: #961422;
+  margin: 0 -5%;
+  padding: 6px 5%;
+}
+.record header small { display: inline-block; font: bold 15px var(--mono); }
+.record section blockquote { white-space: pre-wrap; font: bold clamp(12px, 1.6vw, 16px)/2.1 var(--mono); text-align: left; margin: 1.2em auto; }
+.record section blockquote:lang(ko) { font-family: "Courier New", Gulim, monospace; }
+.record footer { border-top: 2px solid; padding-top: .6em; }
+@media (max-width: 810px) {
+  .record article { flex-direction: column; }
+  .disc { width: min(86%, 350px); padding: 12px 9px 26px; }
+  .disc i { width: 54%; }
+  .disc .source { font-size: 14px; }
+  .record section { margin: -9px 0 0; padding: 0 3% 15px; width: min(97%, 540px); }
+  .record section blockquote { font-size: clamp(11px, 3vw, 16px); line-height: 1.85; }
+  .record header { margin: 0 -3.2%; padding: 6px; font-size: 20px; }
+}
+@media (max-width: 410px) {
+  .record section, .disc { transform: none; }
+  .disc blockquote:lang(en) { max-width: 10em; }
+  .record footer { justify-content: center; }
+}
+@media (max-width: 540px) {
+  .record section blockquote:lang(en) { font-size: max(11px, 2.82vw); letter-spacing: -.026em; }
+}

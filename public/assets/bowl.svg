@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="121" viewBox="0 0 160 121">
+  <defs>
+    <linearGradient id="tin" x2="1" y2=".18">
+      <stop stop-color="#647582"/><stop offset=".24" stop-color="#fffce1"/>
+      <stop offset=".45" stop-color="#afbec1"/><stop offset=".64" stop-color="#f9efc9"/>
+      <stop offset=".87" stop-color="#738598"/><stop offset="1" stop-color="#cee0e4"/>
+    </linearGradient>
+    <pattern id="lines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path stroke="#281918" stroke-width=".8" d="M0 4L4 0"/>
+    </pattern>
+  </defs>
+  <ellipse cx="78" cy="111" rx="59" ry="7" fill="#201719" opacity=".65"/>
+  <g stroke="#281918" stroke-width="3.5" stroke-linejoin="round">
+    <path fill="url(#tin)" d="M49 94v13c8 10 57 10 63-1V96Z"/>
+    <path fill="url(#tin)" d="M4 55c3 75 142 75 151 1Z"/>
+    <path fill="url(#lines)" stroke="none" d="M5 55l149 2c-4 57-116 71-138 22 31 26 86 24 110 3L6 67Z"/>
+    <ellipse fill="#fff8db" cx="79" cy="54" rx="76" ry="24"/>
+    <ellipse fill="#b89555" stroke-width="2" cx="79" cy="54" rx="70" ry="18"/>
+    <path fill="#9cc3bf" stroke-width="1.6" d="M16 50l15-5 9 10-15 7Z M117 46l14-3 10 8-15 7Z"/>
+    <g fill="none" stroke-linecap="round">
+      <path stroke-width="9" d="M37 54q12-24 55-9t21 12Q54 30 43 64q45-31 73-1 M59 67q16-27 43 0"/>
+      <path stroke="#c89a60" stroke-width="4" d="M37 54q12-24 55-9t21 12Q54 30 43 64q45-31 73-1 M59 67q16-27 43 0"/>
+    </g>
+    <path fill="#de3620" d="M85 48l51-46 5 6-53 42Z M92 51l61-37 4 7-64 33Z"/>
+    <path fill="#4e972b" stroke-width="2" d="M51 57l19-32 6 3-24 31Z M58 55l33-32 6 5-36 30Z M68 59l38-25 3 7-38 21Z"/>
+    <ellipse fill="#fffce1" transform="rotate(-21 48 43)" cx="48" cy="43" rx="22" ry="16"/>
+    <ellipse fill="#ffa806" stroke-width="1.5" cx="48" cy="44" rx="10" ry="9"/>
+    <path fill="#c02211" stroke-width="2" d="M78 59l13-8 4 3 9-2 12 10-16 3Z"/>
+    <path d="M15 72q65 30 128 0" stroke-width="1.6" fill="none"/>
+  </g>
+</svg>
