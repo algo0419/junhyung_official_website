@@ -24,7 +24,10 @@ test("every local link, image, script and fragment has a destination", () => {
         const data = readFileSync("public/archive-data.js", "utf8").trim();
         const { posts } = JSON.parse(data.slice("window.stayTune = ".length, -1));
         assert.ok(posts.find(p => p.id === id)?.blocks[Number(anchor.slice(1)) - 1], path);
-      } else if (anchor) assert.ok(pages.get(file || name)?.includes('id="' + anchor + '"'), name + " → " + path);
+      } else if (anchor) {
+        const html = pages.get(file || name) ?? readFileSync(join("public", file), "utf8");
+        assert.ok(html.includes('id="' + anchor + '"'), name + " → " + path);
+      }
     }
   }
 });
@@ -95,4 +98,20 @@ test("Stay Tune links each passage to its translation, Korean text and public so
   }
   assert.ok(expected.length);
   assert.deepEqual(links.sort(), expected.sort());
+});
+
+test("the front door opens real pages for cuttings, stories and the concealed detector", () => {
+  const home = pages.get("index.html");
+  assert.match(home, /class="snip" href="collage\.html"/);
+  assert.match(home, /class="birds" href="collage\.html\?cut=6\.6\.6"/);
+  assert.doesNotMatch(home, /#collage|data-fire|Fire a photon|id="counter"/);
+  for (const page of [home, pages.get("music.html")]) assert.doesNotMatch(page, /jukebox|data-song/);
+  const beam = home.match(/class="emitter" href="([^"]+)"/)[1];
+  assert.ok(readFileSync(join("public", beam), "utf8").includes("data-fire"));
+  assert.ok(pages.get("music.html").includes("bass.js"));
+  const links = [...home.matchAll(/href="(books\/[a-z0-9-]+\.html)"/g)].map(match => match[1]);
+  assert.deepEqual(new Set(links), new Set(readdirSync("public/books").map(name => "books/" + name)));
+  for (const n of ["", "-2", "-3", "-4", "-5"]) {
+    assert.ok(pages.get("collage.html").includes('href="books/self-collage' + n + '.html"'));
+  }
 });

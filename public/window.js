@@ -31,121 +31,61 @@
     ]
   ];
 
-  const $ = selector => document.querySelector(selector);
-  const all = selector => document.querySelectorAll(selector);
-  const query = new URLSearchParams(location.search);
+  const { query, lang, t } = window.reading;
   const saved = query.get("cut")?.split(".");
   const chosen = piles.map((pile, i) => pile[Number(saved?.[i])] ? Number(saved[i]) : 0);
-  const strips = all(".clippings > div");
-  const languageKey = "stay-tune:lang";
-  const preferred = () => navigator.language.startsWith("ko") ? "ko" : "en";
-  function language() {
-    const request = query.get("lang");
-    if (request === "ko" || request === "en") return request;
-    try {
-      const stored = localStorage.getItem(languageKey);
-      return stored === "ko" || stored === "en" ? stored : preferred();
-    }
-    catch { return preferred(); }
-  }
+  const $ = s => document.querySelector(s);
 
-  let lang = language();
-  let timer;
-  const copy = $("#copy-cut");
-  const urlBox = $("#cut-url");
-  all("[data-ko]").forEach(el => { el.dataset.en = el.textContent; });
-  function render() {
-    const ko = lang === "ko";
-    clearTimeout(timer);
-    urlBox.hidden = true;
-    copy.textContent = copy.dataset[lang];
-    strips.forEach((strip, i) => {
-      const [id, date, korean, english, paragraph] = piles[i][chosen[i]];
-      const link = strip.querySelector("a");
-      link.textContent = date;
-      const route = window.bookRoutes?.[id];
-      link.href = (route ? route + "?" : "archive.html?id=" + id + "&") + "lang=" + lang + "#p" + paragraph;
-      link.title = ko ? "이날의 글 읽기" : "Read the post";
-      strip.querySelector("span").textContent = ko ? korean : english;
-      const cut = strip.querySelector("button");
-      cut.title = ko ? (i + 1) + "번째 줄 바꾸기" : "Replace line " + (i + 1);
-      cut.setAttribute("aria-label", cut.title);
-      cut.hidden = false;
-    });
-  }
-
-  function translate() {
-    all(".archive-bar, #collage").forEach(el => { el.lang = lang; });
-    all("[data-reading]").forEach(el => { el.hidden = el.dataset.reading !== lang; });
-    all("[data-ko]").forEach(el => {
-      el.lang = lang;
-      el.textContent = el.dataset[lang];
-    });
-    all(".archive-bar a:not(.snip), .cuttings a").forEach(a => {
-      const target = new URL(a.href);
-      target.searchParams.set("lang", lang);
-      if (target.searchParams.get("id") === "223806145400") target.hash = "p3";
-      a.href = target.href;
-    });
-    all(".language").forEach(button => {
-      button.lang = lang === "ko" ? "en" : "ko";
-      button.textContent = lang === "ko" ? "English" : "한국어";
-      button.hidden = false;
-    });
-    $(".birds").title = lang === "ko" ? "전깃줄 위에 새 세 마리" : "Three birds on the wire";
-    render();
-  }
-  all(".language").forEach(button => button.addEventListener("click", () => {
-    lang = button.lang;
-    query.delete("lang");
-    const url = new URL(location.href);
-    if (url.searchParams.has("lang")) {
-      url.searchParams.set("lang", lang);
-      history.replaceState(history.state, "", url);
-    }
-    try { localStorage.setItem(languageKey, lang); } catch { /* The links carry the language too. */ }
-    translate();
-  }));
-  window.addEventListener("pageshow", event => {
-    if (event.persisted) {
-      lang = language();
-      translate();
-    }
-  });
-
-  function replace(i) {
-    // Keep the three birds out of the ordinary shuffle.
-    const n = piles[i].length - 1;
-    chosen[i] = (chosen[i] + 1 + Math.floor(Math.random() * (n - 1))) % n;
-  }
-  strips.forEach((strip, i) => strip.querySelector("button").addEventListener("click", () => {
-    replace(i);
-    render();
-  }));
-  $("#new-cut").addEventListener("click", () => {
-    piles.forEach((_, i) => replace(i));
-    render();
-  });
-  $(".birds").addEventListener("click", () => {
-    piles.forEach((pile, i) => { chosen[i] = pile.length - 1; });
-    render();
-  });
-  copy.addEventListener("click", async () => {
-    const target = new URL(location.pathname, location.href);
-    target.searchParams.set("cut", chosen.join("."));
+  // Every arrangement is a document address. Back undoes a cut, and a link
+  // sent to someone else opens the same three sentences in the same order.
+  function url(lines) {
+    const target = new URL("collage.html", location.href);
+    target.searchParams.set("cut", lines.join("."));
     target.searchParams.set("lang", lang);
-    target.hash = "collage";
+    return target.href;
+  }
+  function replace(index) {
+    // The last item in each pile is reserved for the birds on the wire.
+    const n = piles[index].length - 1;
+    const current = chosen[index];
+    const r = Math.floor(Math.random() * (current < n ? n - 1 : n));
+    return r >= current ? r + 1 : r;
+  }
+
+  // Tear each sentence at spaces, retaining continuous text for copying.
+  for (const [i, strip] of document.querySelectorAll(".clippings > div").entries()) {
+    const [id, date, ko, en, paragraph] = piles[i][chosen[i]];
+    const source = strip.querySelector(".date");
+    const route = window.bookRoutes[id];
+    source.href = (route ? route + "?" : "archive.html?id=" + id + "&") + "lang=" + lang + "#p" + paragraph;
+    source.textContent = date;
+    source.title = t("이날의 글 읽기", "Read the post");
+    const line = strip.querySelector(".line");
+    const words = t(ko, en).split(" ");
+    line.replaceChildren();
+    if (words.length > 7 || t(ko, en).length > 39) line.classList.add("long");
+    words.forEach((word, n) => {
+      const scrap = document.createElement("span");
+      scrap.textContent = word;
+      if (n) line.append(" ");
+      line.append(scrap);
+    });
+    line.title = t("이 줄만 바꾸기", "Replace this line");
+    line.href = url(chosen.map((item, j) => i === j ? replace(j) : item));
+  }
+  $("#new-cut").href = url(chosen.map((_, i) => replace(i)));
+  $("#new-cut").hidden = false;
+  $(".instructions").hidden = false;
+  const copy = $("#copy-cut");
+  copy.addEventListener("click", async () => {
     try {
-      await navigator.clipboard.writeText(target.href);
-      copy.textContent = lang === "ko" ? "복사했어요!" : "Copied!";
-      clearTimeout(timer);
-      timer = setTimeout(() => { copy.textContent = copy.dataset[lang]; }, 2000);
+      await navigator.clipboard.writeText(url(chosen));
+      copy.textContent = t("복사했어요!", "Copied!");
     } catch {
-      urlBox.value = target.href;
-      urlBox.hidden = false;
-      urlBox.select();
+      const input = $("#cut-url");
+      input.value = url(chosen);
+      input.hidden = false;
+      input.select();
     }
   });
-  translate();
-  $(".paste").hidden = false;
 })();

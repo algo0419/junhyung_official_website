@@ -214,20 +214,17 @@ h1 .venue { display: inline-block; font-size: 18px; }
 }
 
 /* Music */
-.stereo-shelf {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border: 1px solid var(--line);
-  background: var(--cream);
+.music .liner-notes {
+  padding: 10px 5%;
+  margin: 1em auto;
+  background: #fff2ad;
+  font-size: 17px;
+  text-align: left;
+  display: flow-root;
 }
-.stereo-shelf > * { padding: 14px; }
-.stereo-shelf h2 { margin: 0 0 6px; font-size: 21px; }
-.music #jukebox { flex-direction: column; background: #e4f1ef; border-right: 1px solid var(--line); }
-.music #player { flex-direction: column; gap: 12px; }
-.tracklist ol { margin: 6px 0; padding-left: 24px; }
-.tracklist p { font-size: 16px; margin: 0; }
-.tracklist button { padding: 0; background: transparent; border: 0; color: #0000cc; text-decoration: underline; font: inherit; }
-.tracklist small { margin-left: 12px; color: var(--teal); }
+.liner-notes i { float: right; margin: 0 0 7px 10px; }
+.music .liner-notes a { display: block; margin-block: 5px; }
+.music .liner-notes a:lang(ko) { word-break: keep-all; }
 .strings {
   padding: 6px 0;
   background: #f6e8c7;
@@ -370,10 +367,6 @@ textarea { resize: vertical; min-height: 5em; }
   margin: 15px 0 24px;
 }
 .music .lp { width: 112px; transform: rotate(-8deg); }
-.music .stereo-shelf { background: #ffcbca; border: 2px solid #111; }
-.music #jukebox { background: #161416; color: white; }
-.music #jukebox h2 { color: #ffe76c; font-family: var(--mono); }
-.music .tracklist small { color: #482539; }
 .music .strings { background: #181616; border-color: black; }
 .music .strings kbd { color: #fcda5b; }
 .music .strings i { background: #daceaa; }
@@ -421,10 +414,8 @@ textarea { resize: vertical; min-height: 5em; }
 }
 
 @media (scripting: none) {
-  #guestbook > :not(h1, noscript), .tracklist, .strings, #bass p,
+  #guestbook > :not(h1, noscript), #bass,
   .scope label, .dial { display: none; }
-  .stereo-shelf { display: block; }
-  .music #jukebox { border: none; }
 }
 
 @media (max-width: 680px) {
@@ -458,9 +449,6 @@ textarea { resize: vertical; min-height: 5em; }
   .sample { width: 100%; max-width: 285px; margin: 0 auto; }
   .paper-links { line-height: 1.9; }
   .scope { padding-inline: 7px; }
-  .stereo-shelf { grid-template-columns: 1fr; }
-  .music #jukebox { border: none; border-bottom: 1px solid var(--line); }
-  .music #player { gap: 6px; }
   .map table { font-size: 13px; }
   .map td { line-height: 1.4; padding: 7px 0; }
   .map td:first-child { white-space: nowrap; padding-right: 6px; }

@@ -9,7 +9,7 @@
 - 2026년 12월 22일 네이버 백업에서 가져온 글 191편과 직접 쓴 댓글 224건, 답글 175건을 수록했습니다. 공유 글 17건은 백업의 원문 링크와 작성자의 덧글을 보존합니다. 댓글 백업에는 대화 상대와 원글 주소가 없어 독립된 기록으로 정리했습니다.
 - `public/archive-data.js`는 한국어와 영어를 문단별로 묶습니다. 기계 번역을 바탕으로 제목, 댓글, 시, 주요 수필 등을 별도로 번역하고 검토했습니다. 검색과 정렬은 브라우저에서 처리합니다. 본문이나 검색어를 번역 서비스에 전송하지 않습니다.
 - 첨부 사진 272개와 영상 1개는 `public/archive-media/`에 있습니다. 사진 속 픽셀은 유지하고 위치 정보가 있던 10개의 공개 사본에서 EXIF를 제거했습니다. 별도 파일 없이 외부 참조로만 남은 이미지는 원래 링크를 제공하고, 기기 내부 경로와 접근 키가 든 주소는 제외했습니다.
-- 처음에는 브라우저 언어를 따릅니다. `lang=ko` 또는 `lang=en`을 선택하면 `stay-tune:lang`에 저장합니다. `?id=글번호&compare=1#p3`으로 한영 대조 화면의 세 번째 문단으로 이동합니다. 메인의 Self Collage는 서로 다른 날짜의 글 21편을 오려 붙입니다.
+- 처음에는 브라우저 언어가 한국어면 한국어로, 그 외에는 영어로 엽니다. 대문 오른쪽 위의 언어 링크로 바꾸거나 `?lang=ko` 또는 `?lang=en` 주소를 열면 이 탭에만 선택을 기억합니다. `?id=글번호&compare=1#p3`으로 한영 대조 화면의 세 번째 문단으로 이동합니다.
 - 추가할 때는 항목마다 고유한 ID와 작성일을 유지하고 본문과 번역을 같은 블록에 넣습니다. `node --test`로 첨부 경로, 번역 누락, 발췌문 출처와 페이지 연결을 확인합니다. 원본 백업과 변환용 파일은 배포 디렉터리에 넣지 않습니다.
 
 ## 그림 목차
@@ -17,7 +17,7 @@
 [그림 목차](public/books.html)는 2,500자 이상인 83편과 짧은 글 7편을 열 권으로 묶은 선집입니다. 각 글은 `public/books/`에 한영 본문을 함께 넣은 독립 HTML 파일입니다. 표지를 누르면 그림이 가리키는 문단으로 갑니다. [노르웨이 전기](public/books/norway.html?lang=ko#p7)처럼 영구 주소에 `?lang=ko`, `?lang=en`, `?compare=1`과 `#p문단번호`를 조합할 수 있습니다.
 
 - `scripts/volumes.js`에서 원문 ID, 주소, 색상, 장면의 문단 번호를 관리합니다. 권마다 ImageGen으로 원문의 소재를 그린 3×3 삽화 한 장을 `public/assets/folio-*.webp`에 담았습니다. 그림 순서가 글 순서와 다르면 마지막 값에 0부터 센 그림 위치를 씁니다.
-- 글이나 삽화를 바꾼 뒤 `node scripts/print.js`로 그림 목차, 주소 목록, 개별 HTML을 다시 만들고 `node --test`로 검사합니다. Vercel에는 생성된 파일을 그대로 올립니다. 글만 열면 전체 자료실을 내려받지 않습니다. 검색 결과에서 열면 앞뒤 글과 검색 결과로 돌아가는 링크를 자료실과 같은 순서로 맞춥니다.
+- 글이나 삽화를 바꾼 뒤 `node scripts/print.js`로 대문의 글 링크 90개, 그림 목차, 주소 목록, 개별 HTML을 다시 만들고 `node --test`로 검사합니다. 대문에서는 `BEGIN BOOK LINKS`와 `END BOOK LINKS` 주석 사이만 다시 씁니다. Vercel에는 생성된 파일을 그대로 올립니다. 글만 열면 전체 자료실을 내려받지 않습니다. 검색 결과에서 열면 앞뒤 글과 검색 결과로 돌아가는 링크를 자료실과 같은 순서로 맞춥니다.
 
 ## 미리보기
 
@@ -50,10 +50,11 @@ vercel env run -e production -- node scripts/remove-entry.js 42
 
 - [건물](public/index.html)의 물건 16개를 눌러 다른 문서로 이동합니다. 옥상의 물탱크나 3층 타자기에도 링크가 걸려 있습니다. 예전 서재는 3층 모니터로 들어갑니다.
 - [서재 그림](public/assets/study.webp)의 해님, 창문, 프리즘, 레코드, 책장, 컴퓨터, 종이배, 방명록, 베이스는 각각 다른 링크입니다. 마우스를 올리거나 Tab 키로 선택하면 그림 아래에 힌트가 나옵니다. **Site Map**에서 전체 목록도 볼 수 있습니다.
-- **Fire a photon**을 누르면 검출 횟수가 늘어납니다. 횟수는 브라우저의 로컬 저장소에 기록됩니다.
+- [Self Collage](public/collage.html)에서는 서로 다른 날짜의 글에서 오린 문장 21개를 섞습니다. 문장을 누르면 한 줄만, 가위를 누르면 세 줄 모두 바뀝니다. 날짜는 해당 글의 원래 문단을 엽니다. `?cut=0.1.2`처럼 조합마다 주소가 있어 뒤로 가거나 링크를 복사할 수 있습니다. 전깃줄에 앉은 새 세 마리를 누르면 특별한 조합이 나옵니다.
+- 4층 레이저의 빛이 나오는 곳에 [다락방 실험대](public/attic/beam.html)를 숨겼습니다. **Fire a photon**을 누르면 검출 횟수가 늘어납니다. 횟수는 브라우저의 로컬 저장소에 기록됩니다.
 - 하단의 **Prev**와 **Next**는 모든 페이지를 순서대로 돌고 **Random**은 다른 페이지를 무작위로 고릅니다. 새 페이지를 추가할 때는 앞뒤 페이지의 링크와 `map.html`, `common.js`의 목록도 함께 수정합니다.
 - 책장을 누르면 [Stay Tune](public/writing.html) 목차가 열립니다. 세 장의 삽화와 각 문장의 링크로 글을 찾아갈 수 있습니다. 발췌문 아래에서 한국어 원문을 펼치거나 제목을 눌러 네이버 블로그에서 전문을 읽을 수 있습니다.
-- 대문과 음악실에서 주크박스의 세 곡을 들을 수 있습니다. 음악실에서는 베이스 줄을 클릭해 연주합니다. 키보드의 E, A, D, G 키로도 소리가 납니다.
+- [음악실](public/music.html)에서는 음감 기록을 읽거나 베이스 줄을 클릭해 연주합니다. 키보드의 E, A, D, G 키로도 소리가 납니다.
 - [Stay Tune Mail](public/mail.html)은 사물들이 보낸 편지 형식의 가상 우편함입니다. 제목과 발신자는 각색했고 편지마다 영어 번역과 한국어 발췌문, 네이버 원문 링크를 넣었습니다. 편지 읽음 표시, 냉장고를 열어 본 뒤 달라지는 대문 사진의 표시 여부, [Ficciones](public/mirror.html)에서 보여주는 최근 페이지 이름 6개는 이 탭의 세션 저장소에만 남습니다.
 - [베를린](public/sea.html)에서는 캔버스 위에 손가락이나 마우스로 물결을 그린 뒤 PNG 엽서로 저장합니다. 그림은 서버에 전송하지 않습니다.
 - 건물 1층 검은 고양이와 [딸기라떼 영수증](public/fourth-floor.html)은 [빨간 픽셀 찾기](public/secret.html)로 이어집니다. 사진을 세 번 찍거나 전체를 검사하면 인쇄본, 청록색 버전, 원본을 비교할 수 있습니다. 색 판정은 화면 크기에 따라 보간되기 전 432 × 288 픽셀을 기준으로 합니다. R이 G와 B 각각보다 크면 빨강으로 셉니다.
@@ -66,8 +67,8 @@ vercel env run -e production -- node scripts/remove-entry.js 42
 | --- | --- |
 | [public/index.html](public/index.html) | 대문, 그림 지도, 메뉴와 연구 바로가기 |
 | [public/map.html](public/map.html) | 개별 HTML 문서의 전체 목록 |
-| [public/style.css](public/style.css) | 공통 글꼴, 오브젝트 그림과 이미지 지도, 주크박스 |
-| [public/front.css](public/front.css) | 첫 화면의 콜라주와 모바일 배치 |
+| [public/style.css](public/style.css) | 공통 글꼴, 사물 오리기 그림과 이미지 지도 |
+| [public/front.css](public/front.css) | 대문의 건물, 엽서, 글 목록과 모바일 배치 |
 | [public/rooms.css](public/rooms.css) | 서재, 우편함, 냉장고, 도서관, 원고, 그림판의 스타일 |
 | [public/mail.js](public/mail.js)과 [public/sea.js](public/sea.js), [public/dawn.js](public/dawn.js) | 읽음 표시, 물결 그리기와 로컬 저장, 타자기 |
 | [public/pages.css](public/pages.css) | 연구실, 글 목록, 음악실 등 각 페이지의 테마 |
@@ -77,16 +78,19 @@ vercel env run -e production -- node scripts/remove-entry.js 42
 | [public/darkroom.html](public/darkroom.html), [public/sun.html](public/sun.html), [public/photons.js](public/photons.js), [public/lab.css](public/lab.css) | 고양이 위상 영상과 두 광자 간섭 실험, 실험 수식과 스타일 |
 | [public/maple.html](public/maple.html), [public/maple.js](public/maple.js), [public/maple.css](public/maple.css) | 시럽과 테이프로 만드는 아다마르 게이트 |
 | [public/graffiti.html](public/graffiti.html), [public/graffiti.js](public/graffiti.js), [public/crystal.js](public/crystal.js), [public/microscope.js](public/microscope.js), [public/tilt-gif.js](public/tilt-gif.js) | 다이아몬드 직접 쓰기, 결정 투영과 현미경 모형, GIF 저장 |
-| [public/main.js](public/main.js) | 광자 카운터, 시계, 기존 주소 연결 |
+| [public/main.js](public/main.js) | 시계, 냉장고 공고, 기존 주소 연결 |
 | [public/common.js](public/common.js) | 그림 힌트, 최근 문서, 무작위 이동, 메일 주소 복사, 방명록 초대 |
 | [public/guestbook.js](public/guestbook.js) | 방명록 작성, 도장 선택, 페이지 이동 |
 | [api/guestbook.js](api/guestbook.js)와 [lib](lib) | 방명록 API, 입력 검사와 저장 처리 |
-| [public/jukebox.js](public/jukebox.js) | Web Audio 기반 주크박스의 악보와 재생 동작 |
+| [public/collage.html](public/collage.html), [public/collage.css](public/collage.css), [public/window.js](public/window.js) | Self Collage의 배치, 문장 조합과 원문 링크 |
+| [public/reading.js](public/reading.js), [public/language.js](public/language.js) | 한영 선택과 문서별 링크 |
+| [public/attic/beam.js](public/attic/beam.js) | 다락방의 광자 발사와 검출 횟수 |
+| [public/bass.js](public/bass.js) | Web Audio 기반 베이스 연주 |
 | [public/assets](public/assets) | 건물, 제호, 3×3 오브젝트 묶음, 냉장고, 서재 그림, 88×31 배너, 방명록 도장, 목차 아이콘과 삽화 |
 
 ## 참고한 사이트와 자료
 
-- 글은 Junhyung Cho의 [Stay Tune](https://blog.naver.com/algo7112)에서 발췌했습니다. 세 편의 제목은 이 홈페이지의 묶음 제목입니다. 각 글의 원제와 발행일은 본문에 표시합니다. 영어 번역과 삽화는 AI로 제작했습니다. 건물, 제호, 오브젝트 묶음, 코끼리가 든 크박치즈와 서재 그림은 ImageGen으로 제작했습니다.
+- 글은 Junhyung Cho의 [Stay Tune](https://blog.naver.com/algo7112)에서 발췌했습니다. 세 편의 제목은 이 홈페이지의 묶음 제목입니다. 각 글의 원제와 발행일은 본문에 표시합니다. 영어 번역과 삽화는 AI로 제작했습니다. 건물, 제호, 오브젝트 묶음, 코끼리가 든 크박치즈, 서재, Self Collage 제호와 오려 붙인 그림, 다락방은 ImageGen으로 제작했습니다.
 - [Melonking의 웹메일](https://melonking.net/melon?z=/email/mailclient)에서 글을 가상 편지로 읽는 형식을, [Murderous Maths 연구실](https://www.murderousmaths.co.uk/books/reslab.htm)에서 연습장 낙서와 그림을 타고 탐험하는 구성을 참고했습니다.
 - [Murderous Maths](https://www.murderousmaths.co.uk/)의 하늘색과 남색, [다익스트라 아카이브](https://www.cs.utexas.edu/~EWD/)의 미색과 청록색 목차, [Donald Knuth](https://www-cs-faculty.stanford.edu/~knuth/)의 문장 속 장난스러운 링크를 참고했습니다.
 - [Space Jam 1996](https://www.spacejam.com/1996/)의 그림 지도와 [텍스트 목차](https://www.spacejam.com/1996/cmp/sitemap.html), [초기 웹](https://www.w3.org/History/19921103-hypertext/hypertext/WWW/TheProject.html)의 문장 속 링크를 참고했습니다.

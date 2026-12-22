@@ -88,23 +88,26 @@ input[type=range], input[type=radio] { cursor: pointer; }
 .spot:hover, .spot:focus-visible { outline: 2px dashed var(--wine); outline-offset: -2px; background: #ffffcc38; }
 .room figcaption { margin: 6px 0; font-size: 16px; text-align: center; }
 #hint { color: var(--wine); font-weight: bold; }
-#jukebox, #player, .transport, .volume {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 6px 16px;
+/* Transparent magazine clippings shared by the front door and Self Collage. */
+.scrap {
+  display: inline-block;
+  width: 100px;
+  aspect-ratio: 1;
+  vertical-align: middle;
+  background: url("assets/scraps.webp") 0 0 / 300% 300% no-repeat;
 }
-#jukebox { font-size: 16px; }
-#jukebox > a { font-weight: bold; }
-.transport { gap: 3px; }
-#play { min-width: 56px; }
-.now { font: 15px var(--mono); }
-.volume { gap: 4px; }
-#volume { width: 82px; }
+.shears { background-position: 50% 0; }
+.finger { background-position: 100% 0; }
+.berry { background-position: 0 50%; }
+.reader-cat { background-position: 50% 50%; }
+.sail { background-position: 100% 50%; }
+.fan { background-position: 0 100%; }
+.wings { background-position: 50% 100%; }
+.typewriter { background-position: 100% 100%; }
+html:lang(ko) [data-reading="en"], html:lang(en) [data-reading="ko"],
+html:lang(ko) .local > [lang="en"], html:lang(en) .local > [lang="ko"] { display: none; }
 @media (max-width: 640px) {
   .ring { gap: 3px 7px; font-size: 15px; }
-  #jukebox, #player { gap: 5px 10px; }
   button { min-height: 32px; }
   .room figcaption { font-size: 15px; }
 }

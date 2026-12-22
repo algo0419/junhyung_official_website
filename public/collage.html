@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Self Collage ✂ Stay Tune</title>
+  <link rel="icon" href="assets/mosaic/text.gif">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="collage.css">
+  <script src="reading.js"></script>
+  <script src="language.js" defer></script>
+  <script src="common.js" defer></script>
+  <script src="book-routes.js" defer></script>
+  <script src="window.js" defer></script>
+</head>
+<body>
+  <div class="worktable">
+    <nav class="path">
+      <a href="index.html" data-ko="« 대문">« Home</a>
+      &nbsp; / &nbsp; <a href="writing.html">Stay Tune</a>
+      <a class="language" href="?lang=ko" hidden>한국어</a>
+    </nav>
+    <main>
+      <div class="scrapbook">
+        <h1><img src="assets/self-collage.webp" width="1536" height="1024" alt="Self Collage"></h1>
+        <a class="quote" href="books/self-collage-4.html#p3" data-ko="서로 다른 날짜의 신문에서 오려붙여야 의미가 있는 스크랩북처럼요.">Like a scrapbook. It only makes sense if you cut things out of newspapers from different days.</a>
+        <a class="bird" href="collage.html?cut=6.6.6" aria-label="Three birds"><i class="scrap wings"></i></a>
+        <a class="head" href="books/self-collage-2.html#p6" aria-label="There’s a window in my head"><i class="scrap"></i></a>
+        <div class="clippings">
+          <div>
+            <a class="line" href="books/self-collage-2.html#p6">There’s a window in my head</a>
+            <a class="date" href="books/self-collage-2.html#p6">2024.11.15</a>
+          </div>
+          <div>
+            <a class="line" href="books/lightning.html#p1">Outside, rain pounded on the window.</a>
+            <a class="date" href="books/lightning.html#p1">2022.08.08</a>
+          </div>
+          <div>
+            <a class="line" href="books/self-collage-5.html#p27">I could hear the bass</a>
+            <a class="date" href="books/self-collage-5.html#p27">2025.05.05</a>
+          </div>
+        </div>
+        <a id="new-cut" hidden><i class="scrap shears"></i><b data-ko="다시 오리기">Cut again</b></a>
+      </div>
+      <div class="instructions" hidden>
+        <span data-ko="문장을 누르면 그 줄만 바뀌고, 날짜를 누르면 원문이 열려요.">Click a line to swap it. Follow a date to the original.</span>
+        <button id="copy-cut" data-ko="주소 복사">Copy link</button>
+        <input id="cut-url" type="text" aria-label="Collage URL" readonly hidden>
+      </div>
+      <nav class="issues" aria-label="Self Collage">
+        <a href="books/self-collage.html"><i></i>Self Collage <b>I</b></a>
+        <a href="books/self-collage-2.html"><i></i><b>II</b> 2024.11.15</a>
+        <a href="books/self-collage-3.html"><i></i><b>III</b> 2025.03.16</a>
+        <a href="books/self-collage-4.html"><i></i><b>IV</b> 2025.03.22</a>
+        <a href="books/self-collage-5.html"><i></i><b>V</b> 2025.05.05</a>
+      </nav>
+    </main>
+    <nav class="ring" aria-label="Junhyung’s site tour">
+      <a href="dawn.html" rel="prev">« Prev</a>
+      <a href="index.html">Home</a>
+      <a href="map.html">Site Map</a>
+      <a href="map.html" data-random hidden>Random</a>
+      <a href="writing.html" rel="next">Next »</a>
+    </nav>
+  </div>
+</body>
+</html>

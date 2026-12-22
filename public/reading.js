@@ -1,13 +1,13 @@
 (() => {
   const query = new URLSearchParams(location.search);
   let preferred;
-  try { preferred = localStorage.getItem("stay-tune:lang"); } catch { /* file or private browsing */ }
+  try { preferred = sessionStorage.getItem("stay-tune:lang"); } catch { /* file or private browsing */ }
   const choice = query.get("lang");
   const valid = value => value === "ko" || value === "en";
   const lang = valid(choice) ? choice : valid(preferred) ? preferred
     : navigator.language.startsWith("ko") ? "ko" : "en";
   if (valid(choice)) {
-    try { localStorage.setItem("stay-tune:lang", lang); } catch { /* URL still keeps the language */ }
+    try { sessionStorage.setItem("stay-tune:lang", lang); } catch { /* URL still keeps the language */ }
   }
   const t = (ko, en) => lang === "ko" ? ko : en;
   document.documentElement.lang = lang;

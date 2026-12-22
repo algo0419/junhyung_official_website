@@ -42,7 +42,7 @@ export function preview(directory) {
       }
       const path = url.pathname === "/" ? "/index.html" : url.pathname;
       const type = types[path.split(".").pop()];
-      if (!type || !/^\/(?:assets\/(?:mosaic\/)?|archive-media\/|books\/)?[\w-]+(?:\.[\w-]+)+$/.test(path)) {
+      if (!type || !/^\/(?:assets\/(?:mosaic\/)?|archive-media\/|books\/|attic\/)?[\w-]+(?:\.[\w-]+)+$/.test(path)) {
         res.writeHead(404).end();
         return;
       }
