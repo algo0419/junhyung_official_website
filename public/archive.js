@@ -242,7 +242,14 @@
     const when = date(item);
     if (comments) when.append(node("small", "", item.time));
     const line = comments ? excerpt(item[lang]) : title(item);
-    const subject = node("div", "subject", link(read(item), mark(line)));
+    const entryLink = link(read(item), mark(line));
+    // Give the silent reply a visible link without adding words to the reply itself.
+    if (comments && /^[\s\u3164]*$/u.test(line)) {
+      entryLink.prepend("[ ");
+      entryLink.append(" ]");
+      entryLink.setAttribute("aria-label", t("빈 답글 열기", "Open blank reply"));
+    }
+    const subject = node("div", "subject", entryLink);
     if (needle && !contains(line)) {
       const match = searchable(item).find(contains);
       if (match) subject.append(node("small", "match", mark(excerpt(match))));

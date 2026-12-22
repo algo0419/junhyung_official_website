@@ -39,6 +39,41 @@ test("every entry has a stable ID, date and both languages", () => {
   }
 });
 
+test("comment translations keep line breaks, mentions, links and deliberate repetitions", () => {
+  for (const { id, ko, en } of comments) {
+    assert.equal(en.split("\n").length, ko.split("\n").length, id);
+    if (ko.startsWith("@")) {
+      const mention = ko.match(/^@.*?\*+(?=\s|$)/u)?.[0] || ko.split(" ")[0];
+      assert.ok(en.startsWith(mention), id);
+    }
+    for (const url of ko.match(/https?:\/\/[\w./-]+/g) || []) assert.ok(en.includes(url), id);
+  }
+  const reply = id => comments.find(c => c.id === id);
+  const loop = reply("c202406-1-004");
+  assert.equal(loop.en.split("What? Tanghulu too?").length, loop.ko.split("뭐? 탕후루도?").length);
+  const silence = reply("c202502-1-002");
+  assert.equal(silence.en, silence.ko);
+  const quote = reply("c202408-1-013");
+  assert.equal(posts.find(p => p.id === "223565814399").blocks.find(b => b.ko === quote.ko).en, quote.en);
+});
+
+test("the English acrostics still read down the page", () => {
+  const words = {};
+  for (const c of comments.filter(c => c.enMarks)) {
+    const runs = [...stayTuneRuns(c, "en")];
+    assert.equal(runs.map(([s]) => s).join(""), c.en, c.id);
+    for (const [start] of c.enMarks) assert.ok(start === 0 || c.en[start - 1] === "\n", c.id);
+    words[c.id] = runs.filter(([, tags]) => tags.some(([tag]) => tag === "strong"))
+      .map(([s]) => s).join("").replaceAll(" ", "").toUpperCase();
+  }
+  assert.deepEqual(words, {
+    "c202105-1-001": "LIB", "c202106-1-003": "SMS", "c202106-1-007": "ICEDHOT",
+    "c202106-1-008": "DIARY", "c202106-1-013": "EXAM", "c202106-1-015": "BLOCK",
+    "c202106-1-017": "AGE", "c202106-1-019": "MOMENT", "c202107-1-019": "RICECAKESOUP",
+    "c202406-1-034": "TANJANIA"
+  });
+});
+
 test("every local photo and video belongs to a post, including the poster", () => {
   const names = new Set(posts.flatMap(p => p.blocks.flatMap(b => [b.image, b.video, b.poster].filter(Boolean))));
   assert.equal(names.size, 273);
