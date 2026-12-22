@@ -61,16 +61,6 @@
 .issue figure { margin: 0 auto; max-width: 550px; }
 .issue figure img { display: block; width: 100%; border: 1px solid #50372d; }
 .issue figcaption { margin: 5px 0 18px; font: italic 15px "Times New Roman", Times, serif; color: #49403a; text-align: center; }
-.excerpts { max-width: 622px; margin: auto; }
-.excerpts article { padding: 20px 0; border-top: 1px solid var(--line); }
-.excerpts article:target { border-top: 3px solid var(--wine); }
-.excerpts blockquote { margin: 0; font-size: 20px; line-height: 1.5; }
-.excerpts p:first-child { margin-top: 0; }
-.excerpts h2 { margin: 0 0 8px; font-size: 16px; font-weight: normal; line-height: 1.4; }
-.excerpts time { margin-right: 8px; font-size: 15px; }
-.excerpts details { font: 16px/1.8 "Batang", "AppleMyungjo", serif; word-break: keep-all; overflow-wrap: anywhere; }
-.excerpts summary { color: var(--teal); font-size: 15px; text-decoration: underline; cursor: pointer; }
-.excerpts details[open] { padding: 8px 12px; background: #eff3e3; }
 .endnote { margin: 8px 0; }
 
 @media (max-width: 680px) {
@@ -78,8 +68,6 @@
   .contents a { margin-left: 40%; font-size: 17px; }
   .contents .print { display: block; width: auto; margin: 0 0 6px; }
   .print img { float: left; width: 36%; margin: 4px 4% 8px 0; }
-  .excerpts blockquote { font-size: 18px; }
-  .excerpts time { display: block; }
   .issue-nav { gap: 8px; }
 }
 @media (max-width: 400px) {
@@ -101,7 +89,6 @@
 .fourth .path, .fourth .ring { background: #ffddce; border-color: #a34545; }
 .fourth h1 { font: bold 34px var(--mono); margin-bottom: 8px; color: #73162b; }
 .receipt { max-width: 550px; padding: 9px 0; border-block: 2px dashed; margin: 0 auto 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font: bold 16px var(--mono); }
-.fourth .excerpts article { border-top-style: dashed; }
 .boat { background: #34799b; }
 .boat .sheet { background: #fffaee; border: none; }
 .boat h1 { font: bold 36px var(--pen); color: #0b4299; }
@@ -112,14 +99,110 @@
 .helsinki h1 { font: bold italic clamp(39px, 6vw, 68px)/1 Arial, sans-serif; text-transform: uppercase; color: #ff96c8; letter-spacing: -.04em; transform: rotate(-3deg); }
 .helsinki a:any-link, .helsinki .ring a::before, .helsinki .ring a::after,
 .helsinki .issue-nav a::before, .helsinki .issue-nav a::after { color: #80dcff; }
-.helsinki a:hover, .helsinki [aria-current], .helsinki summary { color: #ffea68; }
+.helsinki a:hover, .helsinki .issue-nav [aria-current] { color: #ffea68; }
 .helsinki .path, .helsinki .ring { background: #102b51; border-color: #ff91ba; }
 .helsinki figcaption, .helsinki h2 { color: #ffa1c5; }
-.helsinki .excerpts article { border-color: #ff91ba; }
-.helsinki .excerpts details[open] { background: #2a2745; }
 @media (max-width: 420px) {
   .writing h1 { font-size: 36px; }
   .writing h1 i { width: 64px; }
   .dead-letter { font-size: 15px; }
   .dead-letter i { width: 40px; margin-right: 3px; }
+}
+
+/* Each cover is an illustrated index. The text lives on the individual leaves. */
+.issue, .writing { overflow-wrap: anywhere; }
+.issue :lang(ko), .contents :lang(ko) { word-break: keep-all; }
+.path .language { float: right; margin-left: .75em; }
+.path::after { content: ""; display: block; clear: both; }
+.issue-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(220px, 1fr);
+  align-items: center;
+  gap: 4%;
+  margin: 22px auto 15px;
+}
+.issue figure { width: 100%; }
+.issue figcaption { line-height: 1.5; margin-bottom: 0; }
+.issue-list h2 { font-size: 22px; margin: 0 0 .35em; }
+.issue-list ol { padding: 0; margin: 0; list-style: none; }
+.issue-list li { margin: 0; border-bottom: 1px dotted; }
+.issue-list li a {
+  display: grid;
+  align-items: baseline;
+  grid-template-columns: 2em 1fr;
+  padding: .37em .1em;
+  font-size: 18px;
+  line-height: 1.35;
+}
+.issue-list b, .passage small { font: bold 15px var(--mono); }
+.issue-list a:is(:hover,:focus-visible) b { transform: translateX(3px); }
+.fourth .receipt { max-width: none; }
+.fourth .issue-list { border-block: 2px dashed; padding-block: 12px; }
+.fourth .issue-list h2 { font: bold 20px var(--mono); }
+.fourth .issue-list li:last-child { border: none; }
+.boat .issue-list { transform: rotate(1deg); color: #4c7193; }
+.boat .issue-list h2 { font-family: var(--pen); }
+.boat .issue-list li { border-bottom-style: solid; border-color: #b1c8dd; }
+.helsinki .issue-list { border-left: 3px double #ff91ba; padding-left: 14px; }
+.helsinki .issue-list h2 { text-transform: uppercase; font: italic bold 25px Arial, sans-serif; }
+.helsinki :focus-visible { outline-color: #ffea68; }
+.leaf .sheet { max-width: 690px; }
+.passage header { margin: 22px 0 20px; text-align: center; }
+.passage h1 { margin: 5px 0 0; font-size: clamp(26px, 4vw, 38px); text-wrap: balance; }
+.helsinki .passage h1 { font-size: clamp(28px, 4.8vw, 46px); }
+.passage .words { display: flow-root; padding: 22px 0; border-block: 1px solid; }
+.fourth .words { border-block-style: dashed; }
+.helsinki .words { border-color: #ff91ba; }
+.passage blockquote { font-size: clamp(19px, 2.6vw, 23px); line-height: 1.52; margin: 0; }
+.passage blockquote:lang(ko) { font: clamp(17px, 2.35vw, 20px)/1.85 Batang, "AppleMyungjo", serif; }
+.passage p:first-child { margin-top: 0; }
+.passage p:last-child { margin-bottom: 0; }
+.vignette { width: 21%; float: right; margin: 0 1% 6px 4%; transform: rotate(6deg); }
+.vignette i { display: block; width: 100%; }
+.vignette:has(img) { width: 35%; }
+.vignette img { display: block; border: 4px solid ivory; box-shadow: 0 1px 4px #25130870; }
+.vignette:is(:hover,:focus-visible) { transform: rotate(-2deg); }
+.passage footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  margin-top: 15px;
+  font-size: 16px;
+}
+.passage time { font-size: 14px; }
+.passage footer a:first-of-type { flex: 1 1 48%; }
+.passage footer a:last-child { white-space: nowrap; font-size: 14px; }
+.turns {
+  padding: 10px 14px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: .8em;
+  align-items: baseline;
+  font-size: 16px;
+  border-top: 1px solid;
+}
+.turns > span { font: 14px var(--mono); white-space: nowrap; }
+.turns a { text-wrap: balance; }
+.turns a:last-child { text-align: right; }
+.fourth .turns { background: #ffddce; border-color: #a34545; }
+.boat .turns { background: #ebf3ff; border-color: #65888c; }
+.helsinki .turns { background: #102b51; border-color: #ff91ba; }
+@media (max-width: 640px) {
+  .issue-spread { display: block; margin: 12px auto; }
+  .issue figure { max-width: 404px; }
+  .issue-list { max-width: 404px; margin: 14px auto 20px; }
+  .issue-list li a { padding-block: 6px; font-size: 17px; }
+  .issue-list h2 { font-size: 19px; }
+  .helsinki .issue-list h2 { font-size: 21px; }
+  .passage header { margin: 16px 0; }
+  .passage .words { padding-block: 15px; }
+  .passage footer { display: block; }
+  .passage footer a:first-of-type { display: block; margin: 6px 0; }
+  .turns { font-size: 15px; padding: 10px 9px; gap: 8px; }
+  .turns :lang(ko) { font-size: 14px; }
+}
+@media (scripting: none) {
+  html:lang(en) .words [data-reading="ko"] { display: block; }
+  .words blockquote + blockquote { margin-top: 1em; }
 }

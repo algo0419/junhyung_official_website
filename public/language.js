@@ -10,6 +10,7 @@
     a.hidden = false;
   }
   if (lang === "ko") {
+    for (const image of document.querySelectorAll("img[data-alt-ko]")) image.alt = image.dataset.altKo;
     for (const el of document.querySelectorAll("[data-ko]")) el.textContent = el.dataset.ko;
     for (const el of document.querySelectorAll("[data-hint]")) {
       el.dataset.label = el.dataset.hint;
@@ -29,6 +30,7 @@
   for (const a of document.querySelectorAll('a[href^="archive.html"], a[href^="books"], a[href^="collage.html"], a[href^="attic/"], a[data-keep-lang]')) {
     if (a.classList.contains("language")) continue;
     const target = new URL(a.href);
+    if (target.searchParams.has("lang")) continue;
     target.searchParams.set("lang", lang);
     a.href = target.href;
   }

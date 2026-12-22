@@ -433,7 +433,7 @@ textarea { resize: vertical; min-height: 5em; }
 }
 
 @media (scripting: none) {
-  #guestbook > :not(h1, noscript), #bass,
+  #guestbook > :not(h1, noscript), .music .bass,
   .scope label, .dial { display: none; }
 }
 

@@ -82,38 +82,66 @@ test("mail has a matching message, English and Korean excerpts, and a source for
   }
 });
 
-test("the latte entrances and the original #latte URL start above the illustration", () => {
-  const floor = pages.get("fourth-floor.html");
-  assert.match(floor, /<body [^>]*id="latte"/);
-  for (const [file, link] of [
-    ["index.html", /href="fourth-floor\.html" class="spot"/],
-    ["coffee.html", /href="fourth-floor\.html">My usual order/],
-    ["secret.html", /href="fourth-floor\.html">Collect your latte!/]
-  ]) {
-    assert.match(pages.get(file), link, file);
+const sections = {
+  "fourth-floor": ["latte", "dawn", "portfolio", "collage", "borges"],
+  "paper-boat": ["boat", "seeing", "thoughts", "shadowbox", "joke", "laugh"],
+  helsinki: ["finland", "perilla", "doner", "airport", "seasons"]
+};
+
+test("cover links, excerpts and old latte entrances point to the start of distinct documents", () => {
+  for (const [file, href] of [
+    ["index.html", "fourth-floor.html"], ["index.html", "helsinki.html"],
+    ["coffee.html", "fourth-floor/latte.html"], ["secret.html", "fourth-floor/latte.html"],
+    ["dawn.html", "fourth-floor/dawn.html"], ["mirror.html", "fourth-floor/borges.html"],
+    ["links.html", "helsinki/airport.html"], ["music.html", "helsinki/perilla.html"],
+    ["fridge.html", "helsinki/doner.html"], ["index.html", "paper-boat/laugh.html"],
+    ["secret.html", "paper-boat/seeing.html?lang=ko"]
+  ]) assert.ok(pages.get(file).includes('href="' + href + '"'), file + " → " + href);
+  const dirs = Object.keys(sections);
+  const all = readdirSync("public", { recursive: true }).filter(f => /\.(js|html)$/.test(f));
+  for (const file of all) {
+    if (file === "archive-data.js") continue;
+    const html = readFileSync(join("public", file), "utf8");
+    assert.doesNotMatch(html, new RegExp("(?:" + dirs.join("|") + ")\\.html(?:\\?[^\"#\\s]*)?#"), file);
   }
+  assert.match(pages.get("music.html"), /<body [^>]*id="bass"/);
 });
 
-test("Stay Tune links each passage to its translation, Korean text and public source", () => {
+test("the three covers and the writing index list all 16 bilingual pages in reading order", () => {
   const contents = pages.get("writing.html").split('<ol class="contents">')[1].split("</ol>")[0];
   const links = [...contents.matchAll(/href="([^"]+)"/g)].map(match => match[1]);
   const expected = [];
-  for (const [name, html] of pages) {
-    if (!html.includes('class="excerpts"')) continue;
-    const entries = [...html.matchAll(/<article id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
-    assert.ok(entries.length, name);
-    for (const [index, [, id, entry]] of entries.entries()) {
-      expected.push(index ? name + "#" + id : name);
-      const source = entry.match(/<blockquote cite="(https:\/\/blog\.naver\.com\/algo7112\/\d+)">/)?.[1];
-      assert.ok(source, id);
-      const [english, korean] = entry.split('<details lang="ko">');
-      assert.match(english, /<p>[\s\S]+<\/p>/, id);
-      assert.match(korean, /<p[^>]*>[\s\S]*[가-힣]/, id);
-      for (const text of [english, korean]) assert.ok(text.includes('href="' + source + '"'), id);
+  const sitemap = readFileSync("public/sitemap.xml", "utf8");
+  const { posts } = JSON.parse(readFileSync("public/archive-data.js", "utf8").trim().slice("window.stayTune = ".length, -1));
+  const normalize = s => s.replace(/<[^>]+>|\s+/g, "");
+  for (const [base, ids] of Object.entries(sections)) {
+    const cover = pages.get(base + ".html");
+    const children = ids.map(id => base + "/" + id + ".html");
+    expected.push(base + ".html", ...children);
+    assert.match(cover, /src="issue\.js"/);
+    assert.doesNotMatch(cover, /<article|class="excerpts"/);
+    assert.deepEqual([...cover.matchAll(/href="([^"]+)" data-passage=/g)].map(m => m[1]), children);
+    for (const [i, file] of children.entries()) {
+      const html = readFileSync(join("public", file), "utf8");
+      assert.ok(sitemap.includes("/" + file + "</loc>"));
+      assert.match(html, /<base href="\.\.\/">/);
+      assert.equal(html.match(/<article\b/g)?.length, 1, file);
+      const quotes = [...html.matchAll(/<blockquote cite="(https:\/\/blog\.naver\.com\/algo7112\/(\d+))" lang="(ko|en)"[^>]*>([\s\S]*?)<\/blockquote>/g)];
+      assert.deepEqual(quotes.map(q => q[3]), ["ko", "en"]);
+      assert.equal(quotes[0][1], quotes[1][1]);
+      assert.ok(html.includes('href="' + quotes[0][1] + '"'), file);
+      const post = posts.find(p => p.id === quotes[0][2]);
+      assert.ok(post && normalize(post.blocks.map(b => b.ko).join("")).includes(normalize(quotes[0][4])), file);
+      assert.match(quotes[1][4], /[a-z]/i);
+      const turns = html.split('<nav class="turns"')[1].split("</nav>")[0];
+      assert.deepEqual([...turns.matchAll(/href="([^"]+)"/g)].map(m => m[1]),
+        [children[i - 1] || base + ".html", children[i + 1] || base + ".html"]);
+      for (const [, path] of html.matchAll(/<(?:a|link|img|script)\b[^>]*?(?:href|src)="([^"?]+)(?:\?[^"]*)?"/g)) {
+        if (!path.startsWith("https:")) assert.ok(statSync(join("public", path), { throwIfNoEntry: false })?.isFile(), file + " → " + path);
+      }
     }
   }
-  assert.ok(expected.length);
-  assert.deepEqual(links.sort(), expected.sort());
+  assert.deepEqual(links, expected);
 });
 
 test("the front door opens real pages for cuttings, stories and the concealed detector", () => {

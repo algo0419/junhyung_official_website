@@ -154,7 +154,9 @@
   background: #fffde2 url("assets/notes.svg");
   scroll-margin-top: 150px;
 }
-.reading-pane article:target, .reading-pane:not(:has(article:target)) article:first-child { display: block; }
+.reading-pane article:target,
+.reading-pane:not(:has(article:target)) article.initial,
+.reading-pane:not(:has(article:target, .initial)) article:first-child { display: block; }
 .reading-pane header { background: #d7dedc; color: #000; text-align: left; padding: 9px 14px; border-bottom: 1px solid #65636a; }
 .reading-pane time { float: right; }
 .reading-pane header:has(.stamped) {

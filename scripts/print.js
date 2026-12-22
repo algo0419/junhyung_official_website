@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { volumes } from "./volumes.js";
 import { clippings } from "./clippings.js";
+import { issues, pathToPiece, printIssues, writingIndex } from "./issues.js";
 import "../public/typography.js";
 
 // Make ordinary HTML files. A bookmarked essay needs neither the rest of
@@ -327,7 +328,8 @@ function allPosts() {
 function sitemap() {
   const pages = readdirSync(root).filter(name => name.endsWith(".html") && name !== "index.html")
     .filter(name => !/\bnoindex\b/i.test(readFileSync(new URL(name, root), "utf8"))).sort();
-  const urls = ["", ...pages, "posts/all.html", ...chronological.map(postPath)];
+  const passages = issues.flatMap(issue => issue.pieces.map(piece => pathToPiece(issue, piece)));
+  const urls = ["", ...pages, ...passages, "posts/all.html", ...chronological.map(postPath)];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(file => "  <url><loc>" + esc(site + file) + "</loc></url>").join("\n")}
@@ -354,8 +356,17 @@ function homeLinks() {
     "\n        " + html.slice(after);
 }
 
+function writingLinks() {
+  const html = readFileSync(new URL("writing.html", root), "utf8").replaceAll("\r\n", "\n");
+  const contents = /<ol class="contents">[\s\S]*?<\/ol>/;
+  if (!contents.test(html)) throw new Error("Missing selected passages");
+  return html.replace(contents, () => '<ol class="contents">\n        ' + writingIndex(label) + '\n      </ol>');
+}
+
 export function* printRun() {
   yield ["index.html", homeLinks()];
+  yield ["writing.html", writingLinks()];
+  yield* printIssues({ entries, postPath, esc, label });
   yield* clippings({ entries, comments, postPath, esc, label });
   const stamps = books.map(({ post, slug, line }) =>
     JSON.stringify({ id: post.id, slug, line, ko: post.title, en: post.titleEn }));
@@ -377,5 +388,6 @@ if (import.meta.main) {
   if (process.argv.includes("--stamps")) thumbnails();
   mkdirSync(new URL("books/", root), { recursive: true });
   mkdirSync(new URL("posts/", root), { recursive: true });
+  for (const issue of issues) mkdirSync(new URL(issue.slug + "/", root), { recursive: true });
   for (const [file, text] of printRun()) writeFileSync(new URL(file, root), text);
 }

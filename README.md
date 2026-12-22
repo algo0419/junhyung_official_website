@@ -65,7 +65,8 @@ vercel env run -e production -- node scripts/remove-entry.js 42
 - [Self Collage](public/collage.html)에서는 서로 다른 날짜의 글에서 오린 문장 21개를 섞습니다. 문장을 누르면 한 줄만, 가위를 누르면 세 줄 모두 바뀝니다. 날짜는 해당 글의 원래 문단을 엽니다. `?cut=0.1.2`처럼 조합마다 주소가 있어 뒤로 가거나 링크를 복사할 수 있습니다. 전깃줄에 앉은 새 세 마리를 누르면 특별한 조합이 나옵니다.
 - 4층 레이저의 빛이 나오는 곳에 [다락방 실험대](public/attic/beam.html)를 숨겼습니다. **Fire a photon**을 누르면 검출 횟수가 늘어납니다. 횟수는 브라우저의 로컬 저장소에 기록됩니다.
 - 하단의 **Prev**와 **Next**는 모든 페이지를 순서대로 돌고 **Random**은 다른 페이지를 무작위로 고릅니다. 새 페이지를 추가할 때는 앞뒤 페이지의 링크와 `map.html`, `common.js`의 목록도 함께 수정합니다.
-- 책장을 누르면 [Stay Tune](public/writing.html) 목차가 열립니다. 세 장의 삽화와 각 문장의 링크로 글을 찾아갈 수 있습니다. 발췌문 아래에서 한국어 원문을 펼치거나 제목을 눌러 네이버 블로그에서 전문을 읽을 수 있습니다.
+- 책장을 누르면 [Stay Tune](public/writing.html) 목차가 열립니다. [4층](public/fourth-floor.html), [종이배](public/paper-boat.html), [헬싱키](public/helsinki.html)는 각각 5개, 6개, 5개 발췌문으로 이어지는 표지입니다. 발췌문은 독립된 한영 페이지이며 제목을 누르면 자료실의 글 전문이 처음부터 열립니다.
+- 발췌문과 순서는 [scripts/issues.js](scripts/issues.js)에서 고친 뒤 `node scripts/print.js`로 반영합니다. 기존 `fourth-floor.html#latte` 등의 북마크는 [public/issue.js](public/issue.js)가 같은 표지에 있는 하위 페이지로 연결합니다. 새 링크에는 [fourth-floor/latte.html](public/fourth-floor/latte.html)처럼 파일 경로를 직접 사용합니다.
 - [음악실](public/music.html)에서는 음감 기록을 읽거나 베이스 줄을 클릭해 연주합니다. 키보드의 E, A, D, G 키로도 소리가 납니다.
 - [Stay Tune Mail](public/mail.html)은 사물들이 보낸 편지 형식의 가상 우편함입니다. 제목과 발신자는 각색했고 편지마다 영어 번역과 한국어 발췌문, 네이버 원문 링크를 넣었습니다. 편지 읽음 표시, 냉장고를 열어 본 뒤 달라지는 대문 사진의 표시 여부, [Ficciones](public/mirror.html)에서 보여주는 최근 페이지 이름 6개는 이 탭의 세션 저장소에만 남습니다.
 - [베를린](public/sea.html)에서는 캔버스 위에 손가락이나 마우스로 물결을 그린 뒤 PNG 엽서로 저장합니다. 그림은 서버에 전송하지 않습니다.

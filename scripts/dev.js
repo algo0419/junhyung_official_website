@@ -43,7 +43,7 @@ export function preview(directory) {
       }
       const path = url.pathname === "/" ? "/index.html" : url.pathname;
       const type = types[path.split(".").pop()];
-      if (!type || !/^\/(?:assets\/(?:mosaic\/)?|archive-media\/|books\/|posts\/|attic\/)?[\w-]+(?:\.[\w-]+)+$/.test(path)) {
+      if (!type || !/^\/(?:assets\/(?:mosaic\/)?|(?:archive-media|books|posts|attic|fourth-floor|paper-boat|helsinki)\/)?[\w-]+(?:\.[\w-]+)+$/.test(path)) {
         res.writeHead(404).end();
         return;
       }

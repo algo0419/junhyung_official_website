@@ -1,5 +1,8 @@
 (() => {
   const links = [...document.querySelectorAll(".mailboxes nav a")];
+  // An incoming link selects the initial letter without scrolling past the inbox.
+  const initial = links.find(a => a.hash.slice(1) === window.reading.query.get("letter")) || links[0];
+  document.getElementById(initial.hash.slice(1)).classList.add("initial");
   // Each letter quotes its own paragraph, which can differ from the
   // one illustrated on the book cover.
   for (const letter of document.querySelectorAll(".reading-pane article")) {
@@ -22,7 +25,7 @@
   } catch { /* Keep read marks in memory. */ }
 
   function openLetter() {
-    const current = links.find(link => link.hash === location.hash) || links[0];
+    const current = links.find(link => link.hash === location.hash) || initial;
     if (!seen.includes(current.hash)) seen.push(current.hash);
     for (const link of links) {
       link.classList.toggle("read", seen.includes(link.hash));
