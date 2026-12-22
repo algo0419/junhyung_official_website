@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The 3 mm cat · Junhyung Cho</title>
+  <link rel="icon" href="assets/mosaic/unknown.gif">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lab.css">
+  <script src="common.js" defer></script>
+  <script type="module" src="darkroom.js"></script>
+</head>
+<body class="darkroom">
+  <div class="experiment">
+    <nav class="path" aria-label="Location"><a href="index.html">Home</a> » <a href="research.html">4F</a> » Darkroom</nav>
+    <main>
+      <h1>The 3 mm cat</h1>
+      <p>The photons the camera detected never touched the cat.</p>
+      <div class="film" role="img" aria-label="Two complementary images of a cat, one dark and one bright">
+        <div class="exposure"><i></i></div>
+        <div class="exposure"><i></i></div>
+      </div>
+      <small>810 nm &nbsp; / &nbsp; two outputs &nbsp; / &nbsp; idealized simulation</small>
+      <section class="dials" hidden aria-label="Phase and shutter">
+        <label for="phase">Can you make both cats disappear with the phase dial?</label>
+        <div class="phase-dial">
+          <span>0°</span><input id="phase" type="range" min="0" max="180" step="5" value="0"><span>180°</span>
+          <output for="phase" id="angle">0°</output>
+        </div>
+        <label><input type="checkbox" id="shutter"> Block the 1550 nm path</label>
+        <p id="escaped" hidden><a href="secret.html">Check downstairs. Someone left the milk out.</a></p>
+      </section>
+      <details>
+        <summary>What did the camera actually see?</summary>
+        <p>In 2014, Gabriela Lemos and colleagues put a silicon plate with a tiny cat etched into it in a beam of 1550 nm light. The plate shifted the phase of the light inside the outline by half a cycle. The camera was blind to that wavelength.</p>
+        <p>Two crystals could each produce a pair of photons. The 1550 nm light from the first crystal passed through the plate and lined up with the corresponding light from the second. When the two origins were indistinguishable, the 810 nm partners interfered. That’s how the cat turned up on camera.</p>
+        <p>What if you block the path between the crystals? The 810 nm beams still reach the camera, but the interference disappears. Turning the phase dial to 90° also hides this particular half-cycle pattern, even with the path open.</p>
+        <p><a href="https://arxiv.org/pdf/1401.4318#page=9">Meet the actual cat in Fig. 4</a> &nbsp; · &nbsp; <a href="https://doi.org/10.1038/nature13586">Nature (2014)</a></p>
+      </details>
+      <p class="aside">[ <a href="paper-boat.html#seeing">Once you know, that’s all you can see.</a> ]</p>
+    </main>
+    <nav class="ring" aria-label="Junhyung’s site tour">
+      <a href="siv.html" rel="prev">« Prev</a>
+      <a href="index.html">Home</a>
+      <a href="map.html">Site Map</a>
+      <a href="map.html" data-random hidden>Random</a>
+      <a href="sun.html" rel="next">Next »</a>
+    </nav>
+  </div>
+</body>
+</html>

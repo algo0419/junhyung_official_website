@@ -2,6 +2,7 @@
 const order = document.querySelector("#drink");
 const cup = document.querySelector("#brew");
 function pour() {
+  document.querySelector("#delivery").classList.toggle("ordered", /^(tequila( blanco)?|데킬라|테킬라)$/i.test(order.value.trim()));
   cup.setAttribute("bgcolor", order.value);
   const rgb = getComputedStyle(cup).backgroundColor.match(/^rgb\((\d+), (\d+), (\d+)\)$/);
   document.querySelector("#color").value = rgb

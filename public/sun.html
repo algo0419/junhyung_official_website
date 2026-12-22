@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A photon from the Sun · Junhyung Cho</title>
+  <link rel="icon" href="assets/mosaic/world2.gif">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lab.css">
+  <script src="common.js" defer></script>
+  <script type="module" src="sun.js"></script>
+</head>
+<body class="sun">
+  <div class="experiment">
+    <nav class="path" aria-label="Location"><a href="index.html">Home</a> » <a href="phoracle.html">PhOracle</a> » Two detectors</nav>
+    <main>
+      <h1>A photon from the Sun</h1>
+      <p>The other photon came from a quantum dot on Earth.</p>
+      <div class="post">
+        <div class="postmark">AIR MAIL &nbsp; ✈ &nbsp; 150,000,000 km</div>
+        <svg class="splitter" viewBox="0 0 500 186" role="img" aria-label="The Sun and a quantum dot send light to opposite inputs of a balanced beam splitter. Its two outputs lead to detectors A and B.">
+          <defs>
+            <pattern id="lines" width="5" height="5" patternUnits="userSpaceOnUse">
+              <path d="M0 5L5 0" stroke="currentColor" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <g stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+            <g transform="translate(66 43)">
+              <path fill="#f4c233" d="M0-40L6-25L19-35L18-18L35-20L25-6L41 0L25 6L35 20L18 18L19 35L6 25L0 40L-6 25L-19 35L-18 18L-35 20L-25 6L-41 0L-25-6L-35-20L-18-18L-19-35L-6-25Z"/>
+              <circle r="21" fill="#ffdf66"/>
+              <path d="M-12-3q4-7 8 0M4-3q4-7 8 0M-10 5q10 10 20 0" fill="none"/>
+            </g>
+            <path d="M398 36l27-22 46 18-28 22Z" fill="#b9cfdf"/>
+            <path d="M398 36v14l45 19V54Zm45 18 28-22v14l-28 23Z" fill="url(#lines)"/>
+            <circle cx="434" cy="34" r="6" fill="#b7281a"/>
+            <path d="M102 52L379 136M402 49L121 136" fill="none" stroke="#a61e20" stroke-dasharray="7 3"/>
+            <path d="M246 66h8v55h-8Z" fill="#a4deee"/>
+            <path d="M75 128h53v44H75Z M372 128h53v44h-53Z" fill="url(#lines)"/>
+            <path d="M70 123h53v44H70Z M377 123h53v44h-53Z" fill="#fffdf4"/>
+          </g>
+          <g fill="currentColor" font-family="Times New Roman, serif" text-anchor="middle" font-size="23" font-style="italic">
+            <text x="151" y="40">Sun</text>
+            <text x="323" y="31">quantum dot</text>
+            <text x="250" y="147">50/50</text>
+            <text x="250" y="170">beam splitter</text>
+            <text x="96" y="153" font-weight="bold">A</text>
+            <text x="404" y="153" font-weight="bold">B</text>
+          </g>
+        </svg>
+        <section id="counts" aria-label="Idealized two-photon simulation" hidden>
+          <p>Can you get one photon at each detector? Try both settings.</p>
+          <fieldset>
+            <legend>Polarizations</legend>
+            <label><input type="radio" name="pol" value="parallel" checked> Parallel ↕ ↕</label>
+            <label><input type="radio" name="pol" value="perpendicular"> Perpendicular ↕ ↔</label>
+          </fieldset>
+          <div class="dispatch">
+            <button type="button" id="pair">Send a pair</button>
+            <button type="button" id="batch">Send 100 pairs</button>
+            <button type="button" id="reset">Reset</button>
+          </div>
+          <table>
+            <thead><tr><th scope="col">Tallies</th><th scope="col">Both A</th><th scope="col">One each</th><th scope="col">Both B</th></tr></thead>
+            <tbody>
+              <tr id="parallel"><th scope="row" aria-label="Parallel">↕ ↕</th><td>0</td><td>0</td><td>0</td></tr>
+              <tr id="perpendicular"><th scope="row" aria-label="Perpendicular">↕ ↔</th><td>0</td><td>0</td><td>0</td></tr>
+            </tbody>
+          </table>
+          <p id="last" role="status">Waiting for the first pair…</p>
+          <small>Ideal simulation. One photon per input. All properties except polarization match.</small>
+        </section>
+      </div>
+      <details id="why">
+        <summary>Why is the middle box so hard to fill?</summary>
+        <p>Two indistinguishable photons enter opposite ports together. The two ways to get one photon at each detector are for both photons to reflect or both to pass through. The probability amplitudes for those two paths cancel. The photons leave together through A or together through B. This is <a href="https://doi.org/10.1103/PhysRevLett.59.2044">Hong–Ou–Mandel interference</a>.</p>
+        <p>Turn one polarization by 90° and the photons can be told apart. Now half the pairs, on average, split up.</p>
+      </details>
+      <details id="sunlight">
+        <summary>Wait, the actual Sun?</summary>
+        <p>Yes. In 2019, Deng and colleagues reported interference between filtered sunlight and light from a semiconductor quantum dot. They matched the spectra and polarization, coupled the light into single-mode fibers and used fast detectors to select overlapping arrivals.</p>
+        <p>In the real experiment the dip in coincidences had a raw visibility of 79.6%. The sources were about 150 million kilometers apart.</p>
+        <p><a href="https://arxiv.org/abs/1905.02868">Read the paper</a> &nbsp; · &nbsp; <a href="https://physics.aps.org/articles/v12/s98">APS Physics</a></p>
+      </details>
+      <p class="aside">[ <a href="siv.html#tuning">Try matching the frequencies of two emitters</a> ]</p>
+    </main>
+    <nav class="ring" aria-label="Junhyung’s site tour">
+      <a href="darkroom.html" rel="prev">« Prev</a>
+      <a href="index.html">Home</a>
+      <a href="map.html">Site Map</a>
+      <a href="map.html" data-random hidden>Random</a>
+      <a href="dawn.html" rel="next">Next »</a>
+    </nav>
+  </div>
+</body>
+</html>

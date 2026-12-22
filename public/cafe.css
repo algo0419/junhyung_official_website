@@ -182,3 +182,19 @@
   .drinks figcaption { font-size: clamp(12px, 3.5vw, 16px); }
   .your-order { padding: 9px; }
 }
+#delivery {
+  display: none;
+  max-width: 405px;
+  padding: 12px;
+  margin: 22px auto;
+  border-block: 2px dashed;
+  background: #fff;
+  color: #1b170e;
+  transform: rotate(-1deg);
+  scroll-margin-top: 15px;
+}
+#delivery:target, #delivery.ordered { display: block; }
+#delivery h2 { display: inline-block; margin: 0 auto 8px; font: bold 23px var(--mono); color: #ae1218; border: 3px double; padding: 1px 7px; }
+#delivery div { font: bold 16px/1.5 var(--mono); }
+#delivery p { margin: 9px auto 3px; }
+#delivery small { font-style: italic; }

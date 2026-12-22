@@ -21,7 +21,7 @@
       <p>I work on fabricating diamond devices for <a href="#tuning">SiV tuning</a>. A cantilever is a beam held at just one end. You can carve it and its support from a single crystal.</p>
 
       <h2>How do you etch <em>underneath</em> the beam?</h2>
-      <fieldset class="fab">
+      <fieldset class="fab" id="fab">
         <legend>Follow the cut at A–A′</legend>
         <div class="fab-steps">
           <label><input type="radio" name="step" value="mask" checked> 1. Pattern</label>
@@ -31,8 +31,10 @@
         </div>
         <div class="fab-pair">
           <figure>
-            <img src="assets/diamond-cantilever.svg" width="440" height="312" alt="A triangular diamond beam fixed on the left and free on the right. A to A-prime cuts across the beam.">
-            <figcaption>Finished cantilever</figcaption>
+            <a href="#needle" title="How far can diamond bend?">
+              <img src="assets/diamond-cantilever.svg" width="440" height="312" alt="A triangular beam, fixed on the left, free on the right, with section A to A-prime. See how far diamond can bend.">
+            </a>
+            <figcaption>Finished cantilever <a href="#needle" aria-label="Can diamond bend?">?</a></figcaption>
           </figure>
           <figure>
             <svg viewBox="0 0 280 184" aria-hidden="true">
@@ -77,10 +79,54 @@
           <p class="patterned"><b>1. Electron-beam lithography.</b> An electron beam writes the outline of the cantilever in resist. After development, a narrow strip remains as an etch mask.</p>
           <p class="etched"><b>2. Vertical plasma etch.</b> Oxygen plasma etches the exposed diamond straight down. The ridge under the mask is still attached all along its base.</p>
           <p class="undercut"><b>3. Angled etch.</b> Ions arriving at an angle cut into the ridge from both sides. Where the cuts meet, a gap opens under the triangular beam.</p>
+          <details class="undercut cage">
+            <summary>Who tilted the chip?</summary>
+            <svg viewBox="0 0 290 142" role="img" aria-label="Ions pass through both sloping mesh faces of a triangular Faraday cage toward a flat diamond chip.">
+              <path d="M15 121L145 16L275 121Z" fill="#e4f1f0" stroke="#13294e" stroke-width="2"/>
+              <path d="M15 121L145 16L275 121" fill="none" stroke="#13294e" stroke-width="7" stroke-dasharray="3 5"/>
+              <g stroke="#b22c1a" stroke-width="2.5" marker-end="url(#ion)">
+                <path d="M48 22l68 84"/><path d="M58 11l77 95"/>
+                <path d="M242 22l-68 84"/><path d="M232 11l-77 95"/>
+              </g>
+              <path d="M95 121v-10h100v10Z" fill="#50bbb9" stroke="#13294e" stroke-width="2"/>
+              <text x="145" y="139" text-anchor="middle" font-size="17">flat chip</text>
+            </svg>
+            <p>Nobody. In one design, the diamond sits flat inside a little tent of aluminum mesh. The electric field accelerates ions roughly perpendicular to each sloping face. They fly through the mesh and reach the chip from two directions at once.</p>
+            <a href="https://doi.org/10.1021/nl302541e">Burek et al., Nano Letters (2012), Fig. 1</a>
+          </details>
           <p class="stripped"><b>4. Mask removal.</b> Strip off the remaining mask. One end of the beam is still part of the block. The other is free to <a href="#tuning">bend</a>.</p>
         </div>
       </fieldset>
       <p class="fab-credit">Schematic of one fabrication method. See <a href="https://arxiv.org/pdf/1512.04166#page=29">Burek et al., Fig. S4</a> for the electron micrographs.</p>
+
+      <aside id="needle" aria-labelledby="needle-title">
+        <a class="fold" href="#fab">[ Close ]</a>
+        <h2 id="needle-title">Push a diamond with a diamond.</h2>
+        <figure>
+          <svg viewBox="0 0 320 156" role="img" aria-label="A diamond indenter can bend a single-crystal diamond nanoneedle, which straightens as the load is removed. Schematic.">
+            <g stroke="#10365b" stroke-width="2" stroke-linejoin="round">
+              <path fill="#c4dad1" d="M17 147H300V128H17Z"/>
+              <path class="straight" fill="#88cecc" d="M144 128L156 28Q160 22 164 28L176 128Z"/>
+              <path class="curved" fill="#88cecc" d="M144 128Q144 64 204 40Q211 39 210 46Q173 81 176 128Z"/>
+              <g class="tip">
+                <path fill="#8299ae" d="M3 3H53L98 38L53 70H3Z"/>
+                <path fill="#dfe2ed" d="M3 25L53 21L98 38L53 48L3 43Z"/>
+                <path d="M53 3V21M53 48V70" fill="none"/>
+              </g>
+            </g>
+            <g font-size="17" font-style="italic" text-anchor="middle">
+              <text class="straight" x="52" y="91">diamond tip</text>
+              <text class="curved" x="87" y="96">tip</text>
+              <path class="curved" d="M101 89L124 67" stroke="#202124"/>
+              <text x="253" y="108">needle</text>
+              <path d="M222 100H187" stroke="#202124"/>
+            </g>
+          </svg>
+          <figcaption><label><input id="push" type="checkbox"> Push the tip</label> &nbsp; <small>schematic</small></figcaption>
+        </figure>
+        <p>Researchers bent tiny single-crystal diamond needles with a diamond tip. Local tensile strain on the outside of the bend reached about <b>9%</b>. When the load came off, the needles sprang back.</p>
+        <p><a href="https://news.mit.edu/2018/bend-stretch-diamond-ultrafine-needles-0419">See the microscope images</a> &nbsp; · &nbsp; <a href="https://doi.org/10.1126/science.aar4165">Banerjee et al. (2018)</a></p>
+      </aside>
 
       <h2 id="tuning">SiV tuning</h2>
       <p>Bending the cantilever changes the strain around a silicon-vacancy (SiV) center inside it. That can <a href="https://arxiv.org/abs/1801.09833">shift the frequency of the light it emits</a>. The goal is to get two centers to emit at the same frequency.</p>
@@ -96,7 +142,14 @@
         <label for="tune">Move the pink peak onto the green one.</label>
         <div class="dial"><span>−40</span><input id="tune" type="range" min="-40" max="40" value="-30" step="1"><span>+40</span></div>
         <small>Illustration with simulated frequency offsets</small>
-        <p id="matched" hidden><a href="paper-boat.html#joke">One will do. No more, no less.</a></p>
+        <div id="matched" hidden>
+          <p><a href="paper-boat.html#joke">One will do. No more, no less.</a></p>
+          <details>
+            <summary>How close is close enough?</summary>
+            <p>Sipahigil and colleagues picked two SiV centers whose optical lines were 52.1 MHz apart. Each line was about 135 MHz wide. There was enough overlap to see <a href="sun.html">two-photon interference</a>.</p>
+            <a href="https://arxiv.org/pdf/1406.4268#page=2">Look at their green and pink peaks in Fig. 3</a>
+          </details>
+        </div>
       </section>
       <p>Two floors down, I’m <a href="music.html#bass">tuning strings</a>.</p>
       <p class="aside-note">[ <a href="https://www.nature.com/articles/s41467-018-04340-3">Inside a strain-tuning device</a> ] &nbsp; [ <a href="phoracle.html">PhOracle</a> ]</p>
@@ -106,7 +159,7 @@
       <a href="index.html">Home</a>
       <a href="map.html">Site Map</a>
       <a href="map.html" data-random hidden>Random</a>
-      <a href="dawn.html" rel="next">Next »</a>
+      <a href="darkroom.html" rel="next">Next »</a>
     </nav>
   </div>
 </body>
