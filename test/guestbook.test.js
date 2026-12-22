@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { volumes } from "../scripts/volumes.js";
 import { emptyBook, guestbook } from "../lib/guestbook.js";
 
 const url = "https://example.org/api/guestbook";
@@ -99,4 +100,20 @@ test("duplicate and burst protection persists between requests and expires", asy
   t.mock.timers.tick(60_001);
   assert.equal((await sign("four")).status, 201);
   assert.equal(store.read().book.recent.length, 1);
+});
+
+test("each printed stamp survives a new session, and unlisted artwork is rejected", async () => {
+  const store = memory(), handle = guestbook(store);
+  const ids = volumes.flatMap(([, , , rows]) => rows.map(([id]) => id));
+  assert.equal(new Set(ids).size, 90);
+  for (const [i, id] of ids.entries()) {
+    const stamp = "post-" + id;
+    const saved = await handle(post({ ...entry, stamp, message: id }, "192.0.2." + i));
+    assert.equal(saved.status, 201);
+    const guest = await guestbook(store)(new Request(url));
+    assert.equal((await guest.json()).entries[0].stamp, stamp);
+  }
+  for (const stamp of ["post-000000000000", ids[0], "post-" + ids[0] + "#", ["post-" + ids[0]]]) {
+    assert.equal((await handle(post({ ...entry, stamp }))).status, 400);
+  }
 });

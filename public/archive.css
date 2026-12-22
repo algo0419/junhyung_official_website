@@ -154,6 +154,9 @@ html:lang(ko) body { font: 16px/1.6 Batang, "AppleMyungjo", serif; }
   line-height: 1.4;
   padding: 8px 6px;
 }
+.illustrated-row { grid-template-columns: 108px 64px 1fr auto; align-items: center; }
+.illustrated-row .stamped { grid-row: 1; grid-column: 2; transform: rotate(-4deg); }
+.illustrated-row:nth-child(even) .stamped { transform: rotate(4deg); }
 .row + .row { border-top: 1px dotted #9d9881; }
 .row:lang(ko) { font: 16px/1.55 Batang, "AppleMyungjo", serif; }
 .row:hover, .row:focus-within, .row:target { background: #fff1b9; }
@@ -272,6 +275,9 @@ article time:lang(ko) { font-family: var(--mono); }
     padding: 7px 3px;
   }
   .row .subject { grid-column: 1 / -1; grid-row: 2; }
+  .illustrated-row { grid-template-columns: 58px 1fr auto; }
+  .illustrated-row .stamped { grid-area: 1 / 1 / 3 / 2; }
+  .illustrated-row .subject { grid-column: 2 / 4; }
   .row time { font-size: 14px; }
   .row time small { display: inline; margin-left: 8px; font-size: 13px; }
   .group { max-width: none; }

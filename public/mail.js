@@ -1,5 +1,19 @@
 (() => {
   const links = [...document.querySelectorAll(".mailboxes nav a")];
+  // Each letter quotes its own paragraph, which can differ from the
+  // one illustrated on the book cover.
+  for (const letter of document.querySelectorAll(".reading-pane article")) {
+    const id = letter.querySelector("blockquote").cite.split("/").pop();
+    const book = window.postage?.byId.get(id);
+    if (!book) continue;
+    const stamp = window.postage.link(book, book.path, letter.dataset.line);
+    const mark = document.createElement("span");
+    mark.className = "cancellation";
+    mark.setAttribute("aria-hidden", "true");
+    mark.textContent = letter.querySelector("time").textContent.toUpperCase();
+    stamp.append(mark);
+    letter.querySelector("header").prepend(stamp);
+  }
   const historyKey = "stay-tune:mail";
   let seen = [];
   try {

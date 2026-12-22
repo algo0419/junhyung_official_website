@@ -68,13 +68,17 @@ test("the room and site map work as alternative entrances", () => {
 test("mail has a matching message, English and Korean excerpts, and a source for each subject", () => {
   const mail = pages.get("mail.html");
   const subjects = [...mail.matchAll(/<a href="#([^"]+)"/g)].map(match => match[1]);
-  const messages = [...mail.matchAll(/<article id="([^"]+)">([\s\S]*?)<\/article>/g)];
+  const archive = readFileSync("public/archive-data.js", "utf8").trim();
+  const { posts } = JSON.parse(archive.slice("window.stayTune = ".length, -1));
+  const messages = [...mail.matchAll(/<article id="([^"]+)" data-line="(\d+)">([\s\S]*?)<\/article>/g)];
   assert.equal(messages.length, 7);
   assert.deepEqual(messages.map(([, id]) => id), subjects);
-  for (const [, id, message] of messages) {
+  for (const [, id, line, message] of messages) {
     const source = message.match(/<blockquote cite="(https:\/\/blog\.naver\.com\/algo7112\/\d+)">[A-Z]/)?.[1];
     assert.ok(source && message.includes('href="' + source + '"'), id);
-    assert.match(message, /<p lang="ko">[가-힣]/, id);
+    const post = posts.find(p => p.id === source.split("/").at(-1));
+    const korean = message.match(/<p lang="ko">([^<]+)<\/p>/)?.[1];
+    assert.ok(korean && post.blocks[line - 1]?.ko.includes(korean), id + " should point to the quoted paragraph");
   }
 });
 

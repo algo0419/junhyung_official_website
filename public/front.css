@@ -168,7 +168,7 @@ html:lang(ko) body { font: 17px/1.55 Batang, AppleMyungjo, serif; }
 .poems span { white-space: nowrap; }
 .poems > a:first-child { font-style: italic; font-size: 1.1em; font-weight: bold; color: #87000f; }
 .poems a { padding: 2px; }
-.rack { display: flex; align-items: end; margin: 0 auto 13px; }
+.rack { filter: drop-shadow(1px 2px 1px #3a251b66); display: flex; align-items: end; margin: 0 auto 13px; }
 .postcard {
   display: block;
   background: #fffce5;
@@ -176,14 +176,14 @@ html:lang(ko) body { font: 17px/1.55 Batang, AppleMyungjo, serif; }
   box-shadow: 1px 2px 0 #30291f5e;
   width: 56%;
   flex: none;
-  padding: 4px 4px 6px;
+  padding: 6px 6px 8px;
   transform: rotate(-5deg);
   font: italic bold 16px/1.15 "Times New Roman", Batang, serif;
 }
-.postcard i { display: block; aspect-ratio: 1.52; background: #1c3055 url(assets/folio-visions.webp) 1% 1% / 312% 312%; margin-bottom: 4px; }
+.postcard i { display: block; aspect-ratio: 1.52; background: #1c3055 url(assets/postage.webp) 0 calc(100% / 9) / 900% 1000%; margin-bottom: 4px; }
 .postcard + .postcard { width: 46%; transform: rotate(7deg); margin: 0 0 -6px -2%; }
 .postcard span:lang(en) { display: inline-block; max-width: 9.2ch; }
-.postcard + .postcard i { background-image: url(assets/folio-stories.webp); }
+.postcard + .postcard i { background-position: 0 0; }
 .postcard:is(:hover,:focus-visible) { position: relative; z-index: 1; transform: rotate(-1deg); }
 .whale { display: flex; align-items: center; line-height: 1.16; transform: rotate(-3deg); }
 .whale i { flex: none; width: 39%; }
@@ -212,8 +212,20 @@ html:lang(ko) body { font: 17px/1.55 Batang, AppleMyungjo, serif; }
 }
 .archive-name { transform: rotate(-5deg); font: bold italic 32px/1 "Times New Roman", serif; color: var(--wine); }
 .album-link { font-weight: bold; }
-.directory { column-count: 3; column-gap: 3.5%; padding: 21px 1%; text-align: left; }
-.shelf { break-inside: avoid; padding: 8px 0 16px; line-height: 1.5; }
+.post-script { margin: 13px 0 0; font-size: 16px; text-wrap: balance; }
+.post-script span { font-style: italic; }
+.post-script a { color: #7a1026; font-weight: bold; padding-inline: 5px; }
+.directory { column-count: 3; column-gap: 3.5%; padding: 15px 1%; text-align: left; }
+.shelf .stamped {
+  float: left;
+  width: 39%;
+  margin: 7px 13px 8px 2px;
+  transform: rotate(-5deg);
+}
+.shelf:nth-child(even) .stamped { float: right; margin: 6px 3px 8px 13px; transform: rotate(5deg); }
+.shelf:nth-child(3n) .stamped { transform: rotate(-2deg); width: 43%; }
+.shelf .stamped:hover { background: transparent; }
+.shelf { display: flow-root; break-inside: avoid; padding: 8px 0 16px; line-height: 1.5; }
 .shelf h2 { font-size: 21px; line-height: 1.2; margin: 0 0 4px; }
 .shelf h2 a { background: #ffeff8; color: #84001a; }
 .shelf h2::before { content: "✻ "; color: #920006; }
@@ -295,6 +307,7 @@ footer address { margin-top: 7px; }
   .rack { grid-area: 1/2/3; width: 95%; margin: auto; }
   .postcard { font-size: clamp(13px,3vw,18px); }
   .postcard span:lang(en) { max-width: 100%; }
+  .postcard:lang(ko) { font-size: clamp(12px, 3vw, 18px); }
   .whale { justify-content: center; }
   .found-books { font-size: clamp(14px,3.4vw,18px); }
   .hello { grid-area: 4/1/5/3; }
@@ -303,9 +316,14 @@ footer address { margin-top: 7px; }
   .timecard strong { font-size: 17px; }
   .archive-bar { margin-top: 12px; font-size: 15px; gap: 4px 13px; padding: 6px 0; }
   .archive-name { font-size: 24px; }
+  .post-script { font-size: 14px; margin: 8px 3% 0; }
+  .shelf .stamped, .shelf:nth-child(3n) .stamped { width: 46%; }
   .directory { column-count: 2; font-size: 15px; padding-top: 6px; }
   .shelf h2 { font-size: 17px; }
   .shelf { padding: 10px 0; }
+}
+@media (max-width: 540px) {
+  .shelf:nth-child(n) .stamped { float: none; margin: 8px auto; width: min(73%, 144px); }
 }
 @media (max-width: 400px) {
   .post a { font-size: 13px; }

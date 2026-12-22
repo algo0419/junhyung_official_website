@@ -30,6 +30,22 @@
     document.title = t("그림 목차", "Illustrated Index") + " · Stay Tune";
     const draw = document.querySelector("[data-draw]");
     const pool = document.querySelectorAll(".postage");
+    const picker = document.querySelector("[data-pick]");
+    const picking = query.get("pick") === "1";
+    picker.hidden = false;
+    if (picking) {
+      document.body.classList.add("picking");
+      const heading = t("방명록에 붙일 우표", "Choose a guestbook stamp");
+      document.title = heading + " · Stay Tune";
+      document.querySelector("h1").textContent = heading;
+      picker.textContent = t("« 방명록으로", "« Back to guestbook");
+      picker.href = "guestbook.html?lang=" + lang + "#guest-form";
+      for (const a of pool) {
+        a.href = "guestbook.html?lang=" + lang + "&stamp=" + a.dataset.post + "#guest-form";
+      }
+    } else {
+      picker.href = "books.html?pick=1&lang=" + lang;
+    }
     const shuffle = () => { draw.href = pool[Math.floor(Math.random() * pool.length)].href; };
     shuffle();
     draw.hidden = false;
@@ -41,6 +57,10 @@
   const picture = document.querySelector(".plate");
   picture.title = t("이 장면이 나오는 문단으로", "Find this scene in the text") + " · " + picture.title;
   keepPlace(document.querySelector(".languages"));
+  const sign = document.createElement("a");
+  sign.href = "guestbook.html?lang=" + lang + "&stamp=" + book + "#guest-form";
+  sign.textContent = t("이 글 우표로 방명록 쓰기", "Sign the guestbook with this stamp");
+  document.querySelector(".book-foot").append(" · ", sign);
 
   // Only a reader following the results of an archive query needs all
   // 191 posts. Preserve the static page and its links if it cannot load.

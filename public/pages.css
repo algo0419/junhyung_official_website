@@ -279,6 +279,23 @@ textarea { resize: vertical; min-height: 5em; }
 .stamps legend { padding: 0; margin-bottom: 5px; }
 .stamps label { display: flex; align-items: center; gap: 3px; cursor: pointer; }
 .stamps input { margin: 0; }
+.guestbook:lang(ko) { font: 16px/1.55 Batang, AppleMyungjo, serif; word-break: keep-all; }
+.stationery {
+  display: flex;
+  gap: 4px 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 4px;
+  margin-bottom: 9px;
+  border-block: 1px dashed #7d849a;
+  font: 15px/1.4 "Times New Roman", Batang, serif;
+}
+.stationery label { min-width: 0; overflow-wrap: anywhere; display: flex; flex: 1 1 220px; align-items: center; gap: 9px; cursor: pointer; }
+.sample-stamp { flex: 0 0 82px; transform: rotate(-5deg); filter: drop-shadow(1px 2px 1px #381b0566); }
+.stationery :checked + .sample-stamp { outline: 2px solid #9e1523; outline-offset: 2px; }
+.stationery :checked ~ .stamp-name { color: var(--wine); font-weight: bold; }
+#choose-stamp { margin-left: auto; }
 .stamps img { width: 28px; height: 28px; object-fit: contain; }
 #book-length { float: right; font-size: 15px; }
 .book-actions { margin-top: 10px; }
@@ -299,6 +316,8 @@ textarea { resize: vertical; min-height: 5em; }
   border-bottom: 1px dotted var(--line);
   overflow-wrap: anywhere;
 }
+#book-entries li.letter { grid-template-columns: clamp(68px, 12vw, 92px) minmax(0, 1fr); }
+.letter .stamped { transform: rotate(-4deg); align-self: start; }
 #book-entries p { margin: 5px 0 0; white-space: pre-wrap; }
 .byline { justify-content: flex-start; flex-wrap: wrap; color: var(--navy); }
 .byline span, .byline time { font: 14px var(--mono); }

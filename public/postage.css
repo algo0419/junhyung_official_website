@@ -1,0 +1,41 @@
+/* One 9 × 10 contact sheet, in the same order as the illustrated index. */
+.stamped {
+  display: block;
+  position: relative;
+  filter: drop-shadow(1px 2px 1px #3a251b66);
+}
+.post-stamp {
+  display: block;
+  box-sizing: border-box;
+  padding: 5.5% 5% 3.5%;
+  background-color: #fffce4;
+  color: #352637;
+  container-type: inline-size;
+}
+.post-stamp::before {
+  content: "";
+  display: block;
+  aspect-ratio: 3/2;
+  background: #e5cd93 url("assets/postage.webp") calc(100% * var(--col) / 8) calc(100% * var(--row) / 9) / 900% 1000% no-repeat;
+}
+.post-stamp::after {
+  content: "STAY TUNE ✶ " attr(data-number);
+  display: block;
+  padding-top: 1%;
+  text-align: center;
+  font: bold 9px/1 "Courier New", monospace;
+  font-size: 11cqw;
+  white-space: pre;
+}
+@supports (mask-composite: intersect) {
+  .post-stamp, .rack .postcard {
+    --holes: #0000 90%, #000;
+    mask: radial-gradient(2px at 0 50%, var(--holes)) 0 0 / 100% 6px round,
+          radial-gradient(2px at 100% 50%, var(--holes)) 0 0 / 100% 6px round,
+          radial-gradient(2px at 50% 0, var(--holes)) 0 0 / 6px 100% round,
+          radial-gradient(2px at 50% 100%, var(--holes)) 0 0 / 6px 100% round;
+    mask-composite: intersect;
+  }
+}
+.stamped:is(:hover, :focus-visible) { z-index: 1; }
+.stamped:is(:hover, :focus-visible) .post-stamp { transform: scale(1.1) rotate(-3deg); }

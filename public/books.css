@@ -63,11 +63,17 @@ html:lang(en) .local > [lang=ko], html:lang(ko) .local > [lang=en],
   margin: 0;
   display: flex;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
   border-block: 1px solid var(--rule);
   font-size: 16px;
   padding: 4px 5%;
 }
-.lucky a::before { content: "⚄ "; color: var(--red); }
+.lucky [data-pick] { font-weight: bold; color: var(--red); }
+.picking .album-head h1 { font-size: clamp(23px, 5vw, 42px); letter-spacing: normal; }
+.picking .lucky { position: sticky; top: 0; z-index: 1; }
+.picking .lucky > span { display: none; }
+.lucky [data-draw]::before { content: "⚄ "; color: var(--red); }
 .collection { padding: 23px 5% 30px; }
 .collection + .collection { border-top: 1px dashed #927a64; }
 .collection h2 {

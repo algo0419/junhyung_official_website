@@ -246,6 +246,11 @@
     }
     const group = comments ? kind(item) : link(archive({ ...list, category: item.category }), category(item));
     row.append(when, subject, node("small", "group", group));
+    const illustrated = !comments && window.postage?.byId.get(item.id);
+    if (illustrated) {
+      row.classList.add("illustrated-row");
+      row.append(window.postage.link(illustrated, read(item)));
+    }
     return row;
   }
 

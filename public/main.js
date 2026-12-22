@@ -15,6 +15,23 @@
   setInterval(tick, 1000);
   $("#year").textContent = new Date().getFullYear();
 
+  // Keep the ninety original title links in print order, with a shortcut
+  // to a different illustrated scene beside each group every morning.
+  function post() {
+    all(".shelf").forEach((shelf, i) => {
+      const book = window.postage.today(i);
+      const stamp = window.postage.link(book);
+      const current = shelf.querySelector(".stamped");
+      if (current) current.replaceWith(stamp);
+      else shelf.querySelector("h2").after(stamp);
+    });
+    $(".post-script").hidden = false;
+  }
+  if (window.postage) {
+    post();
+    window.addEventListener("pageshow", event => { if (event.persisted) post(); });
+  }
+
   all("[data-open]").forEach(button => {
     button.hidden = false;
     button.addEventListener("click", () => {

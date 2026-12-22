@@ -73,3 +73,17 @@ test("the books preserve every numbered paragraph, translation and photo without
     }
   }
 });
+
+test("miniatures follow the album order and point to the same bilingual passages", () => {
+  const stamps = JSON.parse(text("stamp-data.js").trim().split("window.stampBook = ")[1].slice(0, -1));
+  const ordered = volumes.flatMap(([, , , rows]) => rows);
+  assert.equal(stamps.length, ordered.length);
+  assert.ok(statSync("public/assets/postage.webp").size > 0);
+  for (const [n, stamp] of stamps.entries()) {
+    const [id, slug, , line] = ordered[n];
+    const post = posts.find(p => p.id === id);
+    assert.deepEqual(stamp, { id, slug, line, ko: post.title, en: post.titleEn });
+    assert.ok(album.includes('id="' + slug + '" data-post="' + id + '"'));
+    assert.ok(text(routes[id]).includes('id="p' + line + '"'));
+  }
+});

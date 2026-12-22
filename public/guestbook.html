@@ -7,24 +7,29 @@
   <link rel="icon" href="assets/mosaic/index.gif">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="postage.css">
+  <script src="reading.js"></script>
+  <script src="language.js" defer></script>
   <script src="common.js" defer></script>
+  <script src="stamp-data.js" defer></script>
+  <script src="postage.js" defer></script>
   <script src="guestbook.js" defer></script>
 </head>
 <body class="inside guestbook">
   <div class="sheet">
     <nav class="path" aria-label="Location">
-      <a href="index.html">Home</a>
-      » Guestbook
+      <a href="index.html" data-ko="홈">Home</a>
+      » <span data-ko="방명록">Guestbook</span> &nbsp; <a class="language" href="?lang=ko" hidden>한국어</a>
     </nav>
     <main id="guestbook" aria-labelledby="guest-title">
-      <h1 id="guest-title"><a href="sea.html" title="Draw the sea" aria-label="Draw the sea"><i class="cut boat-pin"></i></a> Junhyung’s Guestbook</h1>
-      <p class="lede">[ <a href="#guest-form">Sign the guestbook</a> ] &nbsp; [ <a href="#book-total">Read entries</a> ]</p>
+      <h1 id="guest-title"><a href="sea.html" title="Draw the sea" aria-label="Draw the sea"><i class="cut boat-pin"></i></a> <span data-ko="준형이의 방명록">Junhyung’s Guestbook</span></h1>
+      <p class="lede">[ <a href="#guest-form" data-ko="한마디 남기기">Sign the guestbook</a> ] &nbsp; [ <a href="#book-total" data-ko="방명록 읽기">Read entries</a> ]</p>
       <noscript>Enable JavaScript to read and sign this guestbook.</noscript>
       <form id="guest-form" method="post" action="/api/guestbook">
         <div class="signature">
-          <label>Your name<input name="author" maxlength="32" required autocomplete="nickname"></label>
+          <label><span data-ko="이름">Your name</span><input name="author" maxlength="32" required autocomplete="nickname"></label>
           <fieldset class="stamps">
-            <legend>Pick a stamp</legend>
+            <legend data-ko="도장 고르기">Pick a stamp</legend>
             <label title="Diamond"><input type="radio" name="stamp" value="diamond" checked><img src="assets/diamond.png" alt="Diamond"></label>
             <label title="Earth"><input type="radio" name="stamp" value="earth"><img src="assets/earth.png" alt="Earth"></label>
             <label title="CD"><input type="radio" name="stamp" value="cd"><img src="assets/cd.png" alt="CD"></label>
@@ -33,31 +38,38 @@
             <label title="Hard hat"><input type="radio" name="stamp" value="hat"><img src="assets/hat.png" alt="Hard hat"></label>
           </fieldset>
         </div>
-        <label>Message <span id="book-length">0 / 480</span>
+        <div class="stationery" hidden>
+          <label><input type="radio" name="stamp" id="illustration">
+            <span class="sample-stamp"></span>
+            <span class="stamp-name"></span>
+          </label>
+          <a id="choose-stamp" href="books.html?pick=1">Choose a picture stamp</a>
+        </div>
+        <label><span data-ko="남길 말">Message</span> <span id="book-length">0 / 480</span>
           <textarea name="message" maxlength="480" rows="3" required aria-describedby="public-note" placeholder="Leave a little note..."></textarea>
         </label>
         <input name="website" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="book-actions">
-          <small id="public-note">Everyone can read your entry.</small>
-          <button type="submit">Sign Guestbook</button>
+          <small id="public-note" data-ko="남긴 글은 누구나 볼 수 있어요.">Everyone can read your entry.</small>
+          <button type="submit" data-ko="방명록에 남기기">Sign Guestbook</button>
         </div>
       </form>
       <div class="book-actions book-tools">
-        <strong id="book-total">Guestbook entries</strong>
-        <button id="book-refresh">Refresh</button>
+        <strong id="book-total" data-ko="방명록">Guestbook entries</strong>
+        <button id="book-refresh" data-ko="새로고침">Refresh</button>
       </div>
       <p id="book-status" role="status"></p>
       <div class="book-paper" tabindex="0" role="region" aria-label="Guestbook entries" aria-busy="false">
         <div id="book-empty" hidden>
-          <strong>No signatures yet!</strong>
-          <p>You get the first page.</p>
+          <strong data-ko="아직 아무도 안 왔어요!">No signatures yet!</strong>
+          <p data-ko="첫 장을 써 주세요.">You get the first page.</p>
         </div>
         <ol id="book-entries"></ol>
       </div>
       <div class="book-actions book-pages" hidden>
-        <button id="book-newer">« Newer</button>
+        <button id="book-newer" data-ko="« 새 글">« Newer</button>
         <span id="book-page"></span>
-        <button id="book-older">Older »</button>
+        <button id="book-older" data-ko="예전 글 »">Older »</button>
       </div>
       <template id="book-entry">
         <li>
@@ -68,15 +80,18 @@
           </div>
         </li>
       </template>
-      <p class="book-back">[ <a href="#guest-form">Back to the form</a> ] &nbsp; [ <a class="close" href="index.html">Home</a> ]</p>
+      <p class="book-back">[ <a href="#guest-form" data-ko="다시 쓰러 가기">Back to the form</a> ] &nbsp; [ <a class="close" href="index.html" data-ko="홈">Home</a> ]</p>
     </main>
     <figure class="clipping">
       <a href="paper-boat.html"><img src="assets/boat-small.webp" width="480" height="320" alt="A Paper Boat" loading="lazy"></a>
-      <figcaption>Later I noticed someone had, for some reason, thumbtacked the boat to the wall. So I <a href="sea.html">drew in the sea</a> underneath.<br><a href="paper-boat.html">It’s always fun working with other people.</a></figcaption>
+      <figcaption>
+        <span lang="ko" data-reading="ko">나중에 보니까 왜인지는 몰라도 누군가가 저 종이배를 벽에다 압정으로 붙여 놓았길래, 그 아래 다시 <a href="sea.html">바다를 덧그려 주었다.</a><br><a href="paper-boat.html">공동작업은 언제나 즐겁다.</a></span>
+        <span data-reading="en">Later I noticed someone had, for some reason, thumbtacked the boat to the wall. So I <a href="sea.html">drew in the sea</a> underneath.<br><a href="paper-boat.html">It’s always fun working with other people.</a></span>
+      </figcaption>
     </figure>
     <nav class="ring" aria-label="Junhyung’s site tour">
       <a href="mirror.html" rel="prev">« Prev</a>
-      <a href="index.html">Home</a>
+      <a href="index.html" data-ko="홈">Home</a>
       <a href="map.html">Site Map</a>
       <a href="map.html" data-random hidden>Random</a>
       <a href="secret.html" rel="next">Next »</a>
