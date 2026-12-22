@@ -56,9 +56,10 @@ test("the books preserve every numbered paragraph, translation and photo without
       assert.ok(html.includes('id="p' + (i+1) + '"'));
       if (block.image) assert.ok(blocks[i].includes('src="' + block.image + '"'));
       if (block.rule) assert.ok(blocks[i].includes("<hr>"));
+      const plain = blocks[i].replace(/<\/?(?:strong|em|sup|u|span)(?: class="ink-[a-z]+")?>/g, "");
       for (const item of block.table?.flat() || [block]) {
         for (const code of ["ko", "en"]) {
-          if (item[code]) assert.ok(blocks[i].includes(escape(item[code])), route + " #" + (i+1));
+          if (item[code]) assert.ok(plain.includes(escape(item[code])), route + " #" + (i+1));
         }
       }
     }
@@ -86,4 +87,28 @@ test("miniatures follow the album order and point to the same bilingual passages
     assert.ok(album.includes('id="' + slug + '" data-post="' + id + '"'));
     assert.ok(text(routes[id]).includes('id="p' + line + '"'));
   }
+});
+
+test("the front page leads through five selected articles to the illustrated index", () => {
+  const start = text("index.html").split('<nav class="first-reads"')[1].split("</nav>")[0];
+  const selection = [...start.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(selection, ["two-old-men", "station", "blind-spot", "one-joke", "cyber-archaeology"]
+    .map(slug => "books/" + slug + ".html"));
+  const first = posts.find(p => routes[p.id] === selection[0]);
+  assert.ok(first.blocks.some(b => b.ko && b.en && start.includes(b.ko) && start.includes(b.en)));
+  for (const route of Object.values(routes)) {
+    const i = selection.indexOf(route);
+    const links = [...text(route).matchAll(/<nav class="next-pick">.*?href="([^"]+)"/g)];
+    assert.deepEqual(links.map(m => m[1]), i < 0 ? [] : [selection[i + 1] || "books.html"], route);
+  }
+});
+
+test("static books retain dialogue, stanzas, footnotes and underlined text", () => {
+  const sketch = text("books/sketch.html");
+  assert.ok(sketch.includes("<strong>지수</strong>: 철학과"));
+  assert.ok(sketch.includes("<strong>Jisu</strong>: A PhD"));
+  assert.ok(sketch.includes("<em>레디메이드</em>"));
+  assert.ok(text("books/station.html").includes('stanza"'));
+  assert.ok(text("books/wizard.html").includes("<sup>11</sup>"));
+  assert.ok(text("books/ground.html").includes("<u>"));
 });

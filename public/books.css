@@ -364,8 +364,16 @@ html:lang(en) .local > [lang=ko], html:lang(ko) .local > [lang=en],
   .cover .byline { gap: 9px; }
   .album .path .languages { gap: 6px; }
 }
+.next-pick {
+  margin: 2em 0 0;
+  border-block: 3px double var(--dye);
+  padding: .65em;
+  background: var(--tint);
+  font-size: 17px;
+}
+.next-pick b { display: block; color: var(--dye); font-size: 15px; margin-bottom: 3px; }
 @media print {
-  .scenery, .toolbar, .browse, .book-foot, .end, .running { display: none; }
+  .scenery, .toolbar, .browse, .book-foot, .end, .running, .next-pick { display: none; }
   .bound article.spread { display: block; }
   .bound .cover { position: static; width: auto; transform: none; color: black; background: white; border: none; outline: none; }
   .cover .plate { display: none; }

@@ -33,11 +33,11 @@ html:lang(ko) body { font: 17px/1.55 Batang, AppleMyungjo, serif; }
   display: flex;
   justify-content: space-between;
   gap: 9px;
-  margin: 3px 0 0 14%;
+  margin: 3px 0 0 clamp(0px, 22vw - 181px, 14%);
   font: 14px var(--mono);
   color: #1f3d60;
 }
-.skyline .language { font: 14px/1.3 "Times New Roman", Batang, serif; color: var(--wine); }
+.skyline .language { white-space: nowrap; font: 14px/1.3 "Times New Roman", Batang, serif; color: var(--wine); }
 .masthead h1 { grid-area: 1/1/3/2; position: relative; width: 96%; margin: 0 0 14px; transform: rotate(-1.8deg); }
 .nameplate { display: block; overflow: hidden; padding: 1% 0; }
 .nameplate img { display: block; margin: -6% 0; width: 100%; }
@@ -80,7 +80,53 @@ html:lang(ko) body { font: 17px/1.55 Batang, AppleMyungjo, serif; }
   align-items: center;
   margin: 7px 0 0;
 }
-.room { grid-area: 1/1; }
+.first-reads {
+  grid-area: 1/1;
+  width: 97%;
+  margin: 15px 0 12px 1%;
+  position: relative;
+  isolation: isolate;
+  text-align: left;
+  padding: 9px 2% 11px 21%;
+  font: 16px/1.4 "Times New Roman", Batang, serif;
+}
+.first-reads::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 5%;
+  z-index: -1;
+  background: #fffae6 url(assets/grain.svg);
+  background-blend-mode: soft-light;
+  border-block: 3px double #903124;
+  transform: rotate(-1deg);
+  box-shadow: 2px 3px 0 #39180852;
+}
+.first-reads h2 { margin: 0; line-height: 1.2; font-size: 17px; }
+.first-reads h2 span {
+  display: inline-block;
+  padding: 2px 5px;
+  color: #fff8d8;
+  background: #771e15;
+  font: bold italic 18px/1.1 "Times New Roman", serif;
+  transform: rotate(-3deg);
+}
+.first-reads em { margin-left: .4em; display: inline-block; color: #931c12; font: bold 16px/1.4 var(--pen); }
+.first-story { display: block; padding: 4px 0 2px; line-height: 1.25; }
+.first-story .pinned-stamp {
+  position: absolute;
+  left: 0;
+  top: 48%;
+  width: 19%;
+  transform: translateY(-50%) rotate(-8deg);
+}
+.first-story b { font-size: 1.22em; }
+.first-story q { color: #31202b; font-style: italic; margin-left: .3em; }
+.first-story:is(:hover,:focus-visible) .pinned-stamp { transform: translateY(-50%) rotate(-3deg); }
+.reading-order { text-wrap: pretty; }
+.first-reads:lang(ko) { font-size: 15px; line-height: 1.6; }
+.first-reads:lang(ko) q { font-size: .93em; }
+.reading-order:lang(ko) a { display: inline-block; }
+.room { grid-area: 2/1; }
 .room figcaption { margin-top: 4px; min-height: 25px; }
 .birds, .emitter { position: absolute; }
 .birds { left: 53%; top: 9%; width: 13%; height: 9%; }
@@ -98,7 +144,7 @@ html:lang(ko) body { font: 17px/1.55 Batang, AppleMyungjo, serif; }
   box-shadow: 0 0 8px 4px red;
 }
 .pinboard {
-  grid-area: 1/2;
+  grid-area: 1/2/3/3;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -159,7 +205,7 @@ html:lang(ko) body { font: 17px/1.55 Batang, AppleMyungjo, serif; }
 .worldwide a:first-child { display: block; transform: rotate(3deg); }
 .worldwide b { display: inline-block; margin: 11px 0 1px -7px; background: #ffd5d9; }
 .worldwide > a + a { font-size: 16px; }
-.newsstand { grid-area: 1/3; padding-left: 7%; }
+.newsstand { grid-area: 1/3/3/4; padding-left: 7%; }
 .snip { position: relative; display: block; width: 78%; margin: 0 0 3px 2%; transform: rotate(5deg); }
 .snip img { display: block; }
 .snip i { position: absolute; right: -25%; width: 37%; top: 54%; transform: rotate(-18deg); }
@@ -191,9 +237,9 @@ html:lang(ko) body { font: 17px/1.55 Batang, AppleMyungjo, serif; }
 .found-books { font-size: 17px; line-height: 1.52; }
 .found-books:lang(ko) br { display: none; }
 .found-books:lang(ko) a { display: inline-block; white-space: nowrap; margin: 0 5px; }
-.hello { grid-area: 2/1/3/3; font-size: 18px; margin: 8px auto 0; font-style: italic; text-wrap: balance; }
+.hello { grid-area: 3/1/4/3; font-size: 18px; margin: 8px auto 0; font-style: italic; text-wrap: balance; }
 .hello:lang(ko) { font-size: 16px; font-style: normal; }
-.timecard { grid-area: 2/3; font: italic 16px/1.15 "Times New Roman", Batang, serif; margin: 12px 0 0 5%; }
+.timecard { grid-area: 3/3; font: italic 16px/1.15 "Times New Roman", Batang, serif; margin: 12px 0 0 5%; }
 .timecard strong { display: inline-block; color: #b20000; font: bold 22px var(--mono); transform: rotate(-3deg); }
 .timecard small { font-size: 14px; }
 
@@ -275,7 +321,9 @@ footer address { margin-top: 7px; }
   .post i, .guest i { width: min(10vw,63px); margin: 0 -3px 0 0; flex: none; z-index: 1; }
   .odd-eye { margin: 0; }
   .crossroads { grid-template-columns: 71% 29%; margin-top: 8px; }
-  .pinboard { gap: 5px; padding: 0 0 0 8%; }
+  .first-reads { grid-area: 1/1/2/3; padding-left: 20%; margin-block: 9px 15px; }
+  .first-reads .pinned-stamp { width: 18%; }
+  .pinboard { grid-area: 2/2; gap: 5px; padding: 0 0 0 8%; }
   .room figcaption { font-size: 13px; line-height: 1.25; }
   .bulletin b { display: block; }
   .bulletin > b + br { display: none; }
@@ -292,7 +340,7 @@ footer address { margin-top: 7px; }
   .found strong { display: none; }
   .found i { flex: none; width: min(10vw,68px); }
   .newsstand {
-    grid-area: 2/1/3/3;
+    grid-area: 3/1/4/3;
     display: grid;
     grid-template-columns: 48% 50%;
     gap: 5px 2%;
@@ -310,9 +358,9 @@ footer address { margin-top: 7px; }
   .postcard:lang(ko) { font-size: clamp(12px, 3vw, 18px); }
   .whale { justify-content: center; }
   .found-books { font-size: clamp(14px,3.4vw,18px); }
-  .hello { grid-area: 4/1/5/3; }
+  .hello { grid-area: 5/1/6/3; }
   .hello:lang(ko) { font-size: 14px; }
-  .timecard { grid-area: 3/1/4/3; margin: 8px 0 1px; font-size: 14px; }
+  .timecard { grid-area: 4/1/5/3; margin: 8px 0 1px; font-size: 14px; }
   .timecard strong { font-size: 17px; }
   .archive-bar { margin-top: 12px; font-size: 15px; gap: 4px 13px; padding: 6px 0; }
   .archive-name { font-size: 24px; }
@@ -321,6 +369,12 @@ footer address { margin-top: 7px; }
   .directory { column-count: 2; font-size: 15px; padding-top: 6px; }
   .shelf h2 { font-size: 17px; }
   .shelf { padding: 10px 0; }
+}
+@media (max-width: 540px), (min-width: 761px) and (max-width: 960px) {
+  .first-reads, .first-reads:lang(ko) { font-size: 14px; line-height: 1.42; }
+  .first-reads h2 span { font-size: 15px; }
+  .first-reads em { font-size: 13px; margin-left: .15em; }
+  .first-story q { display: block; margin: 0; }
 }
 @media (max-width: 540px) {
   .shelf:nth-child(n) .stamped { float: none; margin: 8px auto; width: min(73%, 144px); }

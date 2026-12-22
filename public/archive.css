@@ -318,3 +318,28 @@ article time:lang(ko) { font-family: var(--mono); }
   .toolbar .steps { display: none; }
   .path .languages { font-size: 14px; }
 }
+
+/* Naver text runs and paragraph styles, shared with the printed books. */
+.block :is(strong, em, u, sup, span, mark) { line-height: inherit; }
+.block strong { font-weight: 700; }
+.block em { font-style: italic; }
+.block u { text-underline-offset: .15em; }
+.block sup { font-size: .72em; line-height: 0; }
+.block .ink-note { font-size: .94em; }
+.block .ink-small { font-size: .87em; }
+.block .ink-large { font-size: 1.12em; }
+.block .ink-display { font-size: 1.38em; }
+.block .ink-blue { color: #0000c5; }
+.block .ink-slate { color: #345d82; }
+.block .ink-purple { color: #800080; }
+.passage.align-center { text-align: center; }
+.passage.align-right { text-align: right; }
+.passage.quoted { margin-inline: 4%; padding-left: 1em; border-left: 3px double var(--dye, var(--ink)); }
+.passage.section-title { margin-block: 2em 1em; font-size: 1.15em; }
+.block.caption:not(.align-right) { text-align: center; }
+.block.caption p { font-style: italic; font-size: .93em; }
+.poem .block.passage.stanza { margin-top: 1.55em; }
+@media (min-width: 650px) {
+  .passage.align-justify { text-align: justify; }
+  .passage.align-justify:lang(ko) { word-break: normal; }
+}

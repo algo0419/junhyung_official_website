@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { volumes } from "./volumes.js";
+import "../public/typography.js";
 
 // Make ordinary HTML files. A bookmarked essay needs neither the rest of
 // the archive nor a running server. All copy comes from the bilingual backup.
@@ -23,7 +24,6 @@ const label = (ko, en) => `<span class="local">${pair(ko, en)}</span>`;
 const date = post => `<time datetime="${post.date}">${post.date.replaceAll("-", ".")}</time>`;
 const title = book => label(book.post.title, book.post.titleEn);
 const nav = (href, text) => `<a data-read href="${href}">${text}</a>`;
-
 
 function framing({ volume, cell }) {
   // The small inset keeps adjacent pictures out at fractional zoom levels.
@@ -72,7 +72,11 @@ function source(link) {
 function prose(block, tag = "p") {
   const href = block.url && esc(source(block.url));
   return ["ko", "en"].map(lang => {
-    const text = esc(block[lang] || block.ko || "");
+    let text = "";
+    for (const [piece, wrappers] of stayTuneRuns(block, lang)) {
+      text += wrappers.reduce((value, [tag, cls]) =>
+        `<${tag}${cls ? ' class="' + cls + '"' : ""}>${value}</${tag}>`, esc(piece));
+    }
     const body = href ? `<a${href.startsWith("http") ? "" : " data-read"} href="${href}">${text || href}</a>` : text;
     return `<${tag} lang="${lang}">${body}</${tag}>`;
   }).join("");
@@ -95,7 +99,7 @@ function block(b, index, chapters) {
   } else if (b.table) content = table(b.table);
   else if (b.rule) content = "<hr>";
   else if (b.ko || b.en) {
-    type = " passage" + (chapters.includes(n) ? " chapter" : "");
+    type = " passage" + (chapters.includes(n) ? " chapter" : "") + (b.layout ? " " + esc(b.layout) : "");
     content = prose(b);
   } else throw new Error("Unknown block " + n);
   return `<div id="p${n}" class="block${type}">${content}</div>`;
@@ -168,6 +172,25 @@ function contents() {
 </html>`;
 }
 
+// Read the route straight from the front page so the five stories stay in order.
+const front = readFileSync(new URL("index.html", root), "utf8").replaceAll("\r\n", "\n");
+const selection = front.match(/<nav class="first-reads"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+if (!selection) throw new Error("Missing selected articles on home page");
+const picks = [...selection.matchAll(/href="(books\/[^"]+)"/g)].map(([, href]) =>
+  books.find(book => path(book) === href));
+if (!picks.length || picks.includes(undefined) || new Set(picks).size !== picks.length) {
+  throw new Error("Check selected article links");
+}
+
+function nextPick(book) {
+  const at = picks.indexOf(book);
+  if (at === -1) return "";
+  const next = picks[at + 1];
+  const link = next ? nav(path(next), title(next) + " »") :
+    nav("books.html", label("그림 목차로 »", "Illustrated Index »"));
+  return `<nav class="next-pick"><b>${label("추천 글", "Selected Articles")} · ${at + 1}/${picks.length}</b> ${link}</nav>\n        `;
+}
+
 function page(book, index) {
   const { post, volume, line } = book;
   if (!post.blocks[line-1]?.ko) throw new Error("Check illustration link in " + book.slug);
@@ -199,7 +222,7 @@ function page(book, index) {
 ${parts && "          " + parts + "\n"}          <a data-here href="${path(book)}#p${line}">¶ ${line}</a>
         </div>
         ${post.blocks.map((b,i) => block(b,i,chapters)).join("\n        ")}
-        <div class="end">
+        ${nextPick(book)}<div class="end">
           ${nav(path(book), label("고유 주소", "Permalink"))}
           <a href="https://blog.naver.com/algo7112/${post.id}" hreflang="ko">${label("네이버 원문 ↗", "Original on Naver ↗")}</a>
           <a data-here href="${path(book)}#catalog">${label("맨 위로 ↑", "Top ↑")}</a>
@@ -221,7 +244,7 @@ ${parts && "          " + parts + "\n"}          <a data-here href="${path(book)
 // Only this marked part of the hand-written home page comes from the index.
 // Plain links make every story reachable even offline, without a script.
 function homeLinks() {
-  const html = readFileSync(new URL("index.html", root), "utf8").replaceAll("\r\n", "\n");
+  const html = front;
   const start = "<!-- BEGIN BOOK LINKS -->";
   const end = "<!-- END BOOK LINKS -->";
   const before = html.indexOf(start);

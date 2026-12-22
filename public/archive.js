@@ -96,6 +96,8 @@
     for (const key in filters) filters[key] = "";
     needle = "";
   }
+  const escaped = needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replaceAll(" ", "\\s+");
+  const pattern = needle ? new RegExp(escaped, "iu") : null;
   const stamp = item => item.date + (item.time || "") + item.id;
   const rows = collection.filter(matches).sort((a, b) => stamp(b).localeCompare(stamp(a)));
   if (filters.sort) rows.reverse();
@@ -137,8 +139,7 @@
       link(back, label + " " + (position + 1) + " / " + rows.length), neighbor(1));
     if (needle) {
       for (const el of document.querySelectorAll(".passage p, .table [lang], h1 [lang]")) {
-        const text = el.firstElementChild || el;
-        if (contains(text.textContent)) text.replaceChildren(mark(text.textContent));
+        highlight(el);
       }
     }
     return;
@@ -307,10 +308,35 @@
     return url.href;
   }
 
+  // A match can start in plain text and end inside a link or a bold run.
+  // Split only the text nodes touched by the match, keeping their wrappers.
+  function highlight(root) {
+    if (!pattern) return;
+    const match = pattern.exec(root.textContent);
+    if (!match) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const end = match.index + match[0].length;
+    let pos = 0, text = walker.nextNode();
+    while (text && pos < end) {
+      const next = walker.nextNode();
+      const from = Math.max(0, match.index - pos), to = Math.min(text.length, end - pos);
+      pos += text.length;
+      if (to > from) text.replaceWith(text.data.slice(0, from),
+        node("mark", "", text.data.slice(from, to)), text.data.slice(to));
+      text = next;
+    }
+  }
+
   function passage(block, code, tag = "p") {
     const href = destination(block.url);
-    const text = block[code] || block.ko || "";
-    const piece = node(tag, "", href ? link(href, mark(text || href)) : mark(text));
+    const piece = node(tag);
+    const body = href ? link(href, "") : piece;
+    if (href) piece.append(body);
+    for (const [text, wrappers] of stayTuneRuns(block, code)) {
+      body.append(wrappers.reduce((value, [tag, cls]) => node(tag, cls, value), text));
+    }
+    if (href && !body.textContent) body.textContent = href;
+    highlight(piece);
     piece.lang = block[code] ? code : "ko";
     return piece;
   }
@@ -360,6 +386,7 @@
     else if (block.table) section.append(table(block.table));
     else {
       section.classList.add("passage");
+      if (block.layout) section.classList.add(...block.layout.split(" "));
       for (const code of locale) section.append(passage(block, code));
     }
     return section;

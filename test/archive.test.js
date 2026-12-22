@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
+import "../public/typography.js";
 
 // The same file loads in the browser and when a saved copy is opened offline.
 const source = readFileSync("public/archive-data.js", "utf8").trim();
@@ -54,4 +55,34 @@ test("the dated cuttings come from the corresponding archived post", () => {
     assert.equal(post?.date, date.replaceAll(".", "-"), id);
     assert.ok(post.blocks[Number(paragraph) - 1]?.ko?.includes(words), id);
   }
+});
+
+test("archived emphasis stays inside the original text and matches the translation", () => {
+  const counts = { strong: 0, em: 0, u: 0, sup: 0 };
+  const boldPosts = new Set();
+  for (const post of posts) {
+    for (const block of post.blocks.flatMap(b => b.table?.flat() || [b])) {
+      if (!block.koMarks && !block.enMarks) continue;
+      const tags = lang => {
+        const runs = [...stayTuneRuns(block, lang)];
+        assert.equal(runs.map(([s]) => s).join(""), block[lang], post.title);
+        assert.ok(runs.every(([s]) => s.length && s.isWellFormed()), post.title);
+        return new Set(runs.flatMap(([, wrappers]) => wrappers.map(([tag, cls]) => cls || tag)));
+      };
+      const ko = tags("ko");
+      assert.deepEqual(tags("en"), ko, post.title);
+      for (const tag of Object.keys(counts)) if (ko.has(tag)) counts[tag]++;
+      if (ko.has("strong")) boldPosts.add(post.id);
+    }
+  }
+  assert.deepEqual(counts, { strong: 682, em: 56, u: 19, sup: 25 });
+  assert.equal(boldPosts.size, 30);
+});
+
+test("inline formatting cannot add arbitrary tags or attributes", () => {
+  const runs = marks => [...stayTuneRuns({ ko: "abc", koMarks: marks }, "ko")];
+  assert.throws(() => runs([[0, 2, "strong"], [1, 3, "em"]]), /range/);
+  assert.throws(() => runs([[0, 4, "em"]]), /range/);
+  assert.throws(() => runs([[0, 3, "script"]]), /mark/);
+  assert.throws(() => runs([[0, 3, 'ink-small"']]), /mark/);
 });
