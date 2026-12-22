@@ -1,6 +1,6 @@
 # Junhyung Cho’s Home Page
 
-[PhOracle](https://openreview.net/forum?id=MfUUE2aJTB)과 SiV tuning, 에세이, 음악을 담은 Web 1.0 스타일의 개인 홈페이지입니다. [딸기라떼를 주문한 카페와 같은 건물 4층 연구실](https://blog.naver.com/algo7112/224151247766)이 첫 화면의 배경입니다. 정적 홈페이지에서 방명록을 열 때만 Vercel Function을 호출합니다.
+[PhOracle](https://openreview.net/forum?id=MfUUE2aJTB)과 다이아몬드 나노공정 및 SiV 튜닝, 에세이, 음악을 담은 Web 1.0 스타일의 개인 홈페이지입니다. [딸기라떼를 주문한 카페와 같은 건물 4층 연구실](https://blog.naver.com/algo7112/224151247766)이 첫 화면의 배경입니다. 정적 홈페이지에서 방명록을 열 때만 Vercel Function을 호출합니다.
 
 ## 미리보기
 
@@ -69,4 +69,5 @@ vercel env run -e production -- node scripts/remove-entry.js 42
 - [Space Jam 1996](https://www.spacejam.com/1996/)의 그림 지도와 [텍스트 목차](https://www.spacejam.com/1996/cmp/sitemap.html), [초기 웹](https://www.w3.org/History/19921103-hypertext/hypertext/WWW/TheProject.html)의 문장 속 링크를 참고했습니다.
 - [Wortelus](https://wortelus.eu/)의 방명록 초대, [Clifford Pickover](https://sprott.physics.wisc.edu/pickover/home.htm)와 [Murderous Maths](https://www.murderousmaths.co.uk/)의 탐색형 실험을 참고했습니다.
 - [assets/mosaic](public/assets/mosaic)의 GIF는 Kevin Hughes 등이 만든 [Mosaic 및 Apache의 퍼블릭 도메인 아이콘](https://github.com/apache/httpd/blob/trunk/docs/icons/README)입니다.
-- PhOracle 목록과 상세 페이지의 그림은 [프로젝트 공식 저장소의 Fig. 1](https://github.com/algo0419/PhOracle-ICLR2027/blob/main/assets/phoracle-overview.png)입니다. SiV 그래프와 조절기는 개념을 설명하는 모의 예제입니다.
+- PhOracle 목록과 상세 페이지의 그림은 [프로젝트 공식 저장소의 Fig. 1](https://github.com/algo0419/PhOracle-ICLR2027/blob/main/assets/phoracle-overview.png)입니다.
+- [다이아몬드 나노공정](public/siv.html)의 캔틸레버와 단면도는 [Burek 외, 보충 그림 S4](https://arxiv.org/pdf/1512.04166#page=29)의 경사 식각 공정을 참고해 그린 모식도입니다. SiV 그래프와 조절기는 개념을 설명하는 모의 예제입니다.

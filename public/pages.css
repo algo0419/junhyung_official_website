@@ -66,8 +66,7 @@
   gap: 19px;
   align-items: center;
 }
-.sample img, .sample svg { display: block; width: 100%; }
-.sample svg { border: 1px solid; background: white; }
+.sample img { display: block; width: 100%; }
 .project-title { display: flex; gap: 12px; align-items: baseline; }
 .projects p { margin: 5px 0; }
 .project-links { font-size: 16px; }
@@ -78,6 +77,77 @@ h1 .venue { display: inline-block; font-size: 18px; }
 .authors { line-height: 1.3; }
 .paper-figure { margin: 18px 0; }
 .paper-figure figcaption { margin-top: 4px; font-size: 15px; font-style: italic; }
+/* Diamond fabrication. Keep the finished beam in view as the section changes. */
+.fab {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 3px double #415066;
+  background: #fffef6;
+}
+.fab legend { margin: auto; padding: 0 8px; font: bold 17px var(--mono); color: var(--navy); }
+.fab-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 6px;
+  border-block: 1px solid var(--line);
+  background: #e0ecf6;
+}
+.fab-steps label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 2px;
+  color: var(--navy);
+  font: bold 16px "Times New Roman", serif;
+  cursor: pointer;
+}
+.fab-steps label:hover { text-decoration: underline; }
+.fab-steps label:has(:checked) { background: #fff29d; color: var(--wine); }
+.fab-steps input { margin: 0; accent-color: var(--wine); }
+.fab-pair {
+  display: grid;
+  grid-template-columns: 55% 45%;
+  align-items: end;
+  padding: 12px 0 8px;
+}
+.fab figure { text-align: center; margin: 0; padding: 0 10px; }
+.fab figure + figure { border-left: 1px dashed var(--line); }
+.fab-pair img, .fab-pair svg { width: 100%; display: block; margin: 0 auto; }
+.fab-pair img { max-width: 343px; }
+.fab figcaption { font-style: italic; margin-top: 5px; }
+.fab figcaption b, .fab-notes b { color: var(--wine); }
+.fab-notes { padding: 10px 14px; border-top: 1px solid var(--line); background: #ffffdb; }
+.fab-notes p { margin: 0; }
+.fab-credit { font-size: 16px; text-align: center; margin: 6px 0 18px; }
+.fab :is(.etched, .released, .undercut, .stripped),
+.fab:has(input:not([value="mask"]):checked) .patterned,
+.fab:has([value="strip"]:checked) .mask { display: none; }
+.fab:has([value="etch"]:checked) .etched,
+.fab:has([value="release"]:checked) .undercut,
+.fab:has([value="strip"]:checked) .stripped,
+.fab:has([value="release"]:checked, [value="strip"]:checked) .released { display: block; }
+
+/* Older browsers can read the four steps alongside the finished drawing. */
+@supports not selector(:has(input)) {
+  .fab-steps, .fab figure + figure { display: none; }
+  .fab-pair { display: block; }
+  .fab-notes p + p { margin-top: 8px; }
+}
+
+@media (max-width: 580px) {
+  .fab-steps { grid-template-columns: 1fr 1fr; }
+  .fab-steps label { justify-content: start; padding: 12px 0 12px 9px; }
+  .fab { display: flex; flex-direction: column; }
+  .fab-pair { display: contents; }
+  .fab figure:first-child { order: -1; padding-block: 6px; }
+  .fab figure + figure { border: none; padding-block: 6px; }
+  .fab-pair img { max-width: 256px; }
+  .fab-pair svg { max-width: 240px; }
+  .fab-notes { padding: 8px 10px; }
+}
+
 .scope {
   text-align: center;
   max-width: 540px;

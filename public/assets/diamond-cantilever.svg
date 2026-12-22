@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="312" viewBox="0 0 440 312">
+  <title>Diamond cantilever</title>
+  <desc>A beam with a triangular cross section is anchored on the left. The red A to A-prime line marks a cut through the free span.</desc>
+  <defs>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path stroke="#113a51" stroke-width="1" d="M-1 1L1 -1M0 5L5 0M4 6L6 4"/>
+    </pattern>
+    <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r=".8" fill="#408589"/>
+      <circle cx="4.5" cy="4.5" r=".8" fill="#408589"/>
+    </pattern>
+  </defs>
+  <g stroke="#112944" stroke-width="2.2" stroke-linejoin="round">
+    <!-- The etched floor and the unetched block at the root. -->
+    <path fill="#78b7ba" d="M14 169l310 108 96-54v24l-96 54L14 169Z"/>
+    <path fill="url(#hatch)" d="M14 169l310 108v24L14 169Z"/>
+    <path fill="#def3e9" d="M90 195l96-54 234 82-96 54Z"/>
+    <path fill="url(#dots)" d="M90 195l96-54 234 82-96 54Z"/>
+    <path fill="#6ab3ba" d="M14 68l76 26v101l-76-26Z"/>
+    <path fill="url(#hatch)" d="M14 68l76 26v101l-76-26Z"/>
+    <path fill="#88caca" d="M90 94l96-54v101l-96 54Z"/>
+    <path fill="url(#dots)" d="M90 94l96-54v101l-96 54Z"/>
+    <path fill="#306b83" opacity=".32" stroke="none" d="M122 177l32-18 206 72-32 18Z"/>
+    <!-- Both sidewalls of the beam meet at the lower edge. -->
+    <path fill="#418d9b" d="M122 76l206 72 16 22-206-72Z"/>
+    <path fill="url(#hatch)" d="M122 76l206 72 16 22-206-72Z"/>
+    <path fill="#b4e7dd" d="M14 68l96-54 76 26-32 18 206 72-32 18-206-72-32 18Z"/>
+    <path fill="#f7ffed" d="M328 148l32-18-16 40Z"/>
+  </g>
+  <g font-family="Times New Roman, serif" font-size="21" font-style="italic" fill="#112944">
+    <text x="260" y="30">fixed end</text>
+    <text x="351" y="92">free end</text>
+    <path stroke="#112944" stroke-width="1.6" fill="none" d="M251 25h-48l-61 40M390 100v8l-49 31"/>
+    <circle cx="142" cy="65" r="3"/>
+    <circle cx="341" cy="139" r="3"/>
+    <g fill="#af1b16" font-weight="bold">
+      <path stroke="#af1b16" stroke-width="2.8" stroke-dasharray="11 4 2 4" d="M199 137l85-48"/>
+      <text x="172" y="153" paint-order="stroke" stroke="#fffef6" stroke-width="5">A</text>
+      <text x="286" y="87">A′</text>
+    </g>
+  </g>
+</svg>

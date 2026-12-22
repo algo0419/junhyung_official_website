@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SiV tuning · Junhyung Cho</title>
+  <title>Diamond nanofabrication and SiV tuning · Junhyung Cho</title>
   <link rel="icon" href="assets/mosaic/burst.gif">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="pages.css">
@@ -14,12 +14,76 @@
   <div class="sheet">
     <nav class="path" aria-label="Location">
       <a href="index.html">Home</a>
-      » <a href="research.html">Research</a> » SiV tuning
+      » <a href="research.html">Research</a> » Diamond fab
     </nav>
     <main>
-      <h1>SiV tuning</h1>
-      <h2>What am I tuning?</h2>
-      <p>Two <a href="https://www.nature.com/articles/ncomms5739">silicon-vacancy (SiV) centers</a> in diamond can emit light at slightly different frequencies. I’m working on ways to tune one to match the other. Try it below.</p>
+      <h1>Diamond nanofabrication</h1>
+      <p>I work on fabricating diamond devices for <a href="#tuning">SiV tuning</a>. A cantilever is a beam held at just one end. You can carve it and its support from a single crystal.</p>
+
+      <h2>How do you etch <em>underneath</em> the beam?</h2>
+      <fieldset class="fab">
+        <legend>Follow the cut at A–A′</legend>
+        <div class="fab-steps">
+          <label><input type="radio" name="step" value="mask" checked> 1. Pattern</label>
+          <label><input type="radio" name="step" value="etch"> 2. Etch down</label>
+          <label><input type="radio" name="step" value="release"> 3. Undercut</label>
+          <label><input type="radio" name="step" value="strip"> 4. Strip mask</label>
+        </div>
+        <div class="fab-pair">
+          <figure>
+            <img src="assets/diamond-cantilever.svg" width="440" height="312" alt="A triangular diamond beam fixed on the left and free on the right. A to A-prime cuts across the beam.">
+            <figcaption>Finished cantilever</figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 280 184" aria-hidden="true">
+              <defs>
+                <pattern id="section-lines" width="6" height="6" patternUnits="userSpaceOnUse">
+                  <rect width="6" height="6" fill="#b4e7dd"/>
+                  <path d="M0 6L6 0" stroke="#71b2af" stroke-width="1"/>
+                </pattern>
+                <marker id="ion" viewBox="0 0 8 8" markerWidth="5" markerHeight="5" refX="7" refY="4" orient="auto">
+                  <path d="M0 0L8 4L0 8Z" fill="#af1b16"/>
+                </marker>
+              </defs>
+              <g fill="url(#section-lines)" stroke="#112944" stroke-width="2">
+                <path class="patterned" d="M12 50H268V177H12Z"/>
+                <path class="etched" d="M12 115H98V50H182V115H268V177H12Z"/>
+                <path class="released" d="M12 137H268V177H12Z M98 50H182L140 92Z"/>
+                <rect class="mask" x="98" y="37" width="84" height="13" fill="#ffba49"/>
+              </g>
+              <g stroke="#af1b16" stroke-width="2.6" marker-end="url(#ion)">
+                <g class="etched">
+                  <path d="M36 33V100"/>
+                  <path d="M71 33V100"/>
+                  <path d="M209 33V100"/>
+                  <path d="M244 33V100"/>
+                </g>
+                <g class="undercut">
+                  <path d="M21 24L115 118"/>
+                  <path d="M259 24L165 118"/>
+                </g>
+              </g>
+              <g text-anchor="middle" fill="#112944" font-family="Times New Roman, serif" font-style="italic" font-size="20">
+                <text class="mask" x="140" y="26">mask</text>
+                <text class="stripped" x="140" y="36">beam</text>
+                <text class="released" x="140" y="122">gap</text>
+                <text x="140" y="164">diamond</text>
+              </g>
+            </svg>
+            <figcaption>Section <b>A–A′</b></figcaption>
+          </figure>
+        </div>
+        <div class="fab-notes" aria-live="polite">
+          <p class="patterned"><b>1. Electron-beam lithography.</b> An electron beam writes the outline of the cantilever in resist. After development, a narrow strip remains as an etch mask.</p>
+          <p class="etched"><b>2. Vertical plasma etch.</b> Oxygen plasma etches the exposed diamond straight down. The ridge under the mask is still attached all along its base.</p>
+          <p class="undercut"><b>3. Angled etch.</b> Ions arriving at an angle cut into the ridge from both sides. Where the cuts meet, a gap opens under the triangular beam.</p>
+          <p class="stripped"><b>4. Mask removal.</b> Strip off the remaining mask. One end of the beam is still part of the block. The other is free to <a href="#tuning">bend</a>.</p>
+        </div>
+      </fieldset>
+      <p class="fab-credit">Schematic of one fabrication method. See <a href="https://arxiv.org/pdf/1512.04166#page=29">Burek et al., Fig. S4</a> for the electron micrographs.</p>
+
+      <h2 id="tuning">SiV tuning</h2>
+      <p>Bending the cantilever changes the strain around a silicon-vacancy (SiV) center inside it. That can <a href="https://arxiv.org/abs/1801.09833">shift the frequency of the light it emits</a>. The goal is to get two centers to emit at the same frequency.</p>
       <section class="scope" aria-labelledby="scope-title">
         <h2 id="scope-title">Emission spectra</h2>
         <div class="scope-screen">
@@ -34,8 +98,8 @@
         <small>Illustration with simulated frequency offsets</small>
         <p id="matched" hidden><a href="paper-boat.html#joke">One will do. No more, no less.</a></p>
       </section>
-      <p>I can also think of this as <a href="music.html#bass">tuning two strings</a> until they play the same note.</p>
-      <p class="aside-note">More reading &nbsp; [ <a href="https://arxiv.org/abs/1801.09833">Strain tuning in diamond</a> ] &nbsp; [ <a href="phoracle.html">PhOracle</a> ]</p>
+      <p>Two floors down, I’m <a href="music.html#bass">tuning strings</a>.</p>
+      <p class="aside-note">[ <a href="https://www.nature.com/articles/s41467-018-04340-3">Inside a strain-tuning device</a> ] &nbsp; [ <a href="phoracle.html">PhOracle</a> ]</p>
     </main>
     <nav class="ring" aria-label="Junhyung’s site tour">
       <a href="phoracle.html" rel="prev">« Prev</a>
