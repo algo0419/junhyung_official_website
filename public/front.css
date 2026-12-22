@@ -1,5 +1,15 @@
 /* Junhyung’s front door */
-body { background: #c5e7ee; color: #121132; overflow-wrap: anywhere; }
+body {
+  background-color: #4cff45;
+  background-image: linear-gradient(
+    #4cff45 4%, #aaff43 24%, #fff73d 43%, #f6ff4d 49%,
+    #53ffab 72%, #40ffa6 80%, #4cff45 100%
+  );
+  background-size: 100% clamp(910px, 92vw, 1170px);
+  background-repeat: repeat-y;
+  color: #121132;
+  overflow-wrap: anywhere;
+}
 body::before {
   content: "";
   position: fixed;
