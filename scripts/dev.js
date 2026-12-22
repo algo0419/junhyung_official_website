@@ -6,6 +6,7 @@ import { emptyBook, guestbook } from "../lib/guestbook.js";
 
 const types = {
   html: "text/html; charset=utf-8", js: "text/javascript", css: "text/css",
+  jpg: "image/jpeg", jpeg: "image/jpeg", mp4: "video/mp4",
   svg: "image/svg+xml", png: "image/png", gif: "image/gif", webp: "image/webp"
 };
 
@@ -41,12 +42,25 @@ export function preview(directory) {
       }
       const path = url.pathname === "/" ? "/index.html" : url.pathname;
       const type = types[path.split(".").pop()];
-      if (!type || !/^\/(?:assets\/(?:mosaic\/)?)?[\w-]+(?:\.[\w-]+)+$/.test(path)) {
+      if (!type || !/^\/(?:assets\/(?:mosaic\/)?|archive-media\/)?[\w-]+(?:\.[\w-]+)+$/.test(path)) {
         res.writeHead(404).end();
         return;
       }
       const content = readFileSync(new URL("../public" + path, import.meta.url));
-      res.writeHead(200, { "Content-Type": type }).end(content);
+      res.setHeader("Content-Type", type);
+      const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || "");
+      if (type === "video/mp4") {
+        res.setHeader("Accept-Ranges", "bytes");
+        if (range) {
+          const start = Number(range[1]);
+          const end = Math.min(Number(range[2] || content.length - 1), content.length - 1);
+          if (start > end) return res.writeHead(416, { "Content-Range": "bytes */" + content.length }).end();
+          res.setHeader("Content-Range", `bytes ${start}-${end}/${content.length}`);
+          res.writeHead(206, { "Content-Length": end - start + 1 }).end(content.subarray(start, end + 1));
+          return;
+        }
+      }
+      res.writeHead(200, { "Content-Length": content.length }).end(content);
     } catch (error) {
       res.writeHead(error.code === "ENOENT" ? 404 : 500).end();
     }

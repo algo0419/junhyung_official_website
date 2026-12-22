@@ -16,9 +16,15 @@ test("every local link, image, script and fragment has a destination", () => {
     }
     for (const path of paths) {
       if (/^(https:|mailto:)/.test(path)) continue;
-      const [file, anchor] = path.split("#");
+      const [target, anchor] = path.split("#");
+      const file = target.split("?")[0];
       assert.ok(statSync(join("public", file || name), { throwIfNoEntry: false })?.isFile(), name + " → " + path);
-      if (anchor) assert.ok(pages.get(file || name)?.includes('id="' + anchor + '"'), name + " → " + path);
+      if (file === "archive.html" && /^p\d+$/.test(anchor)) {
+        const id = new URL(path, "https://example.test/").searchParams.get("id");
+        const data = readFileSync("public/archive-data.js", "utf8").trim();
+        const { posts } = JSON.parse(data.slice("window.stayTune = ".length, -1));
+        assert.ok(posts.find(p => p.id === id)?.blocks[Number(anchor.slice(1)) - 1], path);
+      } else if (anchor) assert.ok(pages.get(file || name)?.includes('id="' + anchor + '"'), name + " → " + path);
     }
   }
 });

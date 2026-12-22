@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f1dd">
   <title>Junhyung Cho’s Home Page</title>
-  <meta name="description" content="Junhyung Cho’s homepage. Photonics at KAIST, a bass you can play, and English excerpts from Stay Tune.">
+  <meta name="description" content="Junhyung Cho’s homepage. Photonics at KAIST, a bass you can play, and the Stay Tune archive of posts and comments in Korean and English.">
   <meta property="og:title" content="Junhyung Cho's Home Page">
   <meta property="og:type" content="website">
   <meta property="og:description" content="Good music gets a little laugh out of me. Good writing gets a little laugh out of me. Add up all those funny little moments and you get me.">
@@ -15,6 +15,7 @@
   <script src="main.js" defer></script>
   <script src="common.js" defer></script>
   <script src="jukebox.js" defer></script>
+  <script src="window.js" defer></script>
 </head>
 <body id="home" class="homepage">
   <a class="skip" href="#intro">Skip to content</a>
@@ -39,7 +40,18 @@
       </nav>
 
       <main id="intro">
-        <p class="welcome"><b lang="ko">안녕하세요!</b> I’m <a href="about.html">Junhyung Cho</a>. I study <a href="research.html">photonics</a> at <a href="https://www.kaist.ac.kr/en/">KAIST</a>.</p>
+        <p class="welcome">
+          <b lang="ko">안녕하세요!</b>
+          <span data-reading="en">I’m <a href="about.html">Junhyung Cho</a>. I study <a href="research.html">photonics</a> at <a href="https://www.kaist.ac.kr/en/">KAIST</a>.</span>
+          <span data-reading="ko" lang="ko" hidden><a href="https://www.kaist.ac.kr/">KAIST</a>에서 <a href="research.html">광학</a>을 공부하는 <a href="about.html">조준형</a>입니다.</span>
+        </p>
+        <nav class="archive-bar" aria-label="Stay Tune">
+          <a class="archive-name" href="archive.html">Stay Tune</a>
+          <a href="archive.html" data-ko="글 191편">191 posts</a>
+          <a href="archive.html?type=comments" data-ko="댓글 399개">399 comments</a>
+          <a class="snip" href="#collage" title="Self Collage" aria-label="Self Collage">✂</a>
+          <button class="language" lang="ko" hidden>한국어</button>
+        </nav>
         <figure class="room">
           <div class="room-map">
             <img src="assets/house.webp" srcset="assets/house-small.webp 756w, assets/house.webp 1296w"
@@ -47,7 +59,7 @@
               width="1296" height="1080" alt="A four-storey building with a café downstairs and a music room, a study and an optics lab above it.">
             <nav aria-label="Explore the building">
               <a href="links.html" class="spot" aria-label="Satellite dish – Cool links" data-label="Picking up signals from other sites" style="left:10%;top:0;width:25%;height:19%"></a>
-              <a href="mail.html" class="spot" aria-label="Paper caught on a wire – Incoming mail" data-label="Incoming mail!" style="left:58%;top:7%;width:15%;height:12%"></a>
+              <a href="mail.html" class="spot" aria-label="Paper caught on a wire – Incoming mail" data-label="Incoming mail!" style="left:66%;top:7%;width:7%;height:12%"></a>
               <a href="sea.html" class="spot" aria-label="Water tank – Draw the sea" data-label="Where does all this water go?" style="left:75%;top:3%;width:16%;height:16%"></a>
               <a href="phoracle.html" class="spot" aria-label="Laser – PhOracle" data-label="4F · PhOracle, ICLR 2027" style="left:10%;top:21%;width:50%;height:14%"></a>
               <a href="siv.html" class="spot" aria-label="Diamond and microscope – Diamond fabrication" data-label="4F · Etch a diamond cantilever" style="left:60%;top:21%;width:30%;height:14%"></a>
@@ -63,13 +75,16 @@
               <a href="secret.html" class="spot" aria-label="Black cat – Find one red pixel" data-label="1F · Find one red pixel" style="left:68%;top:88%;width:11%;height:10%"></a>
               <a href="about.html#contact" class="spot" aria-label="Chalkboard – Contact me" data-label="1F · E-mail me" style="left:79%;top:81%;width:9%;height:16%"></a>
             </nav>
+            <a class="birds" href="#collage" title="Three birds on the wire" aria-label="Three birds on the wire – a hidden collage"></a>
           </div>
           <figcaption><img src="assets/mosaic/hand.right.gif" width="20" height="22" alt=""> <span id="hint">Click around the building!</span> &nbsp;[ <a href="map.html">Index</a> ]</figcaption>
         </figure>
         <blockquote class="hello" cite="https://blog.naver.com/algo7112/224070120051">
-          <a href="music.html">Good music</a> gets a little laugh out of me.
+          <span data-reading="en"><a href="music.html">Good music</a> gets a little laugh out of me.
           <a href="writing.html">Good writing</a> gets a little laugh out of me.<br>
-          Add up all those funny little moments and <a href="paper-boat.html#laugh">you get me.</a>
+          Add up all those funny little moments and <a href="paper-boat.html#laugh">you get me.</a></span>
+          <span data-reading="ko" lang="ko" hidden>나는 <a href="music.html">좋은 음악</a>을 듣다보면 피식합니다. <a href="writing.html">좋은 글</a>을 읽다 보면 피식합니다.<br>
+          그런 우스운 순간들이 쌓여 <a href="paper-boat.html#laugh">지금의 내가 있습니다.</a></span>
         </blockquote>
       </main>
 
@@ -95,6 +110,33 @@
         </a>
       </aside>
     </div>
+    <section id="collage" aria-labelledby="collage-title">
+      <div class="cuttings">
+        <h2 id="collage-title"><span>Self</span> Collage</h2>
+        <a href="archive.html?id=223806145400" data-ko="서로 다른 날짜의 신문에서 오려붙여야 의미가 있는 스크랩북처럼요.">Like a scrapbook. It only makes sense if you cut things out of newspapers from different days.</a>
+      </div>
+      <div class="clippings" aria-live="polite">
+        <div><button hidden>✂</button><span>There’s a window in my head</span><a href="archive.html?id=223661125660">2024.11.15</a></div>
+        <div><button hidden>✂</button><span>Outside, rain pounded on the window.</span><a href="archive.html?id=222842589886">2022.08.08</a></div>
+        <div><button hidden>✂</button><span>I could hear the bass</span><a href="archive.html?id=223855737997">2025.05.05</a></div>
+      </div>
+      <div class="paste" hidden>
+        <button id="new-cut">
+          <svg viewBox="0 0 151 84" aria-hidden="true" fill="none" stroke="#2b2125" stroke-width="2.3" stroke-linejoin="round">
+            <path fill="#ebe4ce" d="M48 52 89 24Q111 10 150 3L74 41 55 58Z"/>
+            <path fill="#b5b8b0" d="M59 30 139 77Q114 77 83 60L43 37Z"/>
+            <path d="M78 41 142 6M70 43 129 73" stroke="#534646" stroke-width="1.4"/>
+            <path fill="#ac3328" fill-rule="evenodd" d="M50 21Q43 3 24 4C1 5 7 37 36 37L51 39 63 33ZM41 22C33 5 11 10 20 22Q27 31 37 29Q43 29 41 22ZM45 49C26 38 2 45 3 64S41 88 52 61L61 55 56 47ZM40 55C21 47 5 62 18 69Q38 76 43 58Z"/>
+            <circle cx="70" cy="41" r="6" fill="#d6c47b"/>
+            <path d="m67 43 6-4"/>
+          </svg>
+          <b data-ko="다시 오리기">Cut and paste</b>
+        </button>
+        <button id="copy-cut" data-ko="주소 복사">Copy link</button>
+        <button class="language" lang="ko" hidden>한국어</button>
+        <input type="text" id="cut-url" aria-label="Collage URL" readonly hidden>
+      </div>
+    </section>
     <aside class="bottom" aria-label="After hours">
       <p class="timezone"><b>Daejeon, Korea</b><br><time id="clock"></time></p>
       <section id="jukebox" aria-label="Jukebox">

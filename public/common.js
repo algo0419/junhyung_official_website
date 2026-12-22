@@ -4,7 +4,7 @@
 
   const tour = [
     "index", "about", "study", "research", "phoracle",
-    "siv", "graffiti", "darkroom", "sun", "maple", "dawn", "writing", "fourth-floor", "paper-boat",
+    "siv", "graffiti", "darkroom", "sun", "maple", "dawn", "writing", "archive", "fourth-floor", "paper-boat",
     "sea", "helsinki", "music", "links", "mail",
     "fridge", "mirror", "guestbook", "secret", "coffee", "map"
   ];
