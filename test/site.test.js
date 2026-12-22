@@ -82,6 +82,18 @@ test("mail has a matching message, English and Korean excerpts, and a source for
   }
 });
 
+test("the latte entrances and the original #latte URL start above the illustration", () => {
+  const floor = pages.get("fourth-floor.html");
+  assert.match(floor, /<body [^>]*id="latte"/);
+  for (const [file, link] of [
+    ["index.html", /href="fourth-floor\.html" class="spot"/],
+    ["coffee.html", /href="fourth-floor\.html">My usual order/],
+    ["secret.html", /href="fourth-floor\.html">Collect your latte!/]
+  ]) {
+    assert.match(pages.get(file), link, file);
+  }
+});
+
 test("Stay Tune links each passage to its translation, Korean text and public source", () => {
   const contents = pages.get("writing.html").split('<ol class="contents">')[1].split("</ol>")[0];
   const links = [...contents.matchAll(/href="([^"]+)"/g)].map(match => match[1]);
