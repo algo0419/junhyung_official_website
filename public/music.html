@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Music ★ Junhyung Cho</title>
-  <link rel="icon" href="assets/music.png">
+  <title>Music · Junhyung Cho</title>
+  <link rel="icon" href="assets/mosaic/sound2.gif">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="pages.css">
   <script src="common.js" defer></script>
@@ -13,43 +13,32 @@
 <body class="inside music">
   <div class="sheet">
     <nav class="path" aria-label="Location">
-      <a href="index.html"><img class="pixel" src="assets/home.png" width="22" height="22" alt=""> Home</a>
+      <a href="index.html">Home</a>
       » Music
-      <button id="motion" class="win-button" title="Pause animations" aria-label="Pause animations" hidden>Ⅱ</button>
     </nav>
     <main>
-      <h1><img class="pixel" src="assets/music.png" alt=""> Music Room <img class="pixel" src="assets/music.png" alt=""></h1>
+      <h1>Music Room</h1>
       <div class="stereo-shelf">
-      <section class="window" id="jukebox">
-        <h2 class="titlebar">
-          <img src="assets/cd.png" alt="">Jukebox
-        </h2>
-        <div class="panel" id="player">
-          <div class="stereo inset">
-            <div class="display">
-              <img class="pixel" src="assets/cd.png" alt="" width="43" height="43">
-              <div>
-                <div id="elapsed">00:00</div>
-                <div class="equalizer" aria-hidden="true"></div>
-              </div>
+        <section id="jukebox">
+          <h2>Jukebox</h2>
+          <div id="player" hidden>
+            <span class="now"><span id="track" aria-live="polite">01. Dial-Up</span> &nbsp;<span id="elapsed">00:00</span></span>
+            <div class="transport">
+              <button id="previous" aria-label="Previous track">Prev</button>
+              <button id="play">Play</button>
+              <button id="stop">Stop</button>
+              <button id="next" aria-label="Next track">Next</button>
             </div>
-            <div id="track" aria-live="polite">01. Dial-Up</div>
+            <label class="volume">Vol. <input id="volume" type="range" min="0" max="100" value="40" aria-label="Volume"></label>
           </div>
-          <div class="transport">
-            <button id="previous" class="win-button" title="Previous track" aria-label="Previous track"><i></i></button>
-            <button id="play" class="win-button" title="Play" aria-label="Play"><i></i></button>
-            <button id="stop" class="win-button" title="Stop" aria-label="Stop"><i></i></button>
-            <button id="next" class="win-button" title="Next track" aria-label="Next track"><i></i></button>
-          </div>
-          <label class="volume"><img class="pixel" src="assets/music.png" alt="Volume" width="19" height="19"><input id="volume" type="range" min="0" max="100" value="40" aria-label="Volume"></label>
-        </div>
-      </section>
+          <noscript>Enable JavaScript to hear the music.</noscript>
+        </section>
         <div class="tracklist">
           <h2>Side A</h2>
           <ol>
-            <li><button data-song="0" hidden>► Dial-Up</button> <small>104 BPM</small></li>
-            <li><button data-song="1" hidden>► Bass.exe</button> <small>119 BPM</small></li>
-            <li><button data-song="2" hidden>► Night Bus</button> <small>81 BPM</small></li>
+            <li><button data-song="0" hidden>Dial-Up</button> <small>104 BPM</small></li>
+            <li><button data-song="1" hidden>Bass.exe</button> <small>119 BPM</small></li>
+            <li><button data-song="2" hidden>Night Bus</button> <small>81 BPM</small></li>
           </ol>
           <p>Three short loops. Your browser plays every note.</p>
         </div>
@@ -72,7 +61,7 @@
     </main>
     <nav class="ring" aria-label="Junhyung’s site tour">
       <a href="helsinki.html" rel="prev">« Prev</a>
-      <a href="index.html"><img class="pixel" src="assets/home.png" width="20" height="20" alt="">Home</a>
+      <a href="index.html">Home</a>
       <a href="map.html">Site Map</a>
       <a href="map.html" data-random hidden>Random</a>
       <a href="links.html" rel="next">Next »</a>

@@ -10,7 +10,11 @@ test("every local link, image, script and fragment has a destination", () => {
   for (const [name, html] of pages) {
     const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
     assert.equal(new Set(ids).size, ids.length, "duplicate id on " + name);
-    for (const [, path] of html.matchAll(/\b(?:href|src|data-gif)="([^"]+)"/g)) {
+    const paths = [...html.matchAll(/\b(?:href|src)="([^"]+)"/g)].map(match => match[1]);
+    for (const [, srcset] of html.matchAll(/\bsrcset="([^"]+)"/g)) {
+      for (const candidate of srcset.split(",")) paths.push(candidate.trim().split(/\s+/)[0]);
+    }
+    for (const path of paths) {
       if (/^(https:|mailto:)/.test(path)) continue;
       const [file, anchor] = path.split("#");
       assert.ok(statSync(join("public", file || name), { throwIfNoEntry: false })?.isFile(), name + " → " + path);
@@ -39,7 +43,11 @@ test("the tour visits every page once and works with JavaScript turned off", () 
 test("the room and site map work as alternative entrances", () => {
   const room = pages.get("index.html").split('<nav aria-label="Explore my room">')[1].split("</nav>")[0];
   const spots = [...room.matchAll(/<a href="([^"]+)"[^>]*aria-label="([^"]+)"/g)];
-  assert.equal(spots.length, 8);
+  const destinations = spots.map(([, path]) => path).sort();
+  assert.deepEqual(destinations, [
+    "about.html", "guestbook.html", "links.html", "map.html", "music.html",
+    "music.html#bass", "paper-boat.html", "research.html", "writing.html"
+  ]);
   for (const name of pages.keys()) {
     if (name !== "map.html") assert.ok(pages.get("map.html").includes('href="' + name + '"'), name);
   }

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SiV tuning ★ Junhyung Cho</title>
-  <link rel="icon" href="assets/diamond.png">
+  <title>SiV tuning · Junhyung Cho</title>
+  <link rel="icon" href="assets/mosaic/burst.gif">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="pages.css">
   <script src="common.js" defer></script>
@@ -13,20 +13,19 @@
 <body class="inside siv">
   <div class="sheet">
     <nav class="path" aria-label="Location">
-      <a href="index.html"><img class="pixel" src="assets/home.png" width="22" height="22" alt=""> Home</a>
+      <a href="index.html">Home</a>
       » <a href="research.html">Research</a> » SiV tuning
-      <button id="motion" class="win-button" title="Pause animations" aria-label="Pause animations" hidden>Ⅱ</button>
     </nav>
     <main>
-      <h1><img src="assets/diamond.png" data-gif="assets/diamond.gif" alt=""> SiV tuning <img src="assets/diamond.png" data-gif="assets/diamond.gif" alt=""></h1>
+      <h1>SiV tuning</h1>
       <h2>What am I tuning?</h2>
       <p>Two <a href="https://www.nature.com/articles/ncomms5739">silicon-vacancy (SiV) centers</a> in diamond can emit light at slightly different frequencies. I’m working on ways to tune one to match the other. Try it below.</p>
-      <section class="scope window" aria-labelledby="scope-title">
-        <h2 class="titlebar" id="scope-title"><img src="assets/bolt.png" alt="">Spectrum.exe</h2>
-        <div class="scope-screen inset">
+      <section class="scope" aria-labelledby="scope-title">
+        <h2 id="scope-title">Emission spectra</h2>
+        <div class="scope-screen">
           <svg viewBox="0 0 360 96" role="img" aria-label="A fixed green line and a movable pink line on a frequency axis">
-            <path fill="none" stroke="#8eff38" stroke-width="3" d="M4 86 H148 Q175 86 178 25 Q180 -1 182 25 Q185 86 212 86 H356"/>
-            <path id="signal" transform="translate(-90 0)" fill="none" stroke="#ff68ca" stroke-width="2" d="M-120 86 H148 Q175 86 178 25 Q180 -1 182 25 Q185 86 212 86 H480"/>
+            <path fill="none" stroke="#167052" stroke-width="3" d="M4 86 H148 Q175 86 178 25 Q180 -1 182 25 Q185 86 212 86 H356"/>
+            <path id="signal" transform="translate(-90 0)" fill="none" stroke="#c12664" stroke-width="2" d="M-120 86 H148 Q175 86 178 25 Q180 -1 182 25 Q185 86 212 86 H480"/>
           </svg>
           <output id="offset" for="tune">−30 GHz</output>
         </div>
@@ -39,7 +38,7 @@
     </main>
     <nav class="ring" aria-label="Junhyung’s site tour">
       <a href="phoracle.html" rel="prev">« Prev</a>
-      <a href="index.html"><img class="pixel" src="assets/home.png" width="20" height="20" alt="">Home</a>
+      <a href="index.html">Home</a>
       <a href="map.html">Site Map</a>
       <a href="map.html" data-random hidden>Random</a>
       <a href="writing.html" rel="next">Next »</a>

@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#050424">
-  <title>★ Junhyung Cho's Home Page ★</title>
+  <meta name="theme-color" content="#c6dfed">
+  <title>Junhyung Cho’s Home Page</title>
   <meta name="description" content="Junhyung Cho’s homepage. Photonics at KAIST, a bass you can play, and English excerpts from Stay Tune.">
   <meta property="og:title" content="Junhyung Cho's Home Page">
   <meta property="og:type" content="website">
   <meta property="og:description" content="Good music gets a little laugh out of me. Good writing gets a little laugh out of me. Add up all those funny little moments and you get me.">
-  <link rel="icon" href="assets/diamond.png">
+  <link rel="icon" href="assets/mosaic/world2.gif">
   <link rel="stylesheet" href="style.css">
   <script src="main.js" defer></script>
   <script src="common.js" defer></script>
@@ -19,169 +19,115 @@
   <a class="skip" href="#intro">Skip to content</a>
   <div class="page">
     <header>
-      <div class="masthead">
-        <button class="jewel" data-fire title="Click to fire a photon!" aria-label="Fire a photon">
-          <img src="assets/diamond.png" data-gif="assets/diamond.gif" width="156" height="156" alt="">
-        </button>
-        <h1><a href="about.html"><img class="pixel" src="assets/title.png" width="238" height="34" alt="Junhyung Cho"></a></h1>
-        <button class="jewel" data-fire title="This one works too!" aria-label="Fire another photon">
-          <img src="assets/diamond.png" data-gif="assets/diamond.gif" width="156" height="156" alt="">
-        </button>
-      </div>
-      <div class="ticker">
-        <div class="ticker-text">
-          <span>★ &nbsp; Welcome to junhyu.ng !!!</span>
-          <span>★ &nbsp; Can you write at dawn without getting sentimental?</span>
-          <span>★ &nbsp; I shadowbox with an imaginary reader.</span>
-          <span lang="ko">★ &nbsp; 공동작업은 언제나 즐겁다.</span>
-          <span>★ &nbsp; One way or another, everything I liked had something to do with Borges.</span>
-        </div>
-        <button id="motion" class="win-button" aria-label="Pause animations" title="Pause animations" hidden>Ⅱ</button>
-      </div>
+      <h1>Junhyung Cho’s <em>Home Page</em></h1>
     </header>
 
-    <div class="layout">
-      <aside class="left-column" aria-label="Navigation and local time">
-        <nav class="window" id="menu" aria-label="Site menu">
-          <div class="titlebar">
-            <img src="assets/folder.png" alt="">Site Menu
-            <button class="win-button collapse" aria-label="Minimize Site Menu" aria-controls="menu-items" aria-expanded="true" hidden>−</button>
-          </div>
-          <div id="menu-items" class="menu-items">
-            <a class="win-button" href="about.html"><img src="assets/about.png" alt="">About Me</a>
-            <a class="win-button" href="research.html"><img src="assets/atom.png" alt="">Research</a>
-            <a class="win-button" href="writing.html"><img src="assets/writing.png" alt="">Writing</a>
-            <a class="win-button" href="music.html"><img src="assets/music.png" alt="">Music</a>
-            <a class="win-button" href="map.html"><img src="assets/computer.png" alt="">Site Map</a>
-            <a class="win-button" href="links.html"><img src="assets/earth.png" alt="">Cool Links</a>
-          </div>
-        </nav>
-        <div class="timezone">
-          <img class="pixel" src="assets/earth.png" data-gif="assets/earth.gif" alt="" width="104" height="88">
-          <strong>Daejeon, Korea</strong>
-          <time id="clock"></time>
-        </div>
-        <a class="guest" href="guestbook.html">
-          <img class="pixel" src="assets/book.png" width="58" height="58" alt="">
-          <span>Sign my<br>Guestbook!</span>
-        </a>
-        <a class="workzone" href="map.html" title="Site map">
-          <img class="pixel" src="assets/hat.png" alt="" width="46" height="46">
-          <b>UNDER<br>CONSTRUCTION</b>
-        </a>
-      </aside>
+    <div class="directory">
+      <nav id="menu" aria-label="Site menu">
+        <h2>Contents</h2>
+        <ul>
+          <li><a href="about.html"><img src="assets/mosaic/text.gif" alt="">About Me</a></li>
+          <li><a href="research.html"><img src="assets/mosaic/folder.gif" alt="">Research</a></li>
+          <li><a href="writing.html"><img src="assets/mosaic/layout.gif" alt="">Writing</a></li>
+          <li><a href="music.html"><img src="assets/mosaic/sound2.gif" alt="">Music</a></li>
+          <li><a href="links.html"><img src="assets/mosaic/world2.gif" alt="">Cool Links</a></li>
+          <li><a href="guestbook.html"><img src="assets/mosaic/index.gif" alt="">Guestbook</a></li>
+          <li><a href="map.html"><img src="assets/mosaic/link.gif" alt="">Site Map</a></li>
+        </ul>
+      </nav>
 
       <main id="intro">
-        <h2>Welcome to my homepage!</h2>
-        <p><span lang="ko">안녕하세요!</span> I’m <strong><a href="about.html">Junhyung Cho</a></strong>. I study <a href="research.html">photonics</a> at KAIST.</p>
+        <p class="welcome"><strong lang="ko">안녕하세요!</strong> I’m <a href="about.html">Junhyung Cho</a>. I study <a href="research.html">photonics</a> at <a href="https://www.kaist.ac.kr/en/">KAIST</a>.</p>
+
+        <figure class="room">
+          <div class="room-map">
+            <img src="assets/study.webp" srcset="assets/study-small.webp 768w, assets/study.webp 1280w"
+              sizes="(max-width: 640px) 96vw, (max-width: 846px) 73vw, 612px"
+              width="1280" height="640" alt="My study, with a smiling sun, a window, a prism, a record, a bookcase, a computer, a paper boat, an open guestbook and a red bass.">
+            <nav aria-label="Explore my room">
+              <a href="about.html" class="spot spot-smile" aria-label="Sun – About me" data-label="About me" style="left:1%;top:2%;width:17%;height:30%"></a>
+              <a href="links.html" class="spot spot-window" aria-label="Window – Cool links" data-label="Cool links" style="left:20%;top:1%;width:31%;height:59%"></a>
+              <a href="research.html" class="spot spot-poster" aria-label="Prism – Research" data-label="Research" style="left:52%;top:4%;width:31%;height:35%"></a>
+              <a href="music.html" class="spot spot-record" aria-label="Record – Jukebox" data-label="Jukebox" style="left:84%;top:3%;width:14.5%;height:29%"></a>
+              <a href="writing.html" class="spot spot-books" aria-label="Bookshelf – Writing" data-label="Writing" style="left:0;top:35%;width:19.5%;height:65%"></a>
+              <a href="map.html" class="spot spot-pc" aria-label="Computer – Site map" data-label="Site map" style="left:36%;top:40%;width:22%;height:39%"></a>
+              <a href="paper-boat.html" class="spot spot-boat" aria-label="Paper boat – A Paper Boat" data-label="공동작업은 언제나 즐겁다." data-lang="ko" style="left:42%;top:79%;width:10%;height:14%"></a>
+              <a href="guestbook.html" class="spot spot-notebook" aria-label="Open book – Sign my guestbook" data-label="Sign my guestbook" style="left:54%;top:66%;width:32%;height:20%"></a>
+              <a href="music.html#bass" class="spot spot-bass" aria-label="Bass guitar – Play bass" data-label="Play bass" style="left:87%;top:31%;width:13%;height:69%"></a>
+            </nav>
+          </div>
+          <figcaption><img src="assets/mosaic/hand.right.gif" width="20" height="22" alt=""> <span id="hint">Click on the things in my room!</span> &nbsp;[ <a href="map.html">Text version</a> ]</figcaption>
+        </figure>
+
         <blockquote class="hello" cite="https://blog.naver.com/algo7112/224070120051">
           <a href="music.html">Good music</a> gets a little laugh out of me.
           <a href="writing.html">Good writing</a> gets a little laugh out of me.<br>
           Add up all those funny little moments and <a href="paper-boat.html#laugh">you get me.</a>
         </blockquote>
 
-        <figure class="room">
-          <figcaption><img src="assets/mosaic/hand.right.gif" width="20" height="22" alt=""> Click on the things in my room!</figcaption>
-          <div class="room-map">
-            <img class="pixel" src="assets/room.png" width="288" height="142" alt="A room at night with books, a computer, a red bass and a desk by the window.">
-            <nav aria-label="Explore my room">
-              <a href="about.html" class="spot spot-smile" aria-label="Smiley poster – About me" data-label="About me" style="left:2.08%;top:5.63%;width:14.93%;height:26.76%"></a>
-              <a href="links.html" class="spot spot-window" aria-label="Window – Cool links" data-label="Cool links" style="left:18.75%;top:4.93%;width:28.13%;height:39.44%"></a>
-              <a href="research.html" class="spot spot-poster" aria-label="Prism poster – Research" data-label="Research" style="left:50.69%;top:5.63%;width:26.04%;height:32.39%"></a>
-              <a href="music.html" class="spot spot-record" aria-label="Record – Jukebox" data-label="Jukebox" style="left:78.47%;top:5.63%;width:17.01%;height:30.28%"></a>
-              <a href="writing.html" class="spot spot-books" aria-label="Bookshelf – Writing" data-label="Writing" style="left:1.39%;top:33.8%;width:20.49%;height:50.7%"></a>
-              <a href="map.html" class="spot spot-pc" aria-label="Computer – Site map" data-label="Site map" style="left:34.03%;top:33.1%;width:27.78%;height:40.85%"></a>
-              <a href="guestbook.html" class="spot spot-notebook" aria-label="Notebook – Sign my guestbook" data-label="Sign my guestbook" style="left:61.46%;top:53.52%;width:13.19%;height:21.83%"></a>
-              <a href="music.html#bass" class="spot spot-bass" aria-label="Bass guitar – Play bass" data-label="Play bass" style="left:75%;top:36.62%;width:22.92%;height:59.86%"></a>
-            </nav>
-          </div>
-          <p class="room-hint"><span id="hint">Try the computer, the window or the red bass.</span> &nbsp;[ <a href="map.html">Text version</a> ]</p>
-        </figure>
-
-        <section class="new-stuff" aria-labelledby="news">
-          <h2 id="news"><img src="assets/new.png" data-gif="assets/new.gif" width="68" height="32" alt="New!">What’s here?</h2>
+        <section class="projects">
+          <h2>Research</h2>
           <ul>
-            <li><a href="phoracle.html">PhOracle</a> <b class="venue">ICLR 2027</b> &nbsp;[ <a href="https://openreview.net/forum?id=MfUUE2aJTB">OpenReview</a> ] [ <a href="https://github.com/algo0419/PhOracle-ICLR2027">Code</a> ]</li>
-            <li><a href="siv.html">SiV tuning</a> — try matching two spectral lines.</li>
-            <li><a href="writing.html">Stay Tune</a> &nbsp; <span>[ <a href="fourth-floor.html">The Fourth Floor</a> ]</span> <span>[ <a href="paper-boat.html">A Paper Boat</a> ]</span> <span>[ <a href="helsinki.html">Helsinki</a> ]</span></li>
+            <li><strong><a href="phoracle.html">PhOracle</a></strong> &nbsp;<b class="venue">ICLR 2027</b> &nbsp; <span>[ <a href="https://openreview.net/forum?id=MfUUE2aJTB">OpenReview</a> ] [ <a href="https://github.com/algo0419/PhOracle-ICLR2027">Code</a> ]</span></li>
+            <li><strong><a href="siv.html">SiV tuning</a></strong> &nbsp; Try matching two spectral lines in diamond.</li>
+          </ul>
+        </section>
+
+        <section class="reading">
+          <h2>Stay Tune <small>— <a href="writing.html">Selected writings</a></small></h2>
+          <ul>
+            <li><a href="fourth-floor.html#dawn">Can you write at dawn without getting sentimental?</a></li>
+            <li><a href="paper-boat.html#shadowbox">I shadowbox with an imaginary reader.</a></li>
+            <li><a href="helsinki.html">I went to a heavy metal show every night.</a></li>
           </ul>
         </section>
       </main>
 
-      <aside class="right-column" aria-label="Gadgets">
-        <section class="window" id="counter">
-          <h2 class="titlebar">
-            <img src="assets/bolt.png" alt="">Photon Counter
-            <button class="win-button collapse" aria-label="Minimize Photon Counter" aria-controls="lab" aria-expanded="true" hidden>−</button>
-          </h2>
-          <div class="panel" id="lab">
-            <div class="bench inset" aria-hidden="true">
-              <span class="beam"></span><span class="emitter"></span><span class="sensor"></span>
-            </div>
-            <output id="count" class="inset" aria-label="Photons detected on this browser" title="Your count on this browser">0000000</output>
-            <p class="count-caption">Photons detected</p>
-            <button class="win-button fire" data-fire><i></i>Fire photon!</button>
-          </div>
-        </section>
-
-        <section class="window" id="jukebox">
-          <h2 class="titlebar">
-            <img src="assets/cd.png" alt="">Jukebox
-            <button class="win-button collapse" aria-label="Minimize Jukebox" aria-controls="player" aria-expanded="true" hidden>−</button>
-          </h2>
-          <div class="panel" id="player">
-            <div class="stereo inset">
-              <div class="display">
-                <img class="pixel" src="assets/cd.png" alt="" width="43" height="43">
-                <div>
-                  <div id="elapsed">00:00</div>
-                  <div class="equalizer" aria-hidden="true"></div>
-                </div>
-              </div>
-              <div id="track" aria-live="polite">01. Dial-Up</div>
-            </div>
-            <div class="transport">
-              <button id="previous" class="win-button" title="Previous track" aria-label="Previous track"><i></i></button>
-              <button id="play" class="win-button" title="Play" aria-label="Play"><i></i></button>
-              <button id="stop" class="win-button" title="Stop" aria-label="Stop"><i></i></button>
-              <button id="next" class="win-button" title="Next track" aria-label="Next track"><i></i></button>
-            </div>
-            <label class="volume"><img class="pixel" src="assets/music.png" alt="Volume" width="19" height="19"><input id="volume" type="range" min="0" max="100" value="40" aria-label="Volume"></label>
-          </div>
-        </section>
-        <a class="mailbox" href="about.html#contact"><img class="pixel" width="33" height="33" src="assets/mail.png" alt="">E-mail Me</a>
-        <button class="forbidden" data-open="oops" hidden>
-          <span aria-hidden="true"></span>DO NOT PRESS
-        </button>
+      <aside class="aside" aria-label="Elsewhere on this site">
+        <p class="sign"><a href="guestbook.html">Sign my<br>Guestbook!</a></p>
+        <p><a href="about.html#contact">E-mail me</a><br><a href="https://github.com/algo0419">GitHub</a></p>
+        <hr>
+        <p class="timezone"><b>Daejeon, Korea</b><br><time id="clock"></time></p>
+        <div id="counter" hidden>
+          <output id="count" aria-label="Photons detected on this browser" title="Your count on this browser">0000000</output>
+          <small>Photons detected</small>
+          <button class="fire" data-fire>Fire a photon</button>
+        </div>
+        <hr>
+        <button class="forbidden" data-open="oops" hidden>Do not click here.</button>
       </aside>
+
+      <section id="jukebox" aria-label="Jukebox">
+        <a href="music.html"><img src="assets/mosaic/sound2.gif" width="20" height="22" alt=""> Jukebox</a>
+        <div id="player" hidden>
+          <span class="now"><span id="track" aria-live="polite">01. Dial-Up</span> &nbsp;<span id="elapsed">00:00</span></span>
+          <div class="transport">
+            <button id="previous" aria-label="Previous track">Prev</button>
+            <button id="play">Play</button>
+            <button id="stop">Stop</button>
+            <button id="next" aria-label="Next track">Next</button>
+          </div>
+          <label class="volume">Vol. <input id="volume" type="range" min="0" max="100" value="40" aria-label="Volume"></label>
+        </div>
+      </section>
     </div>
 
     <footer>
-    <nav class="ring" aria-label="Junhyung’s site tour">
-      <a href="map.html" rel="prev">« Prev</a>
-      <a href="index.html"><img class="pixel" src="assets/home.png" width="20" height="20" alt="">Home</a>
-      <a href="map.html">Site Map</a>
-      <a href="map.html" data-random hidden>Random</a>
-      <a href="about.html" rel="next">Next »</a>
-    </nav>
-      <div class="badges">
-        <a href="links.html" class="badge html">I <b>♥</b> HTML</a>
-        <a href="music.html" class="badge bass"><img class="pixel" src="assets/music.png" alt="">BASS<br>INSIDE</a>
-      </div>
-      <p>© <span id="year">2026</span> Junhyung Cho &nbsp; | &nbsp; <a href="https://github.com/algo0419">GitHub</a></p>
+      <nav class="ring" aria-label="Junhyung’s site tour">
+        <a href="map.html" rel="prev">« Prev</a>
+        <a href="index.html">Home</a>
+        <a href="map.html">Site Map</a>
+        <a href="map.html" data-random hidden>Random</a>
+        <a href="about.html" rel="next">Next »</a>
+      </nav>
+      <address>© <span id="year">2026</span> Junhyung Cho &nbsp; · &nbsp; <a href="mailto:junhyungcho@kaist.ac.kr">junhyungcho@kaist.ac.kr</a></address>
     </footer>
   </div>
 
-  <dialog class="window" id="oops" aria-labelledby="oops-title">
-    <h2 class="titlebar" id="oops-title"><img src="assets/bolt.png" alt="">Stay Tune.txt<button class="win-button close" aria-label="Close">×</button></h2>
-    <div class="dialog-body">
-      <p class="warning"><img class="pixel" src="assets/hat.png" alt="" width="56" height="56">“The more you know, the more you see”?<br>Once you know, that’s all you can see, whether you like it or not.</p>
-      <div class="dialog-buttons">
-        <button class="win-button close">OK</button>
-        <a class="win-button" href="paper-boat.html#seeing-ko" lang="ko">원문</a>
-        <a class="win-button" href="secret.html">???</a>
-      </div>
-    </div>
+  <dialog id="oops" aria-labelledby="oops-title">
+    <h2 id="oops-title">Stay Tune</h2>
+    <p class="warning">“The more you know, the more you see”?<br>Once you know, that’s all you can see, whether you like it or not.</p>
+    <button class="close">OK</button> &nbsp; [ <a href="paper-boat.html#seeing-ko" lang="ko">원문</a> ] &nbsp; [ <a href="secret.html">???</a> ]
   </dialog>
 </body>
 </html>

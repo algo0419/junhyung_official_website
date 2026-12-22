@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Research ★ Junhyung Cho</title>
-  <link rel="icon" href="assets/atom.png">
+  <title>Research · Junhyung Cho</title>
+  <link rel="icon" href="assets/mosaic/folder.gif">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="pages.css">
   <script src="common.js" defer></script>
@@ -12,23 +12,21 @@
 <body class="inside research">
   <div class="sheet">
     <nav class="path" aria-label="Location">
-      <a href="index.html"><img class="pixel" src="assets/home.png" width="22" height="22" alt=""> Home</a>
+      <a href="index.html">Home</a>
       » Research
-      <button id="motion" class="win-button" title="Pause animations" aria-label="Pause animations" hidden>Ⅱ</button>
     </nav>
     <main>
-      <h1><img src="assets/atom.png" class="pixel" alt=""> Photonics Lab <img src="assets/atom.png" class="pixel" alt=""></h1>
+      <h1>Photonics Lab</h1>
       <p class="lede">KAIST &nbsp; / &nbsp; Daejeon</p>
       <div class="projects">
         <article>
           <a class="sample" href="phoracle.html" aria-label="PhOracle details">
-            <img src="assets/coupler.webp" alt="" width="900" height="540">
+            <img src="assets/phoracle-overview.png" alt="Overview of PhOracle from the paper" width="1980" height="962">
           </a>
           <div>
             <div class="project-title">
               <h3><a href="phoracle.html">PhOracle</a></h3>
               <span class="venue">ICLR 2027</span>
-              <img class="new" src="assets/new.png" data-gif="assets/new.gif" width="68" height="32" alt="New!">
             </div>
             <p>PhOracle predicts photon-count probabilities in Gaussian boson sampling. We use it to design circuits that generate entangled photon pairs.</p>
             <div class="project-links">
@@ -38,7 +36,14 @@
           </div>
         </article>
         <article>
-          <a class="sample" href="siv.html" aria-label="SiV tuning details"><img src="assets/siv-tuning.webp" alt="" width="900" height="540"></a>
+          <a class="sample" href="siv.html" aria-label="SiV tuning details">
+            <svg viewBox="0 0 360 158" role="img" aria-label="Two spectral peaks at different frequencies">
+              <path fill="none" stroke="#111" stroke-width="2" d="M22 12V118H341"/>
+              <path fill="none" stroke="#167052" stroke-width="4" d="M22 114H176Q222 114 227 34Q230 -5 233 34Q238 114 284 114H341"/>
+              <path fill="none" stroke="#c12664" stroke-width="3" d="M22 114H76Q122 114 127 34Q130 -5 133 34Q138 114 184 114H341"/>
+              <text x="180" y="148" font-size="24" text-anchor="middle">Frequency</text>
+            </svg>
+          </a>
           <div>
             <h3><a href="siv.html">SiV tuning</a></h3>
             <p>How can we tune the optical transition frequencies of silicon-vacancy (SiV) centers in diamond?</p>
@@ -53,7 +58,7 @@
     </main>
     <nav class="ring" aria-label="Junhyung’s site tour">
       <a href="about.html" rel="prev">« Prev</a>
-      <a href="index.html"><img class="pixel" src="assets/home.png" width="20" height="20" alt="">Home</a>
+      <a href="index.html">Home</a>
       <a href="map.html">Site Map</a>
       <a href="map.html" data-random hidden>Random</a>
       <a href="phoracle.html" rel="next">Next »</a>

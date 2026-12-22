@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About Me ★ Junhyung Cho</title>
-  <link rel="icon" href="assets/about.png">
+  <title>About Me · Junhyung Cho</title>
+  <link rel="icon" href="assets/mosaic/text.gif">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="pages.css">
   <script src="common.js" defer></script>
@@ -12,14 +12,14 @@
 <body class="inside about">
   <div class="sheet">
     <nav class="path" aria-label="Location">
-      <a href="index.html"><img class="pixel" src="assets/home.png" width="22" height="22" alt=""> Home</a>
+      <a href="index.html">Home</a>
       » About Me
     </nav>
     <main>
       <h1>Meet the Webmaster!</h1>
-      <div class="id-card">
+      <div class="profile">
         <div class="id-picture">
-          <img class="pixel" src="assets/about.png" alt="A yellow smiley face" width="100" height="100">
+          <a href="index.html" aria-label="Back to my room"><img src="assets/study.webp" width="1280" height="640" alt="The smiling sun above my bookcase"></a>
           <small>Actual size</small>
         </div>
         <dl>
@@ -39,23 +39,19 @@
       <p>One will do. No more, no less. One will do. That’s why I write.</p>
       <h2>Drop me a line</h2>
       <div id="contact">
-        <img src="assets/mail.png" alt="E-mail" width="30" height="30">
         <a href="mailto:junhyungcho@kaist.ac.kr">junhyungcho@kaist.ac.kr</a>
-        <button class="win-button" id="copy-email" hidden>Copy</button>
+        <button id="copy-email" hidden>Copy</button>
         <span role="status" id="copy-status"></span>
       </div>
-      <aside class="invite window" aria-label="Guestbook invitation">
-        <h2 class="titlebar"><img src="assets/book.png" alt="">Guestbook.exe</h2>
-        <p><img class="pixel" src="assets/book.png" width="40" height="40" alt="">Would you like to sign my guestbook?</p>
-        <div>
-          <a class="win-button" href="guestbook.html">Yes</a>
-          <button class="win-button" id="decline" hidden>Not now</button>
-        </div>
+      <aside class="invite" aria-label="Guestbook invitation">
+        <span>Would you like to sign my guestbook?</span>
+        <a href="guestbook.html">Yes</a>
+        <button id="decline" hidden>Not now</button>
       </aside>
     </main>
     <nav class="ring" aria-label="Junhyung’s site tour">
       <a href="index.html" rel="prev">« Prev</a>
-      <a href="index.html"><img class="pixel" src="assets/home.png" width="20" height="20" alt="">Home</a>
+      <a href="index.html">Home</a>
       <a href="map.html">Site Map</a>
       <a href="map.html" data-random hidden>Random</a>
       <a href="research.html" rel="next">Next »</a>

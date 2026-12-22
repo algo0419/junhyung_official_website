@@ -2,14 +2,6 @@
   const $ = selector => document.querySelector(selector);
   const all = selector => document.querySelectorAll(selector);
 
-  // Private browsing and local previews may not allow persistence.
-  function read(key) {
-    try { return localStorage.getItem(key); } catch { return null; }
-  }
-  function save(key, value) {
-    try { localStorage.setItem(key, value); } catch { /* Keep the session running. */ }
-  }
-
   const tour = [
     "index", "about", "research", "phoracle", "siv", "writing",
     "fourth-floor", "paper-boat", "helsinki", "music", "links", "guestbook", "secret", "map"
@@ -48,24 +40,4 @@
       });
     }
   }
-
-  if (!$("#motion")) return;
-  const motion = $("#motion");
-  const preference = matchMedia("(prefers-reduced-motion: reduce)");
-  const animations = Array.from(all("[data-gif]"), img => ({ img, still: img.getAttribute("src") }));
-  function setPaused(paused) {
-    document.body.classList.toggle("paused", paused);
-    animations.forEach(({img, still}) => { img.src = paused ? still : img.dataset.gif; });
-    motion.textContent = paused ? "▶" : "Ⅱ";
-    motion.title = paused ? "Play animations" : "Pause animations";
-    motion.setAttribute("aria-label", motion.title);
-  }
-  setPaused(preference.matches || read("junhyung:paused") === "yes");
-  motion.hidden = false;
-  motion.addEventListener("click", () => {
-    const paused = !document.body.classList.contains("paused");
-    setPaused(paused);
-    save("junhyung:paused", paused ? "yes" : "no");
-  });
-  preference.addEventListener("change", () => setPaused(preference.matches));
 })();

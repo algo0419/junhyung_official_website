@@ -22,36 +22,11 @@
   setInterval(tick, 1000);
   $("#year").textContent = new Date().getFullYear();
 
-  // The duplicate keeps the ticker continuous, but is silent to screen readers.
-  const ticker = $(".ticker-text");
-  [...ticker.children].forEach(word => {
-    const copy = word.cloneNode(true);
-    copy.setAttribute("aria-hidden", "true");
-    ticker.append(copy);
-  });
-  ticker.classList.add("scrolling");
-  all(".collapse").forEach(button => {
-    const section = document.getElementById(button.getAttribute("aria-controls"));
-    const name = button.getAttribute("aria-label").replace("Minimize ", "");
-    button.hidden = false;
-    button.addEventListener("click", () => {
-      section.hidden = !section.hidden;
-      button.setAttribute("aria-expanded", String(!section.hidden));
-      button.textContent = section.hidden ? "+" : "−";
-      button.setAttribute("aria-label", (section.hidden ? "Restore " : "Minimize ") + name);
-    });
-  });
-
+  $("#counter").hidden = false;
   let total = Number(read("junhyung:photons")) || 0;
   const count = $("#count");
   function displayCount() {
-    const label = String(total).padStart(7, "0");
-    count.replaceChildren(...[...label].map(digit => {
-      const tile = document.createElement("span");
-      tile.textContent = digit;
-      tile.setAttribute("aria-hidden", "true");
-      return tile;
-    }));
+    count.textContent = String(total).padStart(7, "0");
     count.setAttribute("aria-label", total + " photons detected on this browser");
   }
   displayCount();
@@ -62,26 +37,11 @@
     }
   });
 
-  const message = document.createElement("span");
-  message.className = "flash-note";
-  message.hidden = true;
-  document.querySelector("header").append(message);
-  let hideMessage;
-  function fire(event) {
+  $("[data-fire]").addEventListener("click", () => {
     total++;
     save("junhyung:photons", total);
     displayCount();
-    const shot = document.createElement("i");
-    $(".beam").append(shot);
-    setTimeout(() => shot.remove(), 450);
-    if (event.currentTarget.classList.contains("jewel")) {
-      message.textContent = "Photon #" + total + " detected!";
-      message.hidden = false;
-      clearTimeout(hideMessage);
-      hideMessage = setTimeout(() => { message.hidden = true; }, 1450);
-    }
-  }
-  all("[data-fire]").forEach(button => button.addEventListener("click", fire));
+  });
 
   all("[data-open]").forEach(button => {
     button.hidden = false;
@@ -97,8 +57,14 @@
   const hint = $("#hint");
   const prompt = hint.textContent;
   all(".spot").forEach(link => {
-    function point() { hint.textContent = "» " + link.dataset.label + " «"; }
-    function clear() { hint.textContent = prompt; }
+    function point() {
+      hint.lang = link.dataset.lang || "en";
+      hint.textContent = "» " + link.dataset.label + " «";
+    }
+    function clear() {
+      hint.removeAttribute("lang");
+      hint.textContent = prompt;
+    }
     link.addEventListener("mouseenter", point);
     link.addEventListener("focus", point);
     link.addEventListener("mouseleave", clear);

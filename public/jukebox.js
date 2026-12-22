@@ -27,7 +27,7 @@
   ];
   const $ = id => document.getElementById(id);
   const play = $("play");
-  const player = $("player");
+  $("player").hidden = false;
   let context, volume, source, timer;
   let position = 0;
   let started = 0;
@@ -75,9 +75,8 @@
     $("elapsed").textContent = "00:" + String(Math.floor(offset())).padStart(2, "0");
     const label = "0" + (current + 1) + ". " + tracks[current].title;
     if ($("track").textContent !== label) $("track").textContent = label;
-    player.classList.toggle("playing", !!source);
-    play.title = source ? "Pause" : "Play";
-    play.setAttribute("aria-label", play.title);
+    const action = source ? "Pause" : "Play";
+    if (play.textContent !== action) play.textContent = action;
   }
   function start() {
     if (!context) {
@@ -117,12 +116,6 @@
   $("volume").addEventListener("input", event => {
     if (volume) volume.gain.setTargetAtTime(event.target.value / 100, context.currentTime, .015);
   });
-  for (const height of [5, 9, 14, 8, 17, 11, 6, 9, 12, 14, 8, 11, 6, 9, 6]) {
-    const bar = document.createElement("i");
-    bar.style.height = height + "px";
-    bar.style.animationDelay = -Math.random() + "s";
-    document.querySelector(".equalizer").append(bar);
-  }
   document.querySelectorAll("[data-song]").forEach(button => {
     button.hidden = false;
     button.addEventListener("click", () => {
