@@ -1,6 +1,7 @@
 (() => {
   const notes = { E: 41.203, A: 55, D: 73.416, G: 97.999 };
   const strings = Array.from(document.querySelectorAll("[data-note]"));
+  const heard = new Set();
   let audio;
   function pluck(button) {
     audio ??= new AudioContext();
@@ -21,6 +22,8 @@
       tone.start(start);
       tone.stop(start + 1.45);
     }
+    heard.add(button.dataset.note);
+    if (heard.size === strings.length) document.getElementById("encore").hidden = false;
     button.classList.add("plucked");
     setTimeout(() => button.classList.remove("plucked"), 260);
   }

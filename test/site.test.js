@@ -41,15 +41,31 @@ test("the tour visits every page once and works with JavaScript turned off", () 
 });
 
 test("the room and site map work as alternative entrances", () => {
-  const room = pages.get("index.html").split('<nav aria-label="Explore my room">')[1].split("</nav>")[0];
+  const room = pages.get("study.html").split('<nav aria-label="Explore my room">')[1].split("</nav>")[0];
   const spots = [...room.matchAll(/<a href="([^"]+)"[^>]*aria-label="([^"]+)"/g)];
   const destinations = spots.map(([, path]) => path).sort();
   assert.deepEqual(destinations, [
     "about.html", "guestbook.html", "links.html", "map.html", "music.html",
     "music.html#bass", "paper-boat.html", "research.html", "writing.html"
   ]);
+  const building = pages.get("index.html").split('<nav aria-label="Explore the building">')[1].split("</nav>")[0];
+  const targets = [...building.matchAll(/<a href="([^"]+)"[^>]*aria-label="([^"]+)"/g)];
+  assert.equal(new Set(targets.map(([, href]) => href)).size, 16);
   for (const name of pages.keys()) {
     if (name !== "map.html") assert.ok(pages.get("map.html").includes('href="' + name + '"'), name);
+  }
+});
+
+test("mail has a matching message, English and Korean excerpts, and a source for each subject", () => {
+  const mail = pages.get("mail.html");
+  const subjects = [...mail.matchAll(/<a href="#([^"]+)"/g)].map(match => match[1]);
+  const messages = [...mail.matchAll(/<article id="([^"]+)">([\s\S]*?)<\/article>/g)];
+  assert.equal(messages.length, 7);
+  assert.deepEqual(messages.map(([, id]) => id), subjects);
+  for (const [, id, message] of messages) {
+    const source = message.match(/<blockquote cite="(https:\/\/blog\.naver\.com\/algo7112\/\d+)">[A-Z]/)?.[1];
+    assert.ok(source && message.includes('href="' + source + '"'), id);
+    assert.match(message, /<p lang="ko">[가-힣]/, id);
   }
 });
 

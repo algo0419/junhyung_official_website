@@ -1,0 +1,194 @@
+/* Pages found in the building */
+.spread { max-width: 808px; margin: 0 auto; padding: 12px 14px 26px; }
+.spread main { text-align: center; }
+.spread .path { text-align: left; }
+.spread .ring { margin: 25px auto 0; padding: 8px 0; border-top: 1px solid; }
+.spread h1 { margin: 20px 0 10px; }
+.spread p { text-wrap: pretty; }
+.spread summary { cursor: pointer; text-decoration: underline; }
+.spread .source { font-size: 15px; }
+.original { margin-top: 20px; }
+.original p { line-height: 1.85; font-size: 16px; word-break: keep-all; }
+.study { background: #bbdfee; }
+.study main { margin-top: 14px; padding: 2px 18px 5px; background: #ffffd1; border: 1px solid #186e67; }
+.study .room-map { border: 1px solid; }
+.study h1 + p { font-style: italic; }
+
+/* The dairy aisle */
+.fridge {
+  color: #fffcec;
+  background-color: #040d2d;
+  background-image: radial-gradient(circle at 6px 32px, #d9ebff 1px, transparent 1.5px),
+    radial-gradient(circle at 68px 115px, #9bafec 1px, transparent 1.5px),
+    radial-gradient(circle at 37px 17px, #7993bd 1px, transparent 1.5px);
+  background-size: 184px 133px, 230px 165px, 76px 81px;
+}
+.fridge .spread { max-width: 716px; }
+.fridge main { padding: 1px min(4vw, 34px) 15px; background: #000525dd; }
+.fridge h1 { color: #ecff6d; font: italic bold 43px Georgia, serif; }
+.fridge main > p:first-of-type { max-width: 480px; margin-inline: auto; }
+.cold summary, .reader summary { display: block; list-style: none; }
+.cold summary::-webkit-details-marker, .reader summary::-webkit-details-marker { display: none; }
+.cold i { display: block; width: min(63vw, 325px); margin: 0 auto 12px; }
+.cold span { color: #ffec4d; font: bold 19px var(--mono); text-decoration: underline; }
+.cold summary:hover span { color: white; }
+.cold[open] i, .cold[open] span:first-of-type, .cold:not([open]) span:last-child,
+.reader[open] span:first-of-type, .reader:not([open]) span:last-child { display: none; }
+.cold[open] img { margin: 12px 0 0; border: 1px solid #627acb; }
+.cold blockquote { margin: 12px 0; font-size: 20px; }
+:is(.fridge, .mirror, .mail) a:link { color: #7ffaff; }
+:is(.fridge, .mirror, .mail) a:visited { color: #e0bcff; }
+:is(.fridge, .mirror, .mail) a:hover { color: #fffb58; }
+:is(.fridge, .mirror, .mail) :focus-visible { outline-color: #ffde47; }
+:is(.fridge, .mirror, .mail) .ring a::before, :is(.fridge, .mirror, .mail) .ring a::after { color: white; }
+
+/* An archive that also reads its readers */
+.mirror {
+  color: #f9e2ab;
+  background: repeating-linear-gradient(45deg, #200b1a 0 14px, #301421 14px 28px);
+}
+.mirror .spread { max-width: 650px; }
+.mirror main { margin: 18px 0; padding: 0 6% 12px; background: #180c12; border: 5px double #b99c6c; }
+.mirror h1 { font-size: clamp(44px, 11vw, 78px); font-style: italic; color: #ffdf9b; letter-spacing: -.04em; }
+.reader .eye { display: block; width: min(70vw, 300px); margin: -15px auto; }
+.reader summary { color: #c2d8ff; font-style: italic; }
+.reader[open] .eye { width: 100px; margin: 0 auto; transform: scaleX(-1); }
+.borrower {
+  margin: 20px auto;
+  max-width: 360px;
+  padding: 12px 20px;
+  font: 17px var(--mono);
+  text-align: left;
+  color: #201615;
+  background: #fff0ca;
+  transform: rotate(-2deg);
+}
+.borrower h2 { margin: 5px 0 14px; font-size: 20px; text-align: center; color: #921c11; }
+.borrower p { margin: 4px 0; }
+.borrower ol { border-top: 1px solid #b53b2a; padding: 0; list-style-position: inside; }
+.borrower li { border-bottom: 1px solid #869399; line-height: 1.7; }
+.borrower a:any-link { color: #161677; }
+.borrower small { font: italic 15px Georgia, serif; }
+
+/* A manuscript at five forty-one */
+.dawn { background: #15233c; color: #fbf4cd; font: 17px/1.45 var(--mono); }
+.dawn .spread { max-width: 760px; }
+.dawn a:any-link, .dawn .ring a::before, .dawn .ring a::after { color: #ffed96; }
+.dawn header { margin: 35px 0 10px; text-align: right; }
+.dawn time { font-size: 2em; margin-left: .45em; }
+.typescript {
+  position: relative;
+  background: #fffef1;
+  color: black;
+  padding: 26px 8%;
+  text-align: left;
+  min-height: 410px;
+  box-shadow: 5px 6px #0b1128;
+}
+.typescript::before, .typescript::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 20px;
+  border-right: 1px dashed #a79d8e;
+  background: radial-gradient(circle, #15233c 4px, transparent 4.5px) 0 0/20px 23px;
+}
+.typescript::after { left: auto; right: 0; transform: scaleX(-1); }
+.typescript h1 { font-size: 22px; text-align: center; margin-top: 0; text-decoration: underline; color: #181513; }
+.draft::after { content: "▮"; color: #b71912; }
+.typescript a:any-link { color: #0000a9; }
+.keys { margin: 20px 0; }
+.keys button { font: bold 16px var(--mono); padding: 7px 10px; }
+.keys p { font-size: 14px; }
+
+/* The wall at Hamburger Bahnhof */
+.sea { background: #e3d1b1 url("assets/notes.svg"); color: #2a1711; }
+.sea .spread { max-width: 850px; }
+.sea h1 { font: bold clamp(26px, 5vw, 41px)/1.2 "Arial Narrow", Arial, sans-serif; color: #222; }
+.sea h1 + p { max-width: 590px; margin-inline: auto; font-style: italic; }
+.wall { position: relative; border: 1px solid #887555; background: #fff7d9; box-shadow: 3px 4px 1px #60381447; }
+.wall .boat-pin { position: absolute; left: 30%; top: 0; width: 40%; }
+.wall canvas { position: relative; display: block; width: 100%; touch-action: none; cursor: crosshair; }
+.pencils { margin: 16px auto; }
+.pencils button { font: bold 16px/1.1 var(--mono); padding: 7px 9px; }
+#wave { background: #153faa; color: white; }
+#keep { background: #bb280d; color: white; }
+
+/* Stay Tune Mail */
+.mail {
+  background-color: #160e50;
+  background-image: repeating-radial-gradient(ellipse at 100% 0, transparent 0 7px, #777ede35 8px 9px, transparent 10px 14px);
+  background-size: 45px 45px;
+  color: white;
+}
+.mail .spread { max-width: 986px; }
+.mail main { margin-top: 18px; border: 4px ridge #d8ddba; background: #050042; }
+.mail main > header, .reading-pane header, .mailboxes nav { font: 15px/1.3 Arial, sans-serif; }
+.mail main > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 13px;
+  background: #101322;
+  border-bottom: 3px ridge #d8ddba;
+}
+.mail main > header > a { font: bold italic 31px Georgia, serif; color: #ffee4a; text-decoration: none; }
+.mail header i { width: 70px; transform: rotate(-9deg); margin-right: 8px; }
+.mailboxes { display: grid; grid-template-columns: 34% 66%; border-bottom: 3px ridge #d8ddba; }
+.mailboxes nav { background: #311958; border-right: 3px ridge #d8ddba; text-align: left; }
+.mailboxes h1 { background: #170832; color: #fff; font-size: 25px; margin: 0; padding: 9px; }
+.mailhead, .mailboxes nav a { display: grid; grid-template-columns: 45% 55%; padding: 11px 8px; gap: 4px; }
+.mailhead { padding-block: 4px; background: #c7cac7; color: black; }
+.mailboxes nav a { color: #fff88e; text-decoration: none; border-bottom: 1px dotted #afa9c8; }
+.mailboxes nav .read { color: white; }
+.mailboxes nav .read strong { font-weight: normal; }
+.mailboxes nav a:hover, .mailboxes nav [aria-current] { background: #ffba36; color: #171518; }
+.mailboxes .trash { margin-top: 18px; border-top: 1px solid #afa9c8; }
+.reading-pane { background: #dde8f2; min-height: 480px; }
+.reading-pane article {
+  display: none;
+  padding-bottom: 20px;
+  min-height: 100%;
+  color: #111442;
+  background: #fffde2 url("assets/notes.svg");
+  scroll-margin-top: 150px;
+}
+.reading-pane article:target, .reading-pane:not(:has(article:target)) article:first-child { display: block; }
+.reading-pane header { background: #d7dedc; color: #000; text-align: left; padding: 9px 14px; border-bottom: 1px solid #65636a; }
+.reading-pane time { float: right; }
+.reading-pane a:any-link { color: #0000b5; }
+.reading-pane h2 { margin: 18px 0 0; font-size: 28px; }
+.reading-pane i { display: block; width: min(42vw, 150px); margin: 6px auto; }
+.reading-pane blockquote { margin: 15px 6%; font-size: 21px; line-height: 1.35; }
+.reading-pane p { margin: 12px 7%; font: 16px/1.6 "Batang", serif; word-break: keep-all; }
+.reading-pane a[lang] { font-size: 14px; }
+#pin { background-color: #ffd4c0; }
+#library { background: #220e1b; color: #ffdfa4; }
+#library h2, #library a, #show h2, #show a { color: #fbee4d; }
+#show { color: white; background: #090909; }
+#paper { font-family: var(--mono); background: white; }
+#bin { background-color: #c4e6fa; }
+@media (max-width: 710px) {
+  .spread { padding: 9px; }
+  .study main { padding: 4px; }
+  .mailboxes { grid-template-columns: 1fr; }
+  .mailboxes nav { border: 0; }
+  .mailboxes nav a { padding-block: 6px; }
+  .mailboxes h1 { padding: 5px 9px; font-size: 20px; }
+  .mailboxes .trash { margin-top: 0; }
+  .mail main > header { padding: 3px 7px; justify-content: center; }
+  .mail main > header > a { font-size: 26px; }
+  .mail main > header i { width: 53px; }
+  .reading-pane { min-height: 0; }
+  .reading-pane header { padding: 6px; font-size: 14px; }
+  .reading-pane article { scroll-margin-top: 10px; }
+  .reading-pane blockquote { font-size: 18px; }
+  .mail main > header > span { margin-bottom: 7px; }
+  .dawn header { margin-top: 8px; }
+  .dawn time { font-size: 24px; }
+  .typescript { padding: 16px 30px; }
+  .typescript::before, .typescript::after { width: 15px; background-size: 15px 23px; }
+  .fridge h1 { font-size: 32px; }
+  .pencils button { font-size: 14px; padding-inline: 5px; }
+}

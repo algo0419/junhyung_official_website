@@ -6,7 +6,7 @@ import { emptyBook, guestbook } from "../lib/guestbook.js";
 
 const types = {
   html: "text/html; charset=utf-8", js: "text/javascript", css: "text/css",
-  png: "image/png", gif: "image/gif", webp: "image/webp"
+  svg: "image/svg+xml", png: "image/png", gif: "image/gif", webp: "image/webp"
 };
 
 export function preview(directory) {

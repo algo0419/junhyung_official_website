@@ -61,3 +61,39 @@
   .contents a { font-size: 16px; }
   .writing h2 small { margin-left: 2px; }
 }
+
+/* Three issues from the same shelf */
+.writing { background: #31594b; }
+.writing .sheet { border: 4px double #182e22; }
+.writing .path, .writing .ring { background: #d4e4b7; }
+.writing h1 { font-size: 48px; margin: 5px 0 12px; }
+.writing h1 i { width: 98px; transform: rotate(-12deg); }
+.dead-letter { text-align: center; background: #ffe7d4; border: 1px dashed #953712; }
+.dead-letter i { width: 60px; margin: -3px 12px -3px 0; transform: rotate(7deg); }
+.fourth { background: #e5aaa9 url("assets/notes.svg"); }
+.fourth .sheet { border: none; background: #fffdf2; box-shadow: 4px 4px #4f200f38; }
+.fourth .path, .fourth .ring { background: #ffddce; border-color: #a34545; }
+.fourth h1 { font: bold 34px var(--mono); margin-bottom: 8px; color: #73162b; }
+.receipt { max-width: 550px; padding: 9px 0; border-block: 2px dashed; margin: 0 auto 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font: bold 16px var(--mono); }
+.fourth .excerpts article { border-top-style: dashed; }
+.boat { background: #34799b; }
+.boat .sheet { background: #fffaee; border: none; }
+.boat h1 { font: bold 36px var(--pen); color: #0b4299; }
+.boat .path, .boat .ring { background-color: #ebf3ff; }
+.boat figure { transform: rotate(-1.5deg); }
+.boat figure img { border: 5px solid white; box-shadow: 1px 2px 5px #0003; }
+.helsinki .sheet { background: #171625; border: 1px solid #ff91ba; color: #fff6ee; }
+.helsinki h1 { font: bold italic clamp(39px, 6vw, 68px)/1 Arial, sans-serif; text-transform: uppercase; color: #ff96c8; letter-spacing: -.04em; transform: rotate(-3deg); }
+.helsinki a:any-link, .helsinki .ring a::before, .helsinki .ring a::after,
+.helsinki .issue-nav a::before, .helsinki .issue-nav a::after { color: #80dcff; }
+.helsinki a:hover, .helsinki [aria-current], .helsinki summary { color: #ffea68; }
+.helsinki .path, .helsinki .ring { background: #102b51; border-color: #ff91ba; }
+.helsinki figcaption, .helsinki h2 { color: #ffa1c5; }
+.helsinki .excerpts article { border-color: #ff91ba; }
+.helsinki .excerpts details[open] { background: #2a2745; }
+@media (max-width: 420px) {
+  .writing h1 { font-size: 36px; }
+  .writing h1 i { width: 64px; }
+  .dead-letter { font-size: 15px; }
+  .dead-letter i { width: 40px; margin-right: 3px; }
+}

@@ -8,6 +8,7 @@
   --cream: #ffffcc;
   --line: #65888c;
   --mono: "Courier New", monospace;
+  --pen: "Comic Sans MS", "Chalkboard SE", "Segoe Print", cursive;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -59,86 +60,34 @@ input[type=range], input[type=radio] { cursor: pointer; }
   color: var(--navy);
 }
 
-/* The front page is laid out like a two-column HTML table. */
-.page { max-width: 846px; margin: 0 auto; padding: 0 10px; }
-.page h1 {
-  text-align: center;
-  font-size: 48px;
-  margin: 17px 0 14px;
-}
-.page h1 em { color: var(--wine); }
-.directory {
-  display: grid;
-  grid-template-columns: 174px minmax(0, 1fr);
-  grid-template-rows: auto 1fr auto;
-  grid-template-areas: "menu main" "aside main" "music music";
-  border: 1px solid var(--teal);
-  background: var(--paper);
-}
-#menu, .aside {
-  background: var(--cream);
-  border-right: 1px solid var(--line);
-}
-#menu { grid-area: menu; }
-#menu h2 {
-  background: var(--teal);
-  color: var(--cream);
-  text-align: center;
-  font-size: 22px;
-  padding: 6px;
-  margin: 0;
-}
-#menu ul { list-style: none; margin: 10px 0; padding: 0 0 0 18px; }
-#menu li { line-height: 1.75; }
-#menu img { width: 20px; height: 22px; margin: 0 8px 3px 0; }
-.aside { grid-area: aside; text-align: center; padding: 0 14px; font-size: 16px; }
-.aside hr { margin: 1em 0; }
-.sign { border-top: 1px solid var(--line); margin: 0; padding-top: 15px; font-size: 21px; font-weight: bold; font-style: italic; line-height: 1.15; }
-.sign a, .forbidden { color: var(--wine); }
-.timezone { color: var(--navy); }
-#clock { font-size: 14px; }
-#count {
+/* The nine bits of ephemera share a transparent contact sheet. */
+.cut {
   display: inline-block;
-  background: #161616;
-  color: white;
-  font: bold 17px var(--mono);
-  letter-spacing: 2px;
-  padding: 1px 4px 1px 6px;
+  width: 100px;
+  aspect-ratio: 1;
+  background: url("assets/odds.webp") 0 0 / 300% 300% no-repeat;
+  vertical-align: middle;
 }
-#counter small { display: block; margin-bottom: 4px; }
-.forbidden, .forbidden:hover {
-  background: transparent;
-  border: 0;
-  padding: 0;
-  font: inherit;
-  text-decoration: underline;
-}
-#intro { grid-area: main; padding: 0 18px 9px; }
-.welcome { margin: 11px 0; text-align: center; font-size: 19px; }
-.welcome strong { color: var(--teal); font-size: .9em; }
+.atom { background-position: 50% 0; }
+.book { background-position: 100% 0; }
+.lp { background-position: 0 50%; }
+.envelope { background-position: 50% 50%; }
+.world { background-position: 100% 50%; }
+.pc { background-position: 0 100%; }
+.icebox { background-position: 50% 100%; }
+.boat-pin { background-position: 100% 100%; }
+
 .room { margin: 0; }
-.room-map { position: relative; border: 1px solid var(--navy); }
+.room-map { position: relative; }
 .room-map img { display: block; width: 100%; }
 .spot { position: absolute; }
+.spot:focus-visible { z-index: 1; }
 .spot-window { clip-path: polygon(0 0, 100% 0, 100% 66%, 63% 66%, 61% 100%, 0 100%); }
 .spot-record { border-radius: 50%; }
 .spot-bass { clip-path: polygon(50% 0, 100% 0, 100% 100%, 0 100%, 0 40%, 45% 40%); }
 .spot:hover, .spot:focus-visible { outline: 2px dashed var(--wine); outline-offset: -2px; background: #ffffcc38; }
 .room figcaption { margin: 6px 0; font-size: 16px; text-align: center; }
 #hint { color: var(--wine); font-weight: bold; }
-.hello { margin: 15px auto; text-align: center; font-style: italic; color: var(--navy); }
-#intro h2 {
-  margin: 0;
-  padding: 2px 8px;
-  background: #c9e8f5;
-  border-block: 1px solid var(--line);
-  font-size: 21px;
-}
-#intro h2 small { font-weight: normal; font-size: 16px; }
-#intro ul { list-style: square; margin: 7px 0 11px; padding-left: 29px; font-size: 17px; }
-#intro li::marker { color: var(--teal); }
-#intro .projects li span { display: inline-block; }
-#intro .reading h2 { background: #e3edce; }
 #jukebox, #player, .transport, .volume {
   display: flex;
   flex-wrap: wrap;
@@ -147,70 +96,15 @@ input[type=range], input[type=radio] { cursor: pointer; }
   gap: 6px 16px;
 }
 #jukebox { font-size: 16px; }
-.page #jukebox { grid-area: music; background: #e4f1ef; border-top: 1px solid var(--line); padding: 9px; }
 #jukebox > a { font-weight: bold; }
 .transport { gap: 3px; }
 #play { min-width: 56px; }
 .now { font: 15px var(--mono); }
 .volume { gap: 4px; }
 #volume { width: 82px; }
-footer { padding: 13px 0 20px; text-align: center; }
-footer address { font-size: 15px; margin-top: 6px; }
-#oops { padding: 16px 20px; text-align: center; max-width: min(90%, 430px); background: var(--cream); border: 2px solid var(--teal); }
-#oops h2 { margin: 0; }
-#oops::backdrop { background: #0003; }
-
-@media (max-width: 760px) {
-  .directory { grid-template-columns: 150px minmax(0, 1fr); }
-  #menu ul { padding-left: 9px; }
-  #intro { padding-inline: 12px; }
-  .aside { padding-inline: 8px; }
-  .page h1 { font-size: 40px; }
-  .hello { font-size: 17px; }
-}
 @media (max-width: 640px) {
-  .directory {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto;
-    grid-template-areas: "menu" "main" "aside" "music";
-  }
-  .page { padding-inline: 5px; }
-  .page h1 { margin: 12px auto; font-size: clamp(23px, 7.2vw, 36px); }
-  #menu { border: none; border-bottom: 1px solid var(--line); }
-  #menu h2, #menu img, .aside hr { display: none; }
-  #menu ul {
-    padding: 0 4px;
-    margin: 5px auto;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0 15px;
-    max-width: 315px;
-    font-size: 16px;
-  }
-  #intro { padding: 0 9px; }
-  .welcome { font-size: 17px; text-wrap: balance; }
-  #hint { font-size: 15px; }
-  .room figcaption { font-size: 14px; }
-  .hello { margin: 11px auto; text-wrap: balance; }
-  .hello a { white-space: nowrap; }
-  .room figcaption a { white-space: nowrap; }
-  #intro h2 { font-size: 19px; }
-  #intro ul { padding-left: 21px; }
-  #intro li { margin: 5px 0; text-wrap: pretty; }
-  .aside {
-    border: none;
-    border-top: 1px solid var(--line);
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 10px 4px;
-    padding: 12px 4px;
-  }
-  .aside p { margin: 0; }
-  .sign { border: none; padding: 0; font-size: 18px; }
-  .forbidden { grid-column: 1 / -1; }
   .ring { gap: 3px 7px; font-size: 15px; }
   #jukebox, #player { gap: 5px 10px; }
   button { min-height: 32px; }
+  .room figcaption { font-size: 15px; }
 }

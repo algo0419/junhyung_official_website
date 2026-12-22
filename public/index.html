@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#c6dfed">
+  <meta name="theme-color" content="#f7f1dd">
   <title>Junhyung Cho’s Home Page</title>
   <meta name="description" content="Junhyung Cho’s homepage. Photonics at KAIST, a bass you can play, and English excerpts from Stay Tune.">
   <meta property="og:title" content="Junhyung Cho's Home Page">
@@ -11,6 +11,7 @@
   <meta property="og:description" content="Good music gets a little laugh out of me. Good writing gets a little laugh out of me. Add up all those funny little moments and you get me.">
   <link rel="icon" href="assets/mosaic/world2.gif">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="front.css">
   <script src="main.js" defer></script>
   <script src="common.js" defer></script>
   <script src="jukebox.js" defer></script>
@@ -18,85 +19,83 @@
 <body id="home" class="homepage">
   <a class="skip" href="#intro">Skip to content</a>
   <div class="page">
-    <header>
-      <h1>Junhyung Cho’s <em>Home Page</em></h1>
+    <header class="masthead">
+      <h1>
+        <a class="nameplate" href="mirror.html" title="Who’s reading whom?"><img src="assets/name.webp" width="1360" height="453" alt="Junhyung Cho"></a>
+        <span>’s Home Page!</span>
+      </h1>
+      <a class="maildrop" href="mail.html"><i class="cut envelope"></i><b>Read my mail!</b></a>
+      <a class="guest" href="guestbook.html"><i class="cut boat-pin"></i><b>Sign my Guestbook</b></a>
     </header>
 
-    <div class="directory">
-      <nav id="menu" aria-label="Site menu">
-        <h2>Contents</h2>
-        <ul>
-          <li><a href="about.html"><img src="assets/mosaic/text.gif" alt="">About Me</a></li>
-          <li><a href="research.html"><img src="assets/mosaic/folder.gif" alt="">Research</a></li>
-          <li><a href="writing.html"><img src="assets/mosaic/layout.gif" alt="">Writing</a></li>
-          <li><a href="music.html"><img src="assets/mosaic/sound2.gif" alt="">Music</a></li>
-          <li><a href="links.html"><img src="assets/mosaic/world2.gif" alt="">Cool Links</a></li>
-          <li><a href="guestbook.html"><img src="assets/mosaic/index.gif" alt="">Guestbook</a></li>
-          <li><a href="map.html"><img src="assets/mosaic/link.gif" alt="">Site Map</a></li>
-        </ul>
+    <div class="neighborhood">
+      <nav class="destinations" aria-label="Site menu">
+        <a href="about.html"><i class="cut eye"></i><span>About me</span></a>
+        <a href="research.html"><i class="cut atom"></i><span>Research</span></a>
+        <a href="writing.html"><i class="cut book"></i><span>Writing</span></a>
+        <a href="music.html"><i class="cut lp"></i><span>Music</span></a>
+        <a href="links.html"><i class="cut world"></i><span>Cool links</span></a>
+        <a href="map.html"><i class="cut pc"></i><span>Site map</span></a>
       </nav>
 
       <main id="intro">
-        <p class="welcome"><strong lang="ko">안녕하세요!</strong> I’m <a href="about.html">Junhyung Cho</a>. I study <a href="research.html">photonics</a> at <a href="https://www.kaist.ac.kr/en/">KAIST</a>.</p>
-
+        <p class="welcome"><b lang="ko">안녕하세요!</b> I’m <a href="about.html">Junhyung Cho</a>. I study <a href="research.html">photonics</a> at <a href="https://www.kaist.ac.kr/en/">KAIST</a>.</p>
         <figure class="room">
           <div class="room-map">
-            <img src="assets/study.webp" srcset="assets/study-small.webp 768w, assets/study.webp 1280w"
-              sizes="(max-width: 640px) 96vw, (max-width: 846px) 73vw, 612px"
-              width="1280" height="640" alt="My study, with a smiling sun, a window, a prism, a record, a bookcase, a computer, a paper boat, an open guestbook and a red bass.">
-            <nav aria-label="Explore my room">
-              <a href="about.html" class="spot spot-smile" aria-label="Sun – About me" data-label="About me" style="left:1%;top:2%;width:17%;height:30%"></a>
-              <a href="links.html" class="spot spot-window" aria-label="Window – Cool links" data-label="Cool links" style="left:20%;top:1%;width:31%;height:59%"></a>
-              <a href="research.html" class="spot spot-poster" aria-label="Prism – Research" data-label="Research" style="left:52%;top:4%;width:31%;height:35%"></a>
-              <a href="music.html" class="spot spot-record" aria-label="Record – Jukebox" data-label="Jukebox" style="left:84%;top:3%;width:14.5%;height:29%"></a>
-              <a href="writing.html" class="spot spot-books" aria-label="Bookshelf – Writing" data-label="Writing" style="left:0;top:35%;width:19.5%;height:65%"></a>
-              <a href="map.html" class="spot spot-pc" aria-label="Computer – Site map" data-label="Site map" style="left:36%;top:40%;width:22%;height:39%"></a>
-              <a href="paper-boat.html" class="spot spot-boat" aria-label="Paper boat – A Paper Boat" data-label="공동작업은 언제나 즐겁다." data-lang="ko" style="left:42%;top:79%;width:10%;height:14%"></a>
-              <a href="guestbook.html" class="spot spot-notebook" aria-label="Open book – Sign my guestbook" data-label="Sign my guestbook" style="left:54%;top:66%;width:32%;height:20%"></a>
-              <a href="music.html#bass" class="spot spot-bass" aria-label="Bass guitar – Play bass" data-label="Play bass" style="left:87%;top:31%;width:13%;height:69%"></a>
+            <img src="assets/house.webp" srcset="assets/house-small.webp 756w, assets/house.webp 1296w"
+              sizes="(max-width: 700px) 98vw, (max-width: 820px) 76vw, (max-width: 1136px) 56vw, 632px" fetchpriority="high"
+              width="1296" height="1080" alt="A four-storey building with a café downstairs and a music room, a study and an optics lab above it.">
+            <nav aria-label="Explore the building">
+              <a href="links.html" class="spot" aria-label="Satellite dish – Cool links" data-label="Picking up signals from other sites" style="left:10%;top:0;width:25%;height:19%"></a>
+              <a href="mail.html" class="spot" aria-label="Paper caught on a wire – Incoming mail" data-label="Incoming mail!" style="left:58%;top:7%;width:15%;height:12%"></a>
+              <a href="sea.html" class="spot" aria-label="Water tank – Draw the sea" data-label="Where does all this water go?" style="left:75%;top:3%;width:16%;height:16%"></a>
+              <a href="phoracle.html" class="spot" aria-label="Laser – PhOracle" data-label="4F · PhOracle, ICLR 2027" style="left:10%;top:21%;width:50%;height:14%"></a>
+              <a href="siv.html" class="spot" aria-label="Diamond – SiV tuning" data-label="4F · Tune two emitters in diamond" style="left:60%;top:21%;width:30%;height:14%"></a>
+              <a href="writing.html" class="spot" aria-label="Books – Stay Tune" data-label="3F · Stay Tune" style="left:10%;top:37%;width:27%;height:14%"></a>
+              <a href="dawn.html" class="spot" aria-label="Typewriter – Writing at dawn" data-label="3F · I’m writing a paper." style="left:37%;top:37%;width:33%;height:14%"></a>
+              <a href="study.html" class="spot" aria-label="Computer – My old room" data-label="3F · A room inside a room" style="left:70%;top:37%;width:20%;height:14%"></a>
+              <a href="music.html#bass" class="spot" aria-label="Red bass – Play the bass" data-label="2F · Borrow my bass!" style="left:10%;top:53%;width:32%;height:16%"></a>
+              <a href="helsinki.html" class="spot" aria-label="Drums – Helsinki" data-label="2F · I went to a heavy metal show every night." style="left:42%;top:53%;width:20%;height:16%"></a>
+              <a href="music.html" class="spot" aria-label="Record – Jukebox" data-label="2F · Jukebox" style="left:62%;top:53%;width:28%;height:16%"></a>
+              <a href="fourth-floor.html" class="spot" aria-label="Strawberry latte – The Fourth Floor" data-label="1F · One strawberry latte, please." style="left:6%;top:69%;width:21%;height:29%"></a>
+              <a href="fridge.html" class="spot" aria-label="Behind the counter – Open the fridge" data-label="1F · Three weeks in the fridge…" style="left:27%;top:71%;width:40%;height:26%"></a>
+              <a href="guestbook.html" class="spot" aria-label="Red door – Guestbook" data-label="1F · Sign my guestbook" style="left:67%;top:70%;width:11%;height:18%"></a>
+              <a href="secret.html" class="spot" aria-label="Black cat – Can you see it?" data-label="1F · Do your eyes agree?" style="left:68%;top:88%;width:11%;height:10%"></a>
+              <a href="about.html#contact" class="spot" aria-label="Chalkboard – Contact me" data-label="1F · E-mail me" style="left:79%;top:81%;width:9%;height:16%"></a>
             </nav>
           </div>
-          <figcaption><img src="assets/mosaic/hand.right.gif" width="20" height="22" alt=""> <span id="hint">Click on the things in my room!</span> &nbsp;[ <a href="map.html">Text version</a> ]</figcaption>
+          <figcaption><img src="assets/mosaic/hand.right.gif" width="20" height="22" alt=""> <span id="hint">Click around the building!</span> &nbsp;[ <a href="map.html">Index</a> ]</figcaption>
         </figure>
-
         <blockquote class="hello" cite="https://blog.naver.com/algo7112/224070120051">
           <a href="music.html">Good music</a> gets a little laugh out of me.
           <a href="writing.html">Good writing</a> gets a little laugh out of me.<br>
           Add up all those funny little moments and <a href="paper-boat.html#laugh">you get me.</a>
         </blockquote>
-
-        <section class="projects">
-          <h2>Research</h2>
-          <ul>
-            <li><strong><a href="phoracle.html">PhOracle</a></strong> &nbsp;<b class="venue">ICLR 2027</b> &nbsp; <span>[ <a href="https://openreview.net/forum?id=MfUUE2aJTB">OpenReview</a> ] [ <a href="https://github.com/algo0419/PhOracle-ICLR2027">Code</a> ]</span></li>
-            <li><strong><a href="siv.html">SiV tuning</a></strong> &nbsp; Try matching two spectral lines in diamond.</li>
-          </ul>
-        </section>
-
-        <section class="reading">
-          <h2>Stay Tune <small>— <a href="writing.html">Selected writings</a></small></h2>
-          <ul>
-            <li><a href="fourth-floor.html#dawn">Can you write at dawn without getting sentimental?</a></li>
-            <li><a href="paper-boat.html#shadowbox">I shadowbox with an imaginary reader.</a></li>
-            <li><a href="helsinki.html">I went to a heavy metal show every night.</a></li>
-          </ul>
-        </section>
       </main>
 
-      <aside class="aside" aria-label="Elsewhere on this site">
-        <p class="sign"><a href="guestbook.html">Sign my<br>Guestbook!</a></p>
-        <p><a href="about.html#contact">E-mail me</a><br><a href="https://github.com/algo0419">GitHub</a></p>
-        <hr>
-        <p class="timezone"><b>Daejeon, Korea</b><br><time id="clock"></time></p>
-        <div id="counter" hidden>
-          <output id="count" aria-label="Photons detected on this browser" title="Your count on this browser">0000000</output>
-          <small>Photons detected</small>
-          <button class="fire" data-fire>Fire a photon</button>
-        </div>
-        <hr>
-        <button class="forbidden" data-open="oops" hidden>Do not click here.</button>
+      <aside class="notices" aria-label="Notices">
+        <section class="bulletin">
+          <h2><a href="research.html">On the 4th floor</a></h2>
+          <h3><a href="phoracle.html">PhOracle</a> <small>ICLR 2027</small></h3>
+          <p>Learning Gaussian Boson Sampling for Integrated Quantum Photonics</p>
+          <p><span>[ <a href="https://openreview.net/forum?id=MfUUE2aJTB">OpenReview</a> ]</span> <span>[ <a href="https://github.com/algo0419/PhOracle-ICLR2027">Code</a> ]</span></p>
+          <hr>
+          <a href="siv.html">SiV tuning</a> <em>Try it!</em>
+        </section>
+        <a class="found" href="fridge.html">
+          <strong>FOUND!</strong>
+          <i class="cut icebox"></i>
+          <span>3 weeks later…</span>
+        </a>
+        <a class="timecard" href="dawn.html">
+          <small>SEPT 8, 2026</small>
+          <strong>05:41 <small>AM</small></strong>
+          <span>Can you write at dawn without getting sentimental?</span>
+        </a>
       </aside>
-
+    </div>
+    <aside class="bottom" aria-label="After hours">
+      <p class="timezone"><b>Daejeon, Korea</b><br><time id="clock"></time></p>
       <section id="jukebox" aria-label="Jukebox">
         <a href="music.html"><img src="assets/mosaic/sound2.gif" width="20" height="22" alt=""> Jukebox</a>
         <div id="player" hidden>
@@ -110,9 +109,15 @@
           <label class="volume">Vol. <input id="volume" type="range" min="0" max="100" value="40" aria-label="Volume"></label>
         </div>
       </section>
-    </div>
-
+      <div id="counter" hidden>
+        <output id="count" aria-label="Photons detected on this browser" title="Your count on this browser">0000000</output>
+        <small>Photons detected</small>
+        <button class="fire" data-fire>Fire a photon</button>
+      </div>
+    </aside>
     <footer>
+      <p>[ <a href="about.html#contact">E-mail me</a> ] &nbsp; [ <a href="https://github.com/algo0419">GitHub</a> ] &nbsp;
+        <button class="forbidden" data-open="oops" hidden>Do not click here.</button></p>
       <nav class="ring" aria-label="Junhyung’s site tour">
         <a href="map.html" rel="prev">« Prev</a>
         <a href="index.html">Home</a>

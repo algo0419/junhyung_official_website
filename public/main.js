@@ -54,21 +54,13 @@
     button.addEventListener("click", () => button.closest("dialog").close());
   });
 
-  const hint = $("#hint");
-  const prompt = hint.textContent;
-  all(".spot").forEach(link => {
-    function point() {
-      hint.lang = link.dataset.lang || "en";
-      hint.textContent = "» " + link.dataset.label + " «";
-    }
-    function clear() {
-      hint.removeAttribute("lang");
-      hint.textContent = prompt;
-    }
-    link.addEventListener("mouseenter", point);
-    link.addEventListener("focus", point);
-    link.addEventListener("mouseleave", clear);
-    link.addEventListener("blur", clear);
+  window.addEventListener("pageshow", () => {
+    try {
+      if (sessionStorage.getItem("stay-tune:found") === "yes") {
+        $(".found").classList.add("opened");
+        $(".found span").textContent = "Still here.";
+      }
+    } catch { /* Keep the original notice. */ }
   });
 
   // Preserve old links to sections which now live on their own pages.
