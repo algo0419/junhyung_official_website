@@ -11,7 +11,7 @@
     if (a.hasAttribute("data-here") || a.closest(".parts")) url.search = location.search;
     else {
       url.searchParams.set("lang", lang);
-      if (both && url.pathname.includes("/books/")) url.searchParams.set("compare", "1");
+      if (both && /\/(books|posts)\/(?!all\.html)/.test(url.pathname)) url.searchParams.set("compare", "1");
     }
     a.href = url.href;
   }
@@ -24,6 +24,11 @@
     if (book) url.hash = "";
     a.href = url.href;
     if (code === (book ? view : lang)) a.setAttribute("aria-current", "page");
+  }
+
+  if (document.body.classList.contains("chronology")) {
+    document.title = t("글 전체 목록", "All posts") + " · Stay Tune";
+    return;
   }
 
   if (!book) {
@@ -54,13 +59,15 @@
   }
 
   document.title = document.querySelector("h1 [lang=" + lang + "]").textContent + " · Stay Tune";
-  const picture = document.querySelector(".plate");
-  picture.title = t("이 장면이 나오는 문단으로", "Find this scene in the text") + " · " + picture.title;
   keepPlace(document.querySelector(".languages"));
-  const sign = document.createElement("a");
-  sign.href = "guestbook.html?lang=" + lang + "&stamp=" + book + "#guest-form";
-  sign.textContent = t("이 글 우표로 방명록 쓰기", "Sign the guestbook with this stamp");
-  document.querySelector(".book-foot").append(" · ", sign);
+  const picture = document.querySelector(".plate");
+  if (picture) {
+    picture.title = t("이 장면이 나오는 문단으로", "Find this scene in the text") + " · " + picture.title;
+    const sign = document.createElement("a");
+    sign.href = "guestbook.html?lang=" + lang + "&stamp=" + book + "#guest-form";
+    sign.textContent = t("이 글 우표로 방명록 쓰기", "Sign the guestbook with this stamp");
+    document.querySelector(".book-foot").append(" · ", sign);
+  }
 
   // Only a reader following the results of an archive query needs all
   // 191 posts. Preserve the static page and its links if it cannot load.

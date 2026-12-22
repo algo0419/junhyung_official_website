@@ -7,6 +7,7 @@ import { emptyBook, guestbook } from "../lib/guestbook.js";
 const types = {
   html: "text/html; charset=utf-8", js: "text/javascript", css: "text/css",
   jpg: "image/jpeg", jpeg: "image/jpeg", mp4: "video/mp4",
+  xml: "application/xml; charset=utf-8", txt: "text/plain; charset=utf-8",
   svg: "image/svg+xml", png: "image/png", gif: "image/gif", webp: "image/webp"
 };
 
@@ -42,7 +43,7 @@ export function preview(directory) {
       }
       const path = url.pathname === "/" ? "/index.html" : url.pathname;
       const type = types[path.split(".").pop()];
-      if (!type || !/^\/(?:assets\/(?:mosaic\/)?|archive-media\/|books\/|attic\/)?[\w-]+(?:\.[\w-]+)+$/.test(path)) {
+      if (!type || !/^\/(?:assets\/(?:mosaic\/)?|archive-media\/|books\/|posts\/|attic\/)?[\w-]+(?:\.[\w-]+)+$/.test(path)) {
         res.writeHead(404).end();
         return;
       }

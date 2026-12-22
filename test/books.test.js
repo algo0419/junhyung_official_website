@@ -42,12 +42,12 @@ test("the selection includes every long piece and uses every illustration exactl
   assert.equal(plates.size, 90);
 });
 
-test("the books preserve every numbered paragraph, translation and photo without scripting", () => {
+test("all posts preserve every numbered paragraph, translation and attachment without scripting", () => {
   const escape = s => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
-  for (const [id, route] of Object.entries(routes)) {
+  for (const post of posts) {
+    const route = routes[post.id] || "posts/" + post.id + ".html";
     const html = text(route);
-    const post = posts.find(p => p.id === id);
     assert.ok(html.includes('<base href="../">'));
     assert.ok(html.includes(escape(post.title)) && html.includes(escape(post.titleEn)));
     const blocks = html.split(/<div id="p\d+" class="block/).slice(1);
@@ -55,6 +55,10 @@ test("the books preserve every numbered paragraph, translation and photo without
     for (const [i, block] of post.blocks.entries()) {
       assert.ok(html.includes('id="p' + (i+1) + '"'));
       if (block.image) assert.ok(blocks[i].includes('src="' + block.image + '"'));
+      if (block.video) {
+        assert.ok(blocks[i].includes('src="' + block.video + '"'));
+        assert.ok(blocks[i].includes('poster="' + block.poster + '"'));
+      }
       if (block.rule) assert.ok(blocks[i].includes("<hr>"));
       const plain = blocks[i].replace(/<\/?(?:strong|em|sup|u|span)(?: class="ink-[a-z]+")?>/g, "");
       for (const item of block.table?.flat() || [block]) {
@@ -111,4 +115,52 @@ test("static books retain dialogue, stanzas, footnotes and underlined text", () 
   assert.ok(text("books/station.html").includes('stanza"'));
   assert.ok(text("books/wizard.html").includes("<sup>11</sup>"));
   assert.ok(text("books/ground.html").includes("<u>"));
+});
+
+test("all 191 articles have one discoverable URL and a working chronological index", () => {
+  const host = "https://junhyungcho.vercel.app/";
+  const list = text("posts/all.html");
+  const urls = [...text("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+  assert.equal(new Set(urls).size, urls.length);
+  assert.ok(text("robots.txt").includes("Sitemap: " + host + "sitemap.xml"));
+  assert.ok(text("archive.html").includes('href="posts/all.html"'));
+  assert.ok(text("writing.html").includes('href="posts/all.html"'));
+  for (const url of urls) {
+    assert.ok(url.startsWith(host) && !/[?#]/.test(url));
+    const file = url.slice(host.length) || "index.html";
+    assert.ok(!file.startsWith("attic/") && !file.startsWith("api/"));
+    assert.doesNotMatch(text(file), /<meta[^>]*noindex/i);
+  }
+  const paths = posts.map(post => routes[post.id] || "posts/" + post.id + ".html");
+  const plain = paths.filter(p => p.startsWith("posts/")).map(p => p.slice(6));
+  assert.deepEqual(new Set(readdirSync("public/posts")), new Set(["all.html", ...plain]));
+  assert.ok(urls.includes(host + "posts/all.html"));
+  assert.deepEqual(new Set(urls.filter(u => /\/(?:posts\/\d+|books\/[^/]+)\.html$/.test(u))),
+    new Set(paths.map(p => host + p)));
+  const titles = new Set();
+  const rows = [...list.matchAll(/<li class="row" id="row-(\d+)">.*?href="([^"]+)"/g)];
+  assert.equal(rows.length, posts.length);
+  assert.deepEqual(rows.map(m => m[1]), [...posts].sort((a,b) =>
+    (b.date + b.id).localeCompare(a.date + a.id)).map(post => post.id));
+  for (const [i, post] of posts.entries()) {
+    const html = text(paths[i]);
+    assert.equal(rows.find(m => m[1] === post.id)[2], paths[i]);
+    assert.ok(html.includes('<link rel="canonical" href="' + host + paths[i] + '">'));
+    assert.match(html, /<meta name="description" content="[^"]+">/);
+    titles.add(html.match(/<title>(.*?)<\/title>/)[1]);
+  }
+  assert.equal(titles.size, posts.length);
+});
+
+test("reviewed English keeps the intended speakers and the meaning of local expressions", () => {
+  const english = id => posts.find(post => post.id === id).blocks
+    .filter(b => b.layout !== "transcript").map(b => b.en).join("\n");
+  const hamburg = english("223831276337");
+  assert.match(hamburg, /long-established restaurant in Hamburg/);
+  assert.match(hamburg, /drag shows/);
+  assert.doesNotMatch(hamburg, /no-po|Gayba|Drac Queen|recommend a gay\.|all the tables/i);
+  const noodles = english("223633576339");
+  assert.match(noodles, /Pyongyang naengmyeon/i);
+  assert.doesNotMatch(noodles, /refrigerator|cold side|I ate a cold/i);
+  assert.match(english("223617825443"), /Hey, Junhyung/);
 });

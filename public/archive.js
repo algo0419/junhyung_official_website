@@ -21,12 +21,14 @@
     if (active) a.setAttribute("aria-current", "page");
     return a;
   }
+  const routes = new Map(data.posts.map(({ id }) =>
+    [id, window.bookRoutes?.[id] || "posts/" + id + ".html"]));
   const archive = options => {
     const params = new URLSearchParams();
     for (const [key, value] of Object.entries({ lang, ...options })) {
       if (value) params.set(key, value);
     }
-    const route = window.bookRoutes?.[params.get("id")];
+    const route = routes.get(params.get("id"));
     if (typeof route === "string") {
       params.delete("id");
       return route + "?" + params;
@@ -35,9 +37,9 @@
   };
 
   const id = book || query.get("id");
-  if (!book && typeof window.bookRoutes?.[id] === "string") {
+  if (!book && routes.has(id)) {
     // Keep existing citations to archive.html?id=…#pN working.
-    const url = new URL(window.bookRoutes[id], document.baseURI);
+    const url = new URL(routes.get(id), document.baseURI);
     url.search = location.search;
     url.searchParams.delete("id");
     if (["q", "year", "month", "category", "sort"].some(key => query.has(key))) {
@@ -110,7 +112,7 @@
   const list = { ...section, ...filters };
   const current = entry ? { ...list, ...comparing, id } : { ...list, page };
   const read = item => archive({ ...list, ...comparing, id: item.id,
-    from: window.bookRoutes?.[item.id] ? "archive" : "" });
+    from: routes.has(item.id) ? "archive" : "" });
   const back = archive({ ...list, page }) + "#row-" + id;
   const random = rows[Math.floor(Math.random() * rows.length)];
 
@@ -129,7 +131,7 @@
     return nav;
   }
 
-  // The illustrated page already has its full text and language links.
+  // The static page already has its full text and language links.
   // Use precisely the same filtered order and page number as the catalog.
   if (book) {
     if (!post) return;
@@ -290,6 +292,7 @@
     const range = (first + 1) + "–" + Math.min(first + size, rows.length);
     summary.append(t("총 " + rows.length + "건 중 " + range, range + " of " + rows.length), " · ",
       t(page + " / " + lastPage + "쪽", "Page " + page + " of " + lastPage));
+    if (!comments) summary.append(" · ", link("posts/all.html?lang=" + lang, t("전체 목록", "All titles")));
     if (Object.values(filters).some(Boolean)) summary.append(" · ", reset);
     catalog.append(summary, node("ul", "results", ...rows.slice(first, first + size).map(result)), pagination());
   }
