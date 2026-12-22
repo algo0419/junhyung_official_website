@@ -156,11 +156,14 @@ test("reviewed English keeps the intended speakers and the meaning of local expr
   const english = id => posts.find(post => post.id === id).blocks
     .filter(b => b.layout !== "transcript").map(b => b.en).join("\n");
   const hamburg = english("223831276337");
-  assert.match(hamburg, /long-established restaurant in Hamburg/);
+  assert.match(hamburg, /restaurant in Hamburg that’s been around forever/);
   assert.match(hamburg, /drag shows/);
   assert.doesNotMatch(hamburg, /no-po|Gayba|Drac Queen|recommend a gay\.|all the tables/i);
   const noodles = english("223633576339");
   assert.match(noodles, /Pyongyang naengmyeon/i);
   assert.doesNotMatch(noodles, /refrigerator|cold side|I ate a cold/i);
   assert.match(english("223617825443"), /Hey, Junhyung/);
+  assert.match(english("222594656414"), /splinters of words/);
+  assert.match(english("222841413334"), /Are you hap\nYes\.\nHappy\nYes!/);
+  assert.match(english("223557165811"), /Chickenping\. Copoutping\. Dongjinping\.[\s\S]*Wowping\.$/);
 });

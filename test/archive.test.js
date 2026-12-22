@@ -48,12 +48,28 @@ test("every local photo and video belongs to a post, including the poster", () =
 
 test("the dated cuttings come from the corresponding archived post", () => {
   const script = readFileSync("public/window.js", "utf8");
-  const clippings = [...script.matchAll(/\["(\d{12})", "(\d{4}\.\d\d\.\d\d)", "([^"]+)", "[^"]+", (\d+)\]/g)];
+  const clippings = [...script.matchAll(/\["(\d{12})", "(\d{4}\.\d\d\.\d\d)", "([^"]+)", "([^"]+)", (\d+)\]/g)];
   assert.equal(clippings.length, 21);
-  for (const [, id, date, words, paragraph] of clippings) {
+  for (const [, id, date, words, english, paragraph] of clippings) {
     const post = posts.find(p => p.id === id);
     assert.equal(post?.date, date.replaceAll(".", "-"), id);
-    assert.ok(post.blocks[Number(paragraph) - 1]?.ko?.includes(words), id);
+    const block = post.blocks[Number(paragraph) - 1];
+    assert.ok(block?.ko?.includes(words), id);
+    assert.ok(block?.en?.toLowerCase().includes(english.toLowerCase()), id + " " + english);
+  }
+});
+
+test("poems reused in later pieces retain their line breaks and English wording", () => {
+  const lines = (id, first, count) => posts.find(p => p.id === id).blocks
+    .slice(first - 1, first - 1 + count).map(b => b.en.replace(/\s+/g, " "));
+  assert.deepEqual(lines("222776460658", 4, 25), lines("222863291611", 1, 25));
+  assert.deepEqual(lines("223565814399", 185, 7), lines("224264381749", 3, 7));
+});
+
+test("Spanish grammar tables use grammatical gender and number", () => {
+  const cells = posts.find(p => p.id === "223009841842").blocks.flatMap(b => b.table?.flat() || []);
+  for (const [ko, en] of [["여성형", "Feminine"], ["남성형", "Masculine"], ["복수", "Plural"]]) {
+    assert.deepEqual(cells.filter(c => c.ko === ko).map(c => c.en), [en, en]);
   }
 });
 
