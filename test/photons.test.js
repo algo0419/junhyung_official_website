@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { catContrast, photonsAtB } from "../public/photons.js";
+import { catContrast, photonsAtB, syrupAngle } from "../public/photons.js";
 
 test("a lossless 50/50 splitter suppresses coincidences only for matched photons", () => {
   const count = mode => {
@@ -20,5 +20,25 @@ test("the darkroom phase reverses contrast, and blocking the idler erases it", (
     assert.equal(catContrast(degrees, true), 0);
     const sum = catContrast(degrees, false) + catContrast(180 - degrees, false);
     assert.ok(Math.abs(sum) < 1e-12);
+  }
+});
+
+test("the two syrup orders with tape in the middle give opposite diagonals", () => {
+  assert.equal(syrupAngle(["maple"]), -22.5);
+  assert.equal(syrupAngle(["maple", "tape"]), 22.5);
+  assert.equal(syrupAngle(["maple", "tape", "agave"]), 45);
+  assert.equal(syrupAngle(["agave", "tape", "maple"]), -45);
+  for (const syrups of [["maple", "agave"], ["agave", "maple"]]) {
+    assert.equal(syrupAngle(["tape", ...syrups]), 0);
+    assert.equal(syrupAngle([...syrups, "tape"]), 0);
+  }
+});
+
+test("a second pass through the same ideal Hadamard restores the input", () => {
+  const recipe = ["maple", "tape", "agave"];
+  for (const input of [-45, -22.5, 0, 22.5, 45, 90]) {
+    const angle = syrupAngle(recipe, input);
+    assert.equal(angle, 45 - input);
+    assert.equal(syrupAngle(recipe, angle), input);
   }
 });

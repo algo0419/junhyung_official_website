@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One Hadamard, please! · Junhyung Cho</title>
+  <link rel="icon" href="assets/mosaic/burst.gif">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="maple.css">
+  <script src="common.js" defer></script>
+  <script type="module" src="maple.js"></script>
+</head>
+<body>
+  <div class="order">
+    <nav class="path" aria-label="Location">
+      <a href="index.html">Home</a> » <a href="coffee.html">1F Café</a> » Special order
+    </nav>
+    <main>
+      <p class="ticket">STAY TUNE CAFÉ / DELIVERY TO&nbsp;<a href="research.html">4F</a></p>
+      <h1>One Hadamard, please!</h1>
+      <p>The lab ordered a quantum gate. We have two syrups and a roll of tape.</p>
+      <section id="bench" hidden aria-label="An ideal polarization experiment">
+        <p><b>Tap each ingredient once.</b> Rotate the polarization from <b>0°</b> to <b>+45°</b>.</p>
+        <div class="ingredients">
+          <button type="button" data-ingredient="agave">
+            <svg viewBox="0 0 140 124" aria-hidden="true">
+              <path fill="#82b59b" d="M56 14h28v18q22 5 20 19l-5 16 4 39q0 9-9 9H46q-9 0-9-9l4-39-5-16q-2-14 20-19Z"/>
+              <path fill="#285548" d="M53 5h34v16H53Z"/>
+              <path stroke="#fffcdd" stroke-width="1.6" d="M59 9v7m6-7v7m6-7v7m6-7v7m5-7v7"/>
+              <path fill="#eab63d" d="M42 51h56l-4 16 4 43H42l4-43Z"/>
+              <path fill="#fff8c8" d="M38 56h64l-3 11 3 29H38l3-29Z"/>
+              <path stroke="#244c39" fill="#308467" d="M70 91Q52 79 47 79l12 2-8-16 13 12 6-16 4 17 15-14-8 18 12-4Z"/>
+              <path fill="none" d="M45 41l10-4m39 6-9-5M45 102h50"/>
+            </svg>
+            <span>Agave syrup</span>
+          </button>
+          <button type="button" data-ingredient="maple">
+            <svg viewBox="0 0 140 124" aria-hidden="true">
+              <path fill="#c17c39" fill-rule="evenodd" d="M80 24q39-5 32 21Q107 62 87 55L80 24Zm8 8 5 16q10 2 11-8 1-10-16-8Z"/>
+              <path fill="#fef0c7" d="M55 16h28v18q25 8 26 31l1 39q0 11-12 11H38q-12 0-12-11l1-39q1-23 28-31Z"/>
+              <path fill="#b15a1b" d="M34 55q-5 6-4 48 0 8 9 8h59q8 0 8-8 1-41-4-48Z"/>
+              <path fill="#872414" d="M52 6h34v15H52Z"/>
+              <path stroke="#ffe9b2" stroke-width="1.6" d="M58 9v8m5-8v8m6-8v8m6-8v8m6-8v8"/>
+              <path fill="#fff3cc" d="M26 60q42 10 83 0v38q-41 9-83 0Z"/>
+              <path fill="#ae2618" stroke="#ae2618" stroke-width="1.5" d="M69 66l4 8 5-3-2 10 8-5v5l6 1-11 8 2 3-11-1v6h-2v-6l-11 1 2-3-11-8 6-1v-5l8 5-2-10 5 3Z"/>
+              <path d="M49 48q17-5 38 0M58 27h22" fill="none"/>
+            </svg>
+            <span>Maple syrup</span>
+          </button>
+          <button type="button" data-ingredient="tape">
+            <svg viewBox="0 0 140 124" aria-hidden="true">
+              <path fill="#d6d4bd" d="M12 106h96l20-22-6-9-6 4-4-4-5 5-4-4-25 15H14Z"/>
+              <path fill="#75949b" d="M12 106V65a39 39 0 0 1 77-3l26 15-9 20H66Z"/>
+              <path fill="#f6efd3" d="M50 23a39 39 0 1 0 .1 0M50 43a19 19 0 1 1-.1 0Z"/>
+              <circle cx="50" cy="62" r="31" fill="none" stroke-width="1.4" stroke-dasharray="24 4 6 3"/>
+              <path fill="#9a2922" d="M7 79q8-23 40-24l7 6 20 24 24 2 10-20h20l-4 43H7Z"/>
+              <path fill="#dce2d5" d="M104 68l3-9 4 4 4-4 4 4 4-4 4 4 4-4-1 9Z"/>
+              <path d="M46 23l82 39" fill="none"/>
+              <circle cx="49" cy="62" r="4" fill="#f6efd3"/>
+              <path stroke="#ffdda1" stroke-width="1.4" d="M13 104h104M18 98l8-10m1 10 8-10m1 10 8-10"/>
+            </svg>
+            <span>Clear tape</span>
+          </button>
+        </div>
+        <ol id="recipe" aria-label="Order along the beam"><li>?</li><li>?</li><li>?</li></ol>
+        <div class="readout">
+          <svg viewBox="0 0 128 128" aria-hidden="true">
+            <circle cx="64" cy="64" r="56" fill="#fffcde" stroke="#43221a" stroke-width="2"/>
+            <circle cx="64" cy="64" r="51" fill="none" stroke="#714b30" stroke-width="5" pathLength="64" stroke-dasharray=".3 3.7"/>
+            <path d="M16 64h96M64 16v96M30 98L98 30" fill="none" stroke="#715336" stroke-dasharray="4 3"/>
+            <path id="axis" fill="#a61111" d="M15 64l13-7v5h72v-5l13 7-13 7v-5H28v5Z"/>
+          </svg>
+          <div>
+            <strong id="angle">0°</strong>
+            <div class="meter">Horizontal <span><i id="horizontal"></i></span> <b id="h">100%</b></div>
+            <div class="meter">Vertical <span><i id="vertical"></i></span> <b id="v">0%</b></div>
+          </div>
+        </div>
+        <p id="verdict" role="status">
+          <span id="result">The cat’s laser is ready.</span>
+          <a href="darkroom.html" id="return-laser" hidden>Give the cat its laser back.</a>
+        </p>
+        <div class="tools">
+          <button type="button" id="undo">Undo</button>
+          <button type="button" id="reset">Start over</button>
+          <button type="button" id="seconds" hidden>Send it through again!</button>
+        </div>
+        <small>Ideal simulation of linear polarization. The bars show fractions of the light intensity.</small>
+      </section>
+      <noscript>Open the recipe below to see what the ingredients do.</noscript>
+      <details>
+        <summary>Is this an actual recipe?</summary>
+        <p>Yes. In a classroom experiment, Ghislain Lefebvre used a laser pointer meant for cats, syrup and clear tape to simulate a photonic quantum computer with continuous light.</p>
+        <p>Why two syrups? Maple syrup is rich in sucrose. Agave syrup is rich in fructose. These sugars rotate the polarization of light in opposite directions.</p>
+        <p>Lefebvre diluted the syrups so that maple turned the polarization by −22.5° and agave by +22.5°. Put a half-wave plate between them to flip the sign of the angle and the two turns add up. That’s a Hadamard gate, up to a global phase.</p>
+        <p>For the red laser, Lefebvre calculated a phase delay of 182° from one layer of Office Works tape and three layers of Canada Post tape. The game uses the ideal 180°.</p>
+      </details>
+      <p class="references"><a href="https://doi.org/10.1088/1361-6552/ae7b9f">Physics Education (2026) · Fig. 30</a> &nbsp; <a href="https://arxiv.org/abs/2604.00030">arXiv</a></p>
+    </main>
+    <nav class="ring" aria-label="Junhyung’s site tour">
+      <a href="sun.html" rel="prev">« Prev</a>
+      <a href="index.html">Home</a>
+      <a href="map.html">Site Map</a>
+      <a href="map.html" data-random hidden>Random</a>
+      <a href="dawn.html" rel="next">Next »</a>
+    </nav>
+  </div>
+</body>
+</html>
