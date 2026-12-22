@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Black coffee, please · Junhyung Cho</title>
+  <link rel="icon" href="assets/mosaic/unknown.gif">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cafe.css">
+  <script src="common.js" defer></script>
+  <script src="coffee.js" defer></script>
+</head>
+<body class="cafe coffee">
+  <div class="menu">
+    <nav class="path" aria-label="Location">
+      <a href="index.html">Home</a> » <a href="secret.html">1F Café</a> » Secret menu
+    </nav>
+    <main>
+      <h1>Black coffee, please.</h1>
+      <p>You have to order it in Korean.</p>
+      <div class="drinks">
+        <figure>
+          <table class="cup" role="presentation"><tr><td bgcolor="coffee"></td></tr></table>
+          <figcaption>bgcolor="coffee"<br><b>#C0FFEE</b></figcaption>
+        </figure>
+        <figure>
+          <table class="cup" role="presentation"><tr><td bgcolor="커피"></td></tr></table>
+          <figcaption>bgcolor="<span lang="ko">커피</span>"<br><b>#000000</b></figcaption>
+        </figure>
+      </div>
+      <p>Both cups are HTML table cells. I put the word for coffee in the old
+        <a href="https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#rules-for-parsing-a-legacy-colour-value"><code>bgcolor</code> attribute</a>.
+        Your browser did the pouring.</p>
+      <div class="your-order" hidden>
+        <table class="cup" role="presentation"><tr><td id="brew" bgcolor="decaf"></td></tr></table>
+        <div>
+          <label for="drink">Your order</label>
+          <input id="drink" maxlength="40" value="decaf" autocomplete="off" spellcheck="false">
+          <output id="color" for="drink"></output>
+          <small>Try a name, a drink, or an entire sentence.</small>
+        </div>
+      </div>
+      <details>
+        <summary>Why does this still work?</summary>
+        <p>Browsers still read color instructions from old web pages. For these two orders,
+          the browser replaces each character outside 0–9 and A–F with a zero, ignoring case.
+          It pads the result to three equal parts, one for each color channel.</p>
+        <p><code>coffee → c0ffee</code><br><code lang="ko">커피 → 00 → 000 → #000000</code></p>
+      </details>
+      <p class="more">[ <a href="secret.html">Back to the strawberries</a> ] &nbsp; [ <a href="fourth-floor.html#latte">My usual order</a> ]</p>
+    </main>
+    <nav class="ring" aria-label="Junhyung’s site tour">
+      <a href="secret.html" rel="prev">« Prev</a>
+      <a href="index.html">Home</a>
+      <a href="map.html">Site Map</a>
+      <a href="map.html" data-random hidden>Random</a>
+      <a href="map.html" rel="next">Next »</a>
+    </nav>
+  </div>
+</body>
+</html>

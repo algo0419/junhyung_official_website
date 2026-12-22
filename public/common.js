@@ -6,7 +6,7 @@
     "index", "about", "study", "research", "phoracle",
     "siv", "dawn", "writing", "fourth-floor", "paper-boat",
     "sea", "helsinki", "music", "links", "mail",
-    "fridge", "mirror", "guestbook", "secret", "map"
+    "fridge", "mirror", "guestbook", "secret", "coffee", "map"
   ];
   const file = location.pathname.split("/").pop() || "index.html";
   const choices = tour.map(name => name + ".html").filter(name => name !== file);

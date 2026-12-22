@@ -39,6 +39,8 @@ vercel env run -e production -- node scripts/remove-entry.js 42
 - 대문과 음악실에서 주크박스의 세 곡을 들을 수 있습니다. 음악실에서는 베이스 줄을 클릭해 연주합니다. 키보드의 E, A, D, G 키로도 소리가 납니다.
 - [Stay Tune Mail](public/mail.html)은 사물들이 보낸 편지 형식의 가상 우편함입니다. 제목과 발신자는 각색했고 편지마다 영어 번역과 한국어 발췌문, 네이버 원문 링크를 넣었습니다. 편지 읽음 표시, 냉장고를 열어 본 뒤 달라지는 대문 사진의 표시 여부, [Ficciones](public/mirror.html)에서 보여주는 최근 페이지 이름 6개는 이 탭의 세션 저장소에만 남습니다.
 - [베를린](public/sea.html)에서는 캔버스 위에 손가락이나 마우스로 물결을 그린 뒤 PNG 엽서로 저장합니다. 그림은 서버에 전송하지 않습니다.
+- 건물 1층 검은 고양이와 [딸기라떼 영수증](public/fourth-floor.html)은 [빨간 픽셀 찾기](public/secret.html)로 이어집니다. 사진을 세 번 찍거나 전체를 검사하면 인쇄본, 청록색 버전, 원본을 비교할 수 있습니다. 색 판정은 화면 크기에 따라 보간되기 전 432 × 288 픽셀을 기준으로 합니다. R이 G와 B 각각보다 크면 빨강으로 셉니다.
+- 두 번째 판에는 빨간 픽셀을 한 개 넣습니다. 찍은 곳에서 정답까지의 방향과 거리를 표시하고, 14픽셀 안에 들어오면 확대합니다. 정답을 맞힌 뒤 복사하는 주소에는 좌표를 나타내는 번호만 들어갑니다. 제목의 빨간 글자에는 [옛 HTML의 색상 규칙으로 주문하는 카페](public/coffee.html)가 숨어 있습니다.
 - **Sign my Guestbook**에서 닉네임과 도장을 고르고 글을 남깁니다. 다른 방문자의 글은 최신순으로 5개씩 표시됩니다. **Refresh**로 새 글을 확인합니다.
 
 ## 수정할 파일
@@ -54,6 +56,7 @@ vercel env run -e production -- node scripts/remove-entry.js 42
 | [public/pages.css](public/pages.css) | 연구실, 글 목록, 음악실 등 각 페이지의 테마 |
 | [public/writing.html](public/writing.html)과 [public/stay-tune.css](public/stay-tune.css) | Stay Tune 목차와 발췌 페이지의 서식 |
 | [The Fourth Floor](public/fourth-floor.html), [A Paper Boat](public/paper-boat.html), [Helsinki](public/helsinki.html) | 영어 번역, 한국어 발췌문과 네이버 원문 링크 |
+| [public/eyes.js](public/eyes.js), [public/pixels.js](public/pixels.js), [public/coffee.js](public/coffee.js), [public/cafe.css](public/cafe.css) | 픽셀 찾기, 색 변환과 카페 메뉴 |
 | [public/main.js](public/main.js) | 광자 카운터, 시계, 기존 주소 연결 |
 | [public/common.js](public/common.js) | 그림 힌트, 최근 문서, 무작위 이동, 메일 주소 복사, 방명록 초대 |
 | [public/guestbook.js](public/guestbook.js) | 방명록 작성, 도장 선택, 페이지 이동 |
@@ -71,3 +74,4 @@ vercel env run -e production -- node scripts/remove-entry.js 42
 - [assets/mosaic](public/assets/mosaic)의 GIF는 Kevin Hughes 등이 만든 [Mosaic 및 Apache의 퍼블릭 도메인 아이콘](https://github.com/apache/httpd/blob/trunk/docs/icons/README)입니다.
 - PhOracle 목록과 상세 페이지의 그림은 [프로젝트 공식 저장소의 Fig. 1](https://github.com/algo0419/PhOracle-ICLR2027/blob/main/assets/phoracle-overview.png)입니다.
 - [다이아몬드 나노공정](public/siv.html)의 캔틸레버와 단면도는 [Burek 외, 보충 그림 S4](https://arxiv.org/pdf/1512.04166#page=29)의 경사 식각 공정을 참고해 그린 모식도입니다. SiV 그래프와 조절기는 개념을 설명하는 모의 예제입니다.
+- [딸기와 검은 고양이](public/assets/strawberries.webp)는 딸기라떼 글과 첫 화면의 고양이를 모티프로 ImageGen에서 생성했습니다. 첫 판은 노랑과 자홍을 엇갈려 배치한 자체 구현이고, 청록 버전은 기타오카 아키요시의 [두 색을 사용한 실험](https://www.psy.ritsumei.ac.jp/akitaoka/two_color_method.html)을 참고했습니다. 카페는 브라우저의 [HTML 색상 해석 규칙](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#rules-for-parsing-a-legacy-colour-value)을 직접 사용합니다.

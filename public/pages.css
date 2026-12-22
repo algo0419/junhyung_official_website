@@ -198,26 +198,10 @@ h1 .venue { display: inline-block; font-size: 18px; }
 .strings button:hover, .strings .plucked { background: var(--cream); }
 .strings .plucked i { background: #ad0023; }
 
-/* Links and the optical illusion */
+/* Links */
 .links .lede { font-style: italic; max-width: 560px; }
 .trade > a { flex: 0 0 88px; }
 .trade p { margin: 0; }
-.secret main { text-align: center; }
-.illusion { display: flex; margin: 16px auto; max-width: 480px; border: 1px solid #666; }
-.illusion div { width: 50%; aspect-ratio: 1; display: grid; place-items: center; background: #181818; }
-.illusion div + div { background: #fff; }
-.illusion span {
-  display: grid;
-  place-items: center;
-  width: 38%;
-  aspect-ratio: 1;
-  background: #888;
-  color: #000;
-  font: bold 20px Arial, sans-serif;
-}
-.illusion.revealed div { background: #bbb; }
-.illusion-choices button { min-width: 55px; }
-#answer { min-height: 1.5em; }
 
 /* Guestbook */
 #guest-form {
@@ -379,14 +363,6 @@ textarea { resize: vertical; min-height: 5em; }
 .guestbook .ring { margin-bottom: 10px; }
 .guestbook #guest-form { background: #e4ecf8; }
 .guestbook #book-entries { background: #fffcf5; }
-.secret {
-  background: repeating-radial-gradient(circle, #222 0 3px, #dcdcdc 4px 7px);
-  background-size: 36px 36px;
-}
-.secret .sheet { background: #eeeeea; border: 3px solid; max-width: 635px; }
-.secret .eye { width: 130px; margin: 15px auto 0; }
-.secret .path, .secret .ring { background: #ffed80; }
-.secret h1 { margin-top: 0; }
 
 @media (max-width: 560px) {
   .music .lp, .guestbook .boat-pin, .research h1 i, .links h1 i { width: 65px; }
@@ -397,7 +373,7 @@ textarea { resize: vertical; min-height: 5em; }
 
 @media (scripting: none) {
   #guestbook > :not(h1, noscript), .tracklist, .strings, #bass p,
-  .scope label, .dial, .illusion-choices { display: none; }
+  .scope label, .dial { display: none; }
   .stereo-shelf { display: block; }
   .music #jukebox { border: none; }
 }
