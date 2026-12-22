@@ -59,6 +59,7 @@ vercel env run -e production -- node scripts/remove-entry.js 42
 | [public/eyes.js](public/eyes.js), [public/pixels.js](public/pixels.js), [public/coffee.js](public/coffee.js), [public/cafe.css](public/cafe.css) | 픽셀 찾기, 색 변환과 카페 메뉴 |
 | [public/darkroom.html](public/darkroom.html), [public/sun.html](public/sun.html), [public/photons.js](public/photons.js), [public/lab.css](public/lab.css) | 고양이 위상 영상과 두 광자 간섭 실험, 실험 수식과 스타일 |
 | [public/maple.html](public/maple.html), [public/maple.js](public/maple.js), [public/maple.css](public/maple.css) | 시럽과 테이프로 만드는 아다마르 게이트 |
+| [public/graffiti.html](public/graffiti.html), [public/graffiti.js](public/graffiti.js), [public/crystal.js](public/crystal.js), [public/microscope.js](public/microscope.js), [public/tilt-gif.js](public/tilt-gif.js) | 다이아몬드 직접 쓰기, 결정 투영과 현미경 모형, GIF 저장 |
 | [public/main.js](public/main.js) | 광자 카운터, 시계, 기존 주소 연결 |
 | [public/common.js](public/common.js) | 그림 힌트, 최근 문서, 무작위 이동, 메일 주소 복사, 방명록 초대 |
 | [public/guestbook.js](public/guestbook.js) | 방명록 작성, 도장 선택, 페이지 이동 |
@@ -79,7 +80,7 @@ vercel env run -e production -- node scripts/remove-entry.js 42
 - [딸기와 검은 고양이](public/assets/strawberries.webp)는 딸기라떼 글과 첫 화면의 고양이를 모티프로 ImageGen에서 생성했습니다. 첫 판은 노랑과 자홍을 엇갈려 배치한 자체 구현이고, 청록 버전은 기타오카 아키요시의 [두 색을 사용한 실험](https://www.psy.ritsumei.ac.jp/akitaoka/two_color_method.html)을 참고했습니다. 카페는 브라우저의 [HTML 색상 해석 규칙](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#rules-for-parsing-a-legacy-colour-value)을 직접 사용합니다.
 
 <details>
-<summary>연구 페이지에 숨겨 둔 일곱 가지 이야기와 출처</summary>
+<summary>연구 페이지에 숨겨 둔 여덟 가지 이야기와 출처</summary>
 
 1. 연구 목록 위의 고양이는 [Lemos 외, 그림 4](https://arxiv.org/pdf/1401.4318#page=9)로 이어집니다. 반 주기의 위상차를 주는 고양이 모양의 물체와 균일한 조명, 완전한 간섭을 가정한 모의 영상입니다. 위상 조절이나 경로 차단으로 고양이가 사라집니다.
 2. 연구 목록의 딸기라떼 옆 기호와 카페의 숨은 주문은 [테킬라를 탄소원으로 쓴 다이아몬드 박막 성장](https://arxiv.org/abs/0806.1485)에서 따왔습니다. 주문서는 각색했습니다.
@@ -88,5 +89,6 @@ vercel env run -e production -- node scripts/remove-entry.js 42
 5. 캔틸레버 그림을 누르면 [다이아몬드 나노바늘의 굽힘 실험](https://doi.org/10.1126/science.aar4165)을 본뜬 모식도가 나타납니다.
 6. SiV 두 피크가 겹치면 [Sipahigil 외, 그림 3](https://arxiv.org/pdf/1406.4268#page=2)의 선폭과 주파수 차이를 볼 수 있습니다.
 7. 연구 목록의 ‘sugar rush’를 누르거나 카페에 ‘메이플시럽’을 주문하면 [Lefebvre의 연속광 모의 실험, 그림 30](https://doi.org/10.1088/1361-6552/ae7b9f)이 열립니다. 희석한 메이플시럽과 아가베시럽의 편광 회전각은 각각 −22.5°와 +22.5°입니다. 테이프의 위상 지연은 논문의 계산값 182°를 이상적인 반파장판의 180°로 근사했습니다.
+8. 다이아몬드 공정 1단계의 ‘writes’와 바다 그리기 아래 링크로 [Martin 외, 그림 4](https://www.nature.com/articles/srep05022#Fig4)를 본뜬 실험에 갈 수 있습니다. 수증기를 이용한 전자빔 유도 식각으로 결정 세 면에 NANO를 새긴 연구입니다. 화면의 정팔면체와 축척은 모식도이며 실제 식각 속도와 깊이는 계산하지 않습니다. 세 면 이상에 그리면 기울어지는 GIF를 만들 수 있습니다. 그림과 파일은 브라우저에서만 처리합니다.
 
 </details>

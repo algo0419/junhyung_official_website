@@ -1,0 +1,98 @@
+body { background: #92a3b1; color: #101b2b; }
+.notice {
+  width: min(97%, 660px);
+  margin: 12px auto;
+  background: #fffef2;
+  border: 3px double #1a2b40;
+}
+.path, .ring { padding: 6px 11px; background: #dae4e9; }
+main {
+  text-align: center;
+  padding: 0 4% 8px;
+  border-block: 1px solid #1a2b40;
+}
+h1 {
+  margin: 10px 0 0;
+  font: 900 clamp(31px, 9vw, 51px)/1.1 "Arial Black", Arial, sans-serif;
+  letter-spacing: -.045em;
+  color: #131a26;
+}
+h1 span { position: relative; }
+h1 svg {
+  position: absolute;
+  inset: -8% auto auto -19%;
+  width: 136%;
+  height: 120%;
+  fill: none;
+  stroke: #be1f16;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 5;
+}
+.rule, #station > p { margin: .3em auto .5em; }
+.machine {
+  max-width: 514px;
+  margin: 0 auto;
+  background: #dadbd6;
+  border: 1px solid #202121;
+  padding: 0 6px;
+}
+.panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: bold 16px var(--mono);
+  padding: 5px;
+  gap: 8px;
+}
+.panel label, .panel input { cursor: pointer; }
+.panel label { min-height: 28px; display: flex; align-items: center; gap: 3px; }
+#water { width: 16px; height: 16px; margin: 0 3px 0 0; }
+#count { color: #6c190e; }
+#scope {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #1c1c1c;
+  touch-action: none;
+  cursor: crosshair;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.tilt input { flex: 1; min-width: 0; margin: 0; }
+#angle { min-width: 4ch; text-align: right; }
+#feedback { font-style: italic; color: #722516; }
+.tools, form {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  margin: 6px auto;
+}
+#word { width: 6.5em; padding: 3px; font: bold 18px var(--mono); text-align: center; }
+button { min-height: 30px; }
+#wiggle { font-weight: bold; background: #fff1a3; color: #720d01; }
+#souvenir { padding: 8px 0; }
+#preview { display: block; margin: 0 auto 6px; }
+details {
+  margin: .8em auto 0;
+  padding-top: .5em;
+  border-top: 1px dashed #526073;
+  text-align: left;
+}
+summary { text-align: center; font-weight: bold; cursor: pointer; color: var(--navy); }
+.source { margin: .5em 0 0; font-size: 16px; }
+.source span { display: inline-block; margin-inline: .2em; }
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .notice { margin: 6px auto; }
+  main { padding-inline: 2%; }
+  .panel { font-size: 14px; padding: 4px 1px; }
+  .panel label { min-height: 34px; }
+  .tools button, form button, #word { min-height: 38px; }
+  .tilt input { height: 32px; }
+  #word { width: 5.25em; }
+  #feedback { min-height: 2.8em; }
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diamond graffiti · Junhyung Cho</title>
+  <link rel="icon" href="assets/mosaic/burst.gif">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="graffiti.css">
+  <script src="common.js" defer></script>
+  <script type="module" src="graffiti.js"></script>
+</head>
+<body>
+  <div class="notice">
+    <nav class="path" aria-label="Location">
+      <a href="index.html">Home</a> » <a href="siv.html#fab">Diamond fab</a> » After hours
+    </nav>
+    <main>
+      <h1 aria-label="Diamond graffiti"><span>NO<svg viewBox="0 0 114 74" aria-hidden="true">
+        <path d="M3 67Q54 26 103 5L9 58Q51 26 89 9M6 5Q49 39 109 65L13 12Q50 45 93 67"/>
+      </svg></span> GRAFFITI</h1>
+      <p class="rule">On this diamond you can write with water vapor and an electron beam.</p>
+      <section id="station" aria-label="Virtual electron microscope" hidden>
+        <p><b>Draw on the diamond.</b> Mark three faces for a souvenir.</p>
+        <div class="machine">
+          <div class="panel">
+            <label><input type="checkbox" id="water" checked> Water vapor</label>
+            <span id="count">Demo</span>
+          </div>
+          <canvas width="960" height="720" id="scope" aria-label="Simulated electron micrograph. Drag on the crystal to engrave it or use the lettering tool below."></canvas>
+          <div class="panel tilt">
+            <label for="tilt">Tilt</label>
+            <input type="range" id="tilt" min="-20" max="20" step="1" value="0">
+            <output for="tilt" id="angle">0°</output>
+            <button type="button" id="level" aria-label="Reset tilt to zero">0°</button>
+          </div>
+        </div>
+        <p id="feedback" role="status">NANO is a sample. Your first mark starts a fresh diamond.</p>
+        <form id="letters">
+          <label for="word">Or type 1–4 letters</label>
+          <input id="word" placeholder="NANO" aria-label="Up to four letters" maxlength="4" autocomplete="off" spellcheck="false" required>
+          <button>Etch</button>
+        </form>
+        <div class="tools">
+          <button type="button" id="undo">Undo</button>
+          <button type="button" id="clear">Fresh diamond</button>
+          <button type="button" id="save">Save PNG</button>
+          <button type="button" id="wiggle" hidden>Make it wobble!</button>
+        </div>
+        <div id="souvenir" hidden>
+          <a id="download" download="diamond-graffiti.gif">Save my GIF</a> &nbsp; <button type="button" id="stop">Stop</button>
+        </div>
+      </section>
+      <noscript>Turn on JavaScript to try the microscope.</noscript>
+      <details>
+        <summary>Wait. Water cuts diamond?</summary>
+        <p>Inside a scanning electron microscope, water molecules stick to the diamond. Electrons break them apart. The fragments react with carbon at the surface, and the products leave as gas. Wherever the beam writes, it leaves a groove.</p>
+        <p><a href="https://www.nature.com/articles/srep05022">Martin, Toth and Aharonovich</a> wrote <b>NA</b> on one face, <b>N</b> on the next and <b>O</b> on a third, all on one grain. On another diamond, the lines of their UTS inscription were about 100 nm wide and 100 nm deep.</p>
+        <p>This is a drawing model of direct electron-beam-induced etching. The crystal is an ideal octahedron, the scale is illustrative and the cuts appear instantly. Try drawing with the water vapor switched off.</p>
+      </details>
+      <p class="source"><span>[ <a href="https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fsrep05022/MediaObjects/41598_2014_Article_BFsrep05022_Fig4_HTML.jpg">See the real NANO in Fig. 4</a> ]</span> <span>[ <a href="guestbook.html">Sign the guestbook</a> ]</span></p>
+    </main>
+    <nav class="ring" aria-label="Junhyung’s site tour">
+      <a href="siv.html" rel="prev">« Prev</a>
+      <a href="index.html">Home</a>
+      <a href="map.html">Site Map</a>
+      <a href="map.html" data-random hidden>Random</a>
+      <a href="darkroom.html" rel="next">Next »</a>
+    </nav>
+  </div>
+</body>
+</html>
