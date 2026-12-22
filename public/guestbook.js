@@ -37,7 +37,7 @@
     radio.checked = !!requested;
     const picker = $("#choose-stamp");
     picker.href = "books.html?pick=1&lang=" + lang;
-    picker.textContent = t("우표첩에서 고르기 (90장)", "Choose from 90 stamps");
+    picker.textContent = t("우표첩에서 고르기 (" + postage.byId.size + "장)", "Choose from " + postage.byId.size + " stamps");
     $(".stationery").hidden = false;
 
     // The album is a separate document. Never put the unfinished message

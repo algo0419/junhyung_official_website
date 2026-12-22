@@ -285,7 +285,7 @@
     const allYears = [...data.comments, ...data.posts].map(item => item.date.slice(0, 4)).sort();
     const seal = document.querySelector(".stamp");
     seal.querySelector("span").textContent = allYears[0] + "–" + allYears.at(-1);
-    seal.href = archive({ id: "223892947584" }) + "#p32";
+    seal.href = archive({ id: "223892947584" });
     seal.title = t("디지털 고고학자를 위한 기록", "A record for future digital archaeologists");
     seal.setAttribute("aria-label", seal.title);
     if (id) catalog.append(node("p", "notice", t("해당 기록을 찾지 못했습니다.", "That entry could not be found.")));

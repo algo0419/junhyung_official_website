@@ -262,10 +262,10 @@ html:lang(ko) body { font: 17px/1.55 Batang, AppleMyungjo, serif; }
   transform: rotate(-5deg);
   font: italic bold 16px/1.15 "Times New Roman", Batang, serif;
 }
-.postcard i { display: block; aspect-ratio: 1.52; background: #1c3055 url(assets/postage.webp) 0 calc(100% / 9) / 900% 1000%; margin-bottom: 4px; }
+.postcard i { display: block; aspect-ratio: 1.52; --row: 1; margin-bottom: 4px; }
 .postcard + .postcard { width: 46%; transform: rotate(7deg); margin: 0 0 -6px -2%; }
 .postcard span:lang(en) { display: inline-block; max-width: 9.2ch; }
-.postcard + .postcard i { background-position: 0 0; }
+.postcard + .postcard i { --row: 0; }
 .postcard:is(:hover,:focus-visible) { position: relative; z-index: 1; transform: rotate(-1deg); }
 .whale { display: flex; align-items: center; line-height: 1.16; transform: rotate(-3deg); }
 .whale i { flex: none; width: 39%; }

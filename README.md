@@ -15,7 +15,7 @@
 
 ## 검색과 연도별 목록
 
-[연도별 전체 목록](public/posts/all.html)에서 글 191편을 볼 수 있습니다. 그림이 있는 90편은 기존 `books/` 주소, 나머지 101편은 `posts/글번호.html` 주소로 엽니다. HTML에 두 언어의 본문과 첨부 파일을 담아 스크립트를 꺼도 읽을 수 있습니다. 기존 `archive.html?id=글번호#p문단번호` 주소로 들어오면 검색 조건과 문단 번호를 유지해 이동합니다.
+[연도별 전체 목록](public/posts/all.html)에서 글 191편을 볼 수 있습니다. 첫 열 권에 실린 90편은 `books/` 주소, 나머지 101편은 `posts/글번호.html` 주소로 엽니다. HTML에 두 언어의 본문과 첨부 파일을 담아 스크립트를 꺼도 읽을 수 있습니다. 기존 `archive.html?id=글번호#p문단번호` 주소로 들어오면 검색 조건과 문단 번호를 유지해 이동합니다.
 
 `node scripts/print.js`가 각 글의 대표 주소와 설명, `public/sitemap.xml`, `public/robots.txt`도 생성합니다. 기본 주소를 바꾸면 `scripts/print.js`의 `site`와 테스트의 도메인을 갱신하고 다시 생성합니다. 검색 조건과 개별 댓글 주소는 사이트맵에 추가하지 않습니다. 댓글은 자료실에서 계속 공개됩니다.
 
@@ -23,13 +23,13 @@
 
 ## 그림 목차
 
-[그림 목차](public/books.html)는 2,500자 이상인 83편과 짧은 글 7편을 열 권으로 묶은 선집입니다. 각 글은 `public/books/`에 한영 본문을 함께 넣은 독립 HTML 파일입니다. 표지를 누르면 그림이 가리키는 문단으로 갑니다. [노르웨이 전기](public/books/norway.html?lang=ko#p7)처럼 영구 주소에 `?lang=ko`, `?lang=en`, `?compare=1`과 `#p문단번호`를 조합할 수 있습니다.
+[그림 목차](public/books.html)에 191편을 17권으로 나누어 실었습니다. 첫 열 권의 글과 우표는 1~90번을 그대로 씁니다. 모든 글에 표지 그림과 같은 그림을 배경에 깔았습니다. [노르웨이 전기](public/books/norway.html?lang=ko#p7)처럼 영구 주소에 `?lang=ko`, `?lang=en`, `?compare=1`과 `#p문단번호`를 조합할 수 있습니다.
 
-- `scripts/volumes.js`에서 원문 ID, 주소, 색상, 장면의 문단 번호를 관리합니다. 권마다 ImageGen으로 원문의 소재를 그린 3×3 삽화 한 장을 `public/assets/folio-*.webp`에 담았습니다. 그림 순서가 글 순서와 다르면 마지막 값에 0부터 센 그림 위치를 씁니다.
-- 대문에는 대전 날짜 기준으로 하루에 권마다 한 장씩, 9일에 걸쳐 우표 90장이 돌아가며 나옵니다. 대문과 자료실에서 제목은 글 첫머리로, 우표는 삽화에 해당하는 문단으로 이어집니다. 편지함의 소인 찍힌 우표는 편지에 인용한 문단으로 이어집니다.
-- 삽화나 글 순서가 바뀌면 ImageMagick 7을 설치한 환경에서 `node scripts/print.js --stamps`로 우표용 축소본 `public/assets/postage.webp`까지 다시 만듭니다. 한 행에 한 권씩 그림 목차 순서로 들어갑니다.
+- `scripts/volumes.js`에서 원문 ID, 주소, 색상, 그림과 연결한 문단 번호를 관리합니다. 주소 칸이 `null`이면 기존 `posts/글번호.html`을 씁니다. 권별 삽화는 ImageGen으로 그린 `public/assets/folio-*.webp`입니다. 한 장에 3×3, 4×4 또는 4×3으로 배치하며 각 권의 마지막 값에 가로 칸 수를 적습니다. 기본값은 3입니다. 그림 순서가 글 순서와 다르면 각 글의 마지막 값에 0부터 센 그림 위치를 씁니다.
+- 대전 날짜 기준으로 매일 권마다 한 장씩 우표가 바뀝니다. 대문, 자료실, 그림 목차, 편지함, 방명록의 우표는 글 첫머리로 연결합니다. 글 안의 표지 그림을 누르면 그 장면이 나오는 문단을 강조합니다. 방명록에서 우표를 고르는 화면은 선택한 그림을 작성 양식에 붙입니다.
+- 삽화나 글 순서가 바뀌면 ImageMagick 7을 설치한 환경에서 `node scripts/print.js --stamps`로 우표용 축소본 `public/assets/postage.webp`까지 다시 만듭니다. 그림 목차 순서대로 한 줄에 9장씩 배치합니다. 총 줄 수가 바뀌면 `public/postage.css`의 배경 위치와 크기도 맞춥니다.
 - 대문의 `first-reads` 안에 있는 다섯 링크가 추천 글 순서를 정합니다. 이 순서대로 각 글 끝에 다음 글 링크가 붙고, 마지막 글에서는 그림 목차로 이어집니다.
-- 글만 바꾼 뒤에는 `node scripts/print.js`로 대문의 글 링크 90개, 그림 목차, 우표 목록, 주소 목록, 개별 HTML을 다시 만들고 `node --test`로 검사합니다. 대문에서는 `BEGIN BOOK LINKS`와 `END BOOK LINKS` 주석 사이만 다시 씁니다. Vercel에는 생성된 파일을 그대로 올립니다. 글만 열면 전체 자료실을 내려받지 않습니다. 검색 결과에서 열면 앞뒤 글과 검색 결과로 돌아가는 링크를 자료실과 같은 순서로 맞춥니다.
+- 글만 바꾼 뒤에는 `node scripts/print.js`로 대문의 글 링크 191개, 그림 목차, 우표 목록, 주소 목록, 개별 HTML을 다시 만들고 `node --test`로 검사합니다. 대문에서는 `BEGIN BOOK LINKS`와 `END BOOK LINKS` 주석 사이만 다시 씁니다. Vercel에는 생성된 파일을 그대로 올립니다. 글만 열면 전체 자료실을 내려받지 않습니다. 검색 결과에서 열면 앞뒤 글과 검색 결과로 돌아가는 링크를 자료실과 같은 순서로 맞춥니다.
 
 ## 미리보기
 
@@ -62,7 +62,7 @@ vercel env run -e production -- node scripts/remove-entry.js 42
 
 - [건물](public/index.html)의 물건 16개를 눌러 다른 문서로 이동합니다. 옥상의 물탱크나 3층 타자기에도 링크가 걸려 있습니다. 예전 서재는 3층 모니터로 들어갑니다.
 - [서재 그림](public/assets/study.webp)의 해님, 창문, 프리즘, 레코드, 책장, 컴퓨터, 종이배, 방명록, 베이스는 각각 다른 링크입니다. 마우스를 올리거나 Tab 키로 선택하면 그림 아래에 힌트가 나옵니다. **Site Map**에서 전체 목록도 볼 수 있습니다.
-- [Self Collage](public/collage.html)에서는 서로 다른 날짜의 글에서 오린 문장 21개를 섞습니다. 문장을 누르면 한 줄만, 가위를 누르면 세 줄 모두 바뀝니다. 날짜는 해당 글의 원래 문단을 엽니다. `?cut=0.1.2`처럼 조합마다 주소가 있어 뒤로 가거나 링크를 복사할 수 있습니다. 전깃줄에 앉은 새 세 마리를 누르면 특별한 조합이 나옵니다.
+- [Self Collage](public/collage.html)에서는 서로 다른 날짜의 글에서 오린 문장 21개를 섞습니다. 문장을 누르면 한 줄만, 가위를 누르면 세 줄 모두 바뀝니다. 날짜는 해당 글을 첫머리부터 엽니다. `?cut=0.1.2`처럼 조합마다 주소가 있어 뒤로 가거나 링크를 복사할 수 있습니다. 전깃줄에 앉은 새 세 마리를 누르면 특별한 조합이 나옵니다.
 - 4층 레이저의 빛이 나오는 곳에 [다락방 실험대](public/attic/beam.html)를 숨겼습니다. **Fire a photon**을 누르면 검출 횟수가 늘어납니다. 횟수는 브라우저의 로컬 저장소에 기록됩니다.
 - 하단의 **Prev**와 **Next**는 모든 페이지를 순서대로 돌고 **Random**은 다른 페이지를 무작위로 고릅니다. 새 페이지를 추가할 때는 앞뒤 페이지의 링크와 `map.html`, `common.js`의 목록도 함께 수정합니다.
 - 책장을 누르면 [Stay Tune](public/writing.html) 목차가 열립니다. [4층](public/fourth-floor.html), [종이배](public/paper-boat.html), [헬싱키](public/helsinki.html)는 각각 5개, 6개, 5개 발췌문으로 이어지는 표지입니다. 발췌문은 독립된 한영 페이지이며 제목을 누르면 자료실의 글 전문이 처음부터 열립니다.
@@ -72,7 +72,7 @@ vercel env run -e production -- node scripts/remove-entry.js 42
 - [베를린](public/sea.html)에서는 캔버스 위에 손가락이나 마우스로 물결을 그린 뒤 PNG 엽서로 저장합니다. 그림은 서버에 전송하지 않습니다.
 - 건물 1층 검은 고양이와 [딸기라떼 영수증](public/fourth-floor.html)은 [빨간 픽셀 찾기](public/secret.html)로 이어집니다. 사진을 세 번 찍거나 전체를 검사하면 인쇄본, 청록색 버전, 원본을 비교할 수 있습니다. 색 판정은 화면 크기에 따라 보간되기 전 432 × 288 픽셀을 기준으로 합니다. R이 G와 B 각각보다 크면 빨강으로 셉니다.
 - 두 번째 판에는 빨간 픽셀을 한 개 넣습니다. 찍은 곳에서 정답까지의 방향과 거리를 표시하고, 14픽셀 안에 들어오면 확대합니다. 정답을 맞힌 뒤 복사하는 주소에는 좌표를 나타내는 번호만 들어갑니다. 제목의 빨간 글자에는 [옛 HTML의 색상 규칙으로 주문하는 카페](public/coffee.html)가 숨어 있습니다.
-- [방명록](public/guestbook.html)에서 기본 도장 6개 또는 [우표첩](public/books.html?pick=1)의 그림 90개 중 하나를 골라 붙일 수 있습니다. 서버에 보관하는 그림 우표 값은 `post-원문ID`입니다. 우표를 고르러 가거나 언어를 바꾸면 쓰던 내용은 그 탭의 세션 저장소에만 남고 방명록을 다시 열면 복원 후 지웁니다. 다른 방문자의 글은 최신순으로 5개씩 표시됩니다. **Refresh**로 새 글을 확인합니다.
+- [방명록](public/guestbook.html)에서 기본 도장 6개 또는 [우표첩](public/books.html?pick=1)의 그림 191개 중 하나를 골라 붙일 수 있습니다. 서버에 보관하는 그림 우표 값은 `post-원문ID`입니다. 우표를 고르러 가거나 언어를 바꾸면 쓰던 내용은 그 탭의 세션 저장소에만 남고 방명록을 다시 열면 복원 후 지웁니다. 다른 방문자의 글은 최신순으로 5개씩 표시됩니다. **Refresh**로 새 글을 확인합니다.
 
 ## 수정할 파일
 
@@ -93,7 +93,7 @@ vercel env run -e production -- node scripts/remove-entry.js 42
 | [public/graffiti.html](public/graffiti.html), [public/graffiti.js](public/graffiti.js), [public/crystal.js](public/crystal.js), [public/microscope.js](public/microscope.js), [public/tilt-gif.js](public/tilt-gif.js) | 다이아몬드 직접 쓰기, 결정 투영과 현미경 모형, GIF 저장 |
 | [public/main.js](public/main.js) | 시계, 냉장고 공고, 기존 주소 연결 |
 | [public/common.js](public/common.js) | 그림 힌트, 최근 문서, 무작위 이동, 메일 주소 복사, 방명록 초대 |
-| [public/postage.js](public/postage.js), [public/postage.css](public/postage.css) | 오늘의 우표, 우표 그림 및 문단 링크 |
+| [public/postage.js](public/postage.js), [public/postage.css](public/postage.css) | 오늘의 우표, 우표 그림 및 글 첫머리 링크 |
 | [public/guestbook.js](public/guestbook.js) | 방명록 작성, 도장 및 우표 선택, 페이지 이동 |
 | [api/guestbook.js](api/guestbook.js)와 [lib](lib) | 방명록 API, 입력 검사와 저장 처리 |
 | [public/collage.html](public/collage.html), [public/collage.css](public/collage.css), [public/window.js](public/window.js) | Self Collage의 배치, 문장 조합과 원문 링크 |

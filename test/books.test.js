@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
+import { runInNewContext } from "node:vm";
 import { printRun } from "../scripts/print.js";
 import { volumes } from "../scripts/volumes.js";
 
@@ -16,30 +17,37 @@ test("the illustrated index and every bound page are reproducible from the archi
   assert.deepEqual(new Set(readdirSync("public/books")), new Set(Object.values(routes).map(url => url.slice(6))));
 });
 
-test("the selection includes every long piece and uses every illustration exactly once", () => {
+test("each of the 191 posts has its own backdrop and a cover linked to a bilingual scene", () => {
   const plates = new Set();
+  const ids = new Set();
   assert.equal(Object.keys(routes).length, 90);
   for (const p of posts) {
     const length = p.blocks.reduce((sum, b) => sum + (b.ko || "").length, 0);
     if (length >= 2500) assert.ok(routes[p.id], p.title);
   }
-  for (const [name,,, rows] of volumes) {
-    assert.equal(rows.length, 9);
+  for (const [name,,, rows, columns = 3] of volumes) {
+    assert.equal(rows.length % columns, 0);
     assert.ok(statSync("public/assets/folio-" + name + ".webp").size > 0);
     for (const [slot, [id, slug,, line, cell = slot]] of rows.entries()) {
-      const route = "books/" + slug + ".html";
-      assert.equal(routes[id], route);
-      assert.ok(album.includes('href="' + route + '" class="postage" id="' + slug + '"'));
+      assert.ok(!ids.has(id), id);
+      ids.add(id);
+      const route = slug ? "books/" + slug + ".html" : "posts/" + id + ".html";
+      assert.equal(routes[id] || "posts/" + id + ".html", route);
+      assert.ok(album.includes('href="' + route + '" class="postage" id="' + (slug || "post-" + id) + '"'));
       const post = posts.find(p => p.id === id);
       assert.ok(post.blocks[line-1].ko && post.blocks[line-1].en, route);
       const page = text(route);
       const plate = page.match(/--cover:url\([^)]+\);--at:[^;]+;/)[0];
-      assert.ok(!plates.has(plate) && cell >= 0 && cell < 9, route);
+      assert.ok(!plates.has(plate) && cell >= 0 && cell < rows.length, route);
+      assert.ok(plate.startsWith("--cover:url(assets/folio-" + name + ".webp);"));
+      assert.ok(page.includes('class="scenery" aria-hidden="true"><i class="picture"'));
       plates.add(plate);
       assert.ok(page.includes('class="plate" href="' + route + "#p" + line + '"'));
+      assert.equal(page.split('href="' + route + "#p" + line + '"').length, 2, route);
     }
   }
-  assert.equal(plates.size, 90);
+  assert.equal(plates.size, posts.length);
+  assert.deepEqual(ids, new Set(posts.map(p => p.id)));
 });
 
 test("all posts preserve every numbered paragraph, translation and attachment without scripting", () => {
@@ -79,17 +87,36 @@ test("all posts preserve every numbered paragraph, translation and attachment wi
   }
 });
 
-test("miniatures follow the album order and point to the same bilingual passages", () => {
-  const stamps = JSON.parse(text("stamp-data.js").trim().split("window.stampBook = ")[1].slice(0, -1));
+test("every stamp opens the start of the article and retains archive filters", () => {
+  const shelves = JSON.parse(text("stamp-data.js").trim().split("window.stampBook = ")[1].slice(0, -1));
+  const stamps = shelves.flat();
   const ordered = volumes.flatMap(([, , , rows]) => rows);
+  assert.deepEqual(shelves.map(s => s.length), volumes.map(v => v[3].length));
   assert.equal(stamps.length, ordered.length);
   assert.ok(statSync("public/assets/postage.webp").size > 0);
+  const window = { stampBook: shelves, reading: { lang: "ko" } };
+  const document = { createElement: () => ({
+    dataset: {}, style: { setProperty() {} }, append() {}, setAttribute() {}
+  }) };
+  runInNewContext(text("postage.js"), { document, window });
+  for (const [i, shelf] of shelves.entries()) {
+    assert.ok(shelf.some(s => s.id === window.postage.today(i).id));
+  }
+  const home = text("index.html");
   for (const [n, stamp] of stamps.entries()) {
-    const [id, slug, , line] = ordered[n];
+    const [id, slug] = ordered[n];
     const post = posts.find(p => p.id === id);
-    assert.deepEqual(stamp, { id, slug, line, ko: post.title, en: post.titleEn });
-    assert.ok(album.includes('id="' + slug + '" data-post="' + id + '"'));
-    assert.ok(text(routes[id]).includes('id="p' + line + '"'));
+    const path = routes[id] || "posts/" + id + ".html";
+    const book = window.postage.byId.get(id);
+    const filtered = path + "?lang=ko&from=archive&sort=oldest";
+    assert.deepEqual(stamp, { id, path, ko: post.title, en: post.titleEn });
+    assert.equal(window.postage.link(book).href, path + "?lang=ko");
+    assert.equal(window.postage.link(book, filtered).href, filtered);
+    assert.ok(album.includes('id="' + (slug || "post-" + id) + '" data-post="' + id + '"'));
+    assert.ok(home.includes('href="' + path + '"'), path);
+  }
+  for (const file of ["books.html", "index.html", "mail.html", "collage.html", "archive.html"]) {
+    assert.doesNotMatch(text(file), /href="[^"]*#p\d+"/, file);
   }
 });
 

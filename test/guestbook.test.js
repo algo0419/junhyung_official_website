@@ -105,7 +105,7 @@ test("duplicate and burst protection persists between requests and expires", asy
 test("each printed stamp survives a new session, and unlisted artwork is rejected", async () => {
   const store = memory(), handle = guestbook(store);
   const ids = volumes.flatMap(([, , , rows]) => rows.map(([id]) => id));
-  assert.equal(new Set(ids).size, 90);
+  assert.equal(new Set(ids).size, 191);
   for (const [i, id] of ids.entries()) {
     const stamp = "post-" + id;
     const saved = await handle(post({ ...entry, stamp, message: id }, "192.0.2." + i));

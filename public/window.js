@@ -54,10 +54,10 @@
 
   // Tear each sentence at spaces, retaining continuous text for copying.
   for (const [i, strip] of document.querySelectorAll(".clippings > div").entries()) {
-    const [id, date, ko, en, paragraph] = piles[i][chosen[i]];
+    const [id, date, ko, en] = piles[i][chosen[i]];
     const source = strip.querySelector(".date");
     const route = window.bookRoutes[id] || "posts/" + id + ".html";
-    source.href = route + "?lang=" + lang + "#p" + paragraph;
+    source.href = route + "?lang=" + lang;
     source.textContent = date;
     source.title = t("이날의 글 읽기", "Read the post");
     const line = strip.querySelector(".line");

@@ -15,8 +15,7 @@
   setInterval(tick, 1000);
   $("#year").textContent = new Date().getFullYear();
 
-  // Keep the ninety original title links in print order, with a shortcut
-  // to a different illustrated scene beside each group every morning.
+  // One rotating stamp per shelf, in the same order as the printed index.
   function post() {
     all(".shelf").forEach((shelf, i) => {
       const book = window.postage.today(i);

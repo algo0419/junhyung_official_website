@@ -1,9 +1,10 @@
 (() => {
-  const { t, lang } = window.reading;
-  const all = window.stampBook.map((book, n) => ({
-    ...book, n, name: book[lang], path: "books/" + book.slug + ".html?lang=" + lang
-  }));
-  const byId = new Map(all.map(book => [book.id, book]));
+  const { lang } = window.reading;
+  let number = 0;
+  const shelves = window.stampBook.map(shelf => shelf.map(book => ({
+    ...book, n: number++, name: book[lang], path: book.path + "?lang=" + lang
+  })));
+  const byId = new Map(shelves.flat().map(book => [book.id, book]));
 
   function face(book) {
     const paper = document.createElement("span");
@@ -15,12 +16,13 @@
     return paper;
   }
 
-  function link(book, target = book.path, line = book.line) {
+  // A stamp opens the whole piece. Only the plate inside it links to the scene.
+  function link(book, target = book.path) {
     const a = document.createElement("a");
     a.className = "stamped";
-    a.href = target + "#p" + line;
-    a.title = book.name + " · ¶ " + line;
-    a.setAttribute("aria-label", t(book.name + "의 " + line + "번째 문단", book.name + ", paragraph " + line));
+    a.href = target;
+    a.title = book.name;
+    a.setAttribute("aria-label", book.name);
     a.append(face(book));
     return a;
   }
@@ -28,8 +30,9 @@
   // The clock on the front page and the day's stamps both follow Daejeon.
   function today(shelf) {
     const day = Math.floor((Date.now() + 9 * 3600000) / 86400000);
-    shelf ??= day % 10;
-    return all[9 * shelf + (day + 4 * shelf) % 9];
+    shelf ??= day % shelves.length;
+    const books = shelves[shelf];
+    return books[(day + 4 * shelf) % books.length];
   }
 
   window.postage = { byId, link, face, today };

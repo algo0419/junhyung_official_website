@@ -63,6 +63,7 @@
   const picture = document.querySelector(".plate");
   if (picture) {
     picture.title = t("이 장면이 나오는 문단으로", "Find this scene in the text") + " · " + picture.title;
+    picture.setAttribute("aria-label", picture.title);
     const sign = document.createElement("a");
     sign.href = "guestbook.html?lang=" + lang + "&stamp=" + book + "#guest-form";
     sign.textContent = t("이 글 우표로 방명록 쓰기", "Sign the guestbook with this stamp");

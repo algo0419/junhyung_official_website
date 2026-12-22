@@ -12,11 +12,18 @@ const root = new URL("../public/", import.meta.url);
 const raw = readFileSync(new URL("archive-data.js", root), "utf8").trim();
 const { posts, comments } = JSON.parse(raw.slice("window.stayTune = ".length, -1));
 const entries = new Map(posts.map(post => [post.id, post]));
-const books = volumes.flatMap(([volume, ko, en, rows]) =>
+const shelves = volumes.map(([volume, ko, en, rows, columns = 3]) =>
   rows.map(([id, slug, ink, line, cell], slot) => ({
-    post: entries.get(id), volume, ko, en, slug, line, ink, cell: cell ?? slot
+    post: entries.get(id), volume, ko, en, slug, line, ink, cell: cell ?? slot,
+    columns, bands: rows.length / columns
   })));
-const routes = new Map(books.map(({ post, slug }) => [post.id, "books/" + slug + ".html"]));
+const books = shelves.flat();
+if (books.length !== posts.length || new Set(books.map(b => b.post.id)).size !== posts.length) {
+  throw new Error("Every post needs exactly one cover");
+}
+// Only the original ten volumes have named URLs. Keep the other permalinks.
+const routes = new Map(books.filter(b => b.slug).map(({ post, slug }) => [post.id, "books/" + slug + ".html"]));
+const stampId = book => book.slug || "post-" + book.post.id;
 const site = "https://junhyungcho.vercel.app/";
 const postPath = post => routes.get(post.id) || "posts/" + post.id + ".html";
 const path = book => postPath(book.post);
@@ -28,36 +35,48 @@ const pair = (ko, en) => `<span lang="ko">${esc(ko)}</span><span lang="en">${esc
 const label = (ko, en) => `<span class="local">${pair(ko, en)}</span>`;
 const date = post => `<time datetime="${post.date}">${post.date.replaceAll("-", ".")}</time>`;
 const title = book => label(book.post.title, book.post.titleEn);
+// Four reposts share the exact same long title and date. Keep their full
+// titles on the articles and in the archive, and number the prints as a set.
+const cups = ["223553651864", "223553651852", "223553651846", "223553651830"];
+function caption(book) {
+  const i = cups.indexOf(book.post.id);
+  return i < 0 ? title(book) : label("언더 블루 컵 " + (i + 1), "Under Blue Cup " + (i + 1));
+}
 const nav = (href, text) => `<a data-read href="${href}">${text}</a>`;
 
-function framing({ volume, cell }) {
-  // The small inset keeps adjacent pictures out at fractional zoom levels.
-  const x = [1, 50, 99][cell % 3];
-  const y = (volume === "science" ? [1.8, 48.4, 95] : [1, 50, 99])[Math.floor(cell / 3)];
-  return { x, y, height: volume === "science" ? 327 : 312 };
+function framing({ volume, cell, columns, bands }) {
+  // Centre each crop on the cell, with a 2% inset to hide sheet seams.
+  const at = (i, count) => +(100 * (1.04 * i + .02) / (1.04 * count - 1)).toFixed(2);
+  const row = Math.floor(cell / columns);
+  const x = at(cell % columns, columns);
+  // The hand-drawn rows on the science sheet are slightly uneven.
+  const y = volume === "science" ? [1.8, 48.4, 95][row] : at(row, bands);
+  return { x, y, width: 104 * columns, height: volume === "science" ? 327 : 104 * bands };
 }
 
 function art(book) {
   const { volume, ink } = book;
-  const { x, y, height } = framing(book);
-  return `--cover:url(assets/folio-${volume}.webp);--at:${x}% ${y}%;${height === 312 ? "" : `--height:${height}%;`}--dye:#${ink}`;
+  const { x, y, width, height } = framing(book);
+  return `--cover:url(assets/folio-${volume}.webp);--at:${x}% ${y}%;--size:${width}% ${height}%;--dye:#${ink}`;
 }
 
-// Package the same CSS crops as a single small WebP in catalogue order.
-// ImageMagick is needed only when the original sheets or their ordering change.
+// The stamp sheet follows print order, independent of the size of each volume.
+// Keep the crops in sync with the cover CSS and the nine columns in postage.css.
 function thumbnails() {
-  const args = [];
-  for (const [volume] of volumes) {
+  const args = ["montage"];
+  for (const shelf of shelves) {
+    const { volume, columns, bands } = shelf[0];
+    const sheetHeight = 1024 * bands / columns;
     args.push("(", "assets/folio-" + volume + ".webp");
-    for (const book of books.filter(b => b.volume === volume)) {
-      const { x, y, height } = framing(book);
-      const w = Math.round(1536 / 3.12), h = Math.round(102400 / height);
-      const left = Math.round((1536 - w) * x / 100), top = Math.round((1024 - h) * y / 100);
+    for (const book of shelf) {
+      const { x, y, width, height } = framing(book);
+      const w = Math.round(153600 / width), h = Math.round(sheetHeight * 100 / height);
+      const left = Math.round((1536 - w) * x / 100), top = Math.round((sheetHeight - h) * y / 100);
       args.push("(", "-clone", "0", "-crop", `${w}x${h}+${left}+${top}`, "+repage", "-thumbnail", "216x144!", ")");
     }
-    args.push("-delete", "0", "+append", ")");
+    args.push("-delete", "0", ")");
   }
-  execFileSync("magick", [...args, "-append", "-strip", "-quality", "79", "assets/postage.webp"],
+  execFileSync("magick", [...args, "-tile", "9x", "-geometry", "+0+0", "-strip", "-quality", "79", "assets/postage.webp"],
     { cwd: fileURLToPath(root) });
 }
 
@@ -142,7 +161,7 @@ const head = (title, file = "books.html", summary = "") => `<!doctype html>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="archive.css">
   <link rel="stylesheet" href="books.css">
-  <script src="reading.js"></script>
+  ${file === "books.html" ? '<link rel="stylesheet" href="postage.css">\n  ' : ""}<script src="reading.js"></script>
   <script src="books.js" defer></script>
   <script src="common.js" defer></script>
 </head>`;
@@ -154,11 +173,14 @@ ${book ? `      <a data-lang="both" href="${path(book)}?compare=1">${label("나�
     </nav>`;
 
 const home = `<a href="index.html">${label("홈", "Home")}</a> · <a href="writing.html">Stay Tune</a> · ${nav("archive.html", label("자료실", "Archive"))}`;
-const shelf = (book, text) => nav("books.html#" + book.slug, text);
-const stamp = (book, n) => `<a data-read href="${path(book)}" class="postage" id="${book.slug}" data-post="${book.post.id}" style="${art(book)}">
+const shelf = (book, text) => nav("books.html#" + stampId(book), text);
+function stamp(book) {
+  const n = books.indexOf(book);
+  return `<a data-read href="${path(book)}" class="postage" id="${stampId(book)}" data-post="${book.post.id}" style="--col:${n % 9};--row:${Math.floor(n / 9)};--dye:#${book.ink}">
         <span class="tile"><i class="picture"></i><b>${num(n + 1)}</b> ${date(book.post)}</span>
-        ${title(book)}
+        ${caption(book)}
       </a>`;
+}
 
 function contents() {
   return `${head("그림 목차 · Illustrated Index")}
@@ -174,13 +196,13 @@ function contents() {
       <nav class="volumes">
         ${volumes.map(([v, ko, en], i) => `<a href="#vol-${v}"><b>${num(i+1)}</b> ${label(ko,en)}</a>`).join("\n        ")}
       </nav>
-      <p class="lucky"><span>${label("전 10권 · 90편", "10 volumes · 90 pieces")}</span>
+      <p class="lucky"><span>${label(`전 ${shelves.length}권 · ${books.length}편`, `${shelves.length} volumes · ${books.length} pieces`)}</span>
         <a href="books.html?pick=1" data-pick hidden>${label("방명록에 우표 붙이기", "Pick a guestbook stamp")}</a>
         <a href="books/lightning.html" data-draw hidden>${label("제비뽑기", "Pick one at random")}</a></p>
       ${volumes.map(([v, ko, en], i) => `<section id="vol-${v}" class="collection">
         <h2><b>${num(i+1)}</b> ${label(ko,en)} <a href="#top">${label("목차 ↑", "Index ↑")}</a></h2>
-        <div class="sheet">
-        ${books.slice(9*i,9*i+9).map((book, j) => stamp(book, 9*i+j)).join("\n        ")}
+        <div class="sheet" data-columns="${shelves[i][0].columns}">
+        ${shelves[i].map(stamp).join("\n        ")}
         </div>
       </section>`).join("\n      ")}
     </main>
@@ -217,7 +239,8 @@ function nextPick(book) {
 
 function page(book, index) {
   const { post, volume, line } = book;
-  if (!post.blocks[line-1]?.ko) throw new Error("Check illustration link in " + book.slug);
+  const scene = post.blocks[line-1];
+  if (!scene?.ko || !scene.en) throw new Error("Check illustration link in " + path(book));
   const chapters = post.blocks.flatMap((b, i) => /^\s*\d{1,2}\s*\.\s*$/.test(b.ko) ? [i+1] : []);
   const parts = chapters.length > 1 ? `<nav class="parts">${chapters.map(n =>
     nav(path(book) + "#p" + n, post.blocks[n-1].ko.replace(/\D/g, ""))).join(" · ")}</nav>` : "";
@@ -243,8 +266,7 @@ function page(book, index) {
       </header>
       <div class="paper">
         <div class="running"><span>${nav("archive.html?category=" + encodeURIComponent(post.category), label(post.category,post.categoryEn))}</span>
-${parts && "          " + parts + "\n"}          <a data-here href="${path(book)}#p${line}">¶ ${line}</a>
-        </div>
+${parts && "          " + parts + "\n"}        </div>
         ${post.blocks.map((b,i) => block(b,i,chapters)).join("\n        ")}
         ${nextPick(book)}<div class="end">
           ${nav(path(book), label("고유 주소", "Permalink"))}
@@ -257,7 +279,7 @@ ${parts && "          " + parts + "\n"}          <a data-here href="${path(book)
     <nav class="browse">
       ${nav(path(prev), label("« 이전", "« Prev"))}
       ${shelf(book, label("그림 목차", "Illustrated index"))}
-      ${nav(path(next), title(next) + " »")}
+      ${nav(path(next), caption(next) + " »")}
     </nav>
     <nav class="book-foot">${home} · <a href="map.html">${label("전체 지도", "Site Map")}</a></nav>
   </main>
@@ -266,41 +288,6 @@ ${parts && "          " + parts + "\n"}          <a data-here href="${path(book)
 }
 
 
-// Shorter pieces keep the register layout. Every post has a readable URL
-// even when opened without scripts or outside the filtered archive.
-function slip(post, index) {
-  const href = postPath(post);
-  const back = "posts/all.html#row-" + post.id;
-  const step = delta => {
-    const other = chronological[index + delta];
-    const caption = delta < 0 ? label("« 이전", "« Prev") : label("다음 »", "Next »");
-    return other ? nav(postPath(other), caption) : `<span class="disabled">${caption}</span>`;
-  };
-  return `${postHead(post)}
-<body class="reading" data-book="${post.id}">
-  <main class="register" id="catalog">
-    <nav class="path">${home}</nav>
-    <div class="toolbar">
-      ${nav(back, label("« 목록", "« Index"))}
-      ${languages({ post })}
-      <nav class="steps">${step(-1)}${step(1)}</nav>
-    </div>
-    <article${post.category.startsWith("시") ? ' class="poem"' : ""}>
-      <div class="meta">${date(post)} ${nav("archive.html?category=" + encodeURIComponent(post.category), label(post.category, post.categoryEn))}</div>
-      <h1>${pair(post.title, post.titleEn)}</h1>
-      <small class="credit">${label("영문은 기계 번역을 사용했습니다.", "English text translated with machine assistance.")}</small>
-      ${post.blocks.map((b, i) => block(b, i, [])).join("\n      ")}
-      <div class="end">
-        ${nav(href, label("고유 주소", "Permalink"))}
-        <a href="https://blog.naver.com/algo7112/${post.id}" hreflang="ko">${label("네이버 원문 ↗", "Original on Naver ↗")}</a>
-        <a data-here href="${href}#catalog">${label("맨 위로 ↑", "Top ↑")}</a>
-      </div>
-    </article>
-    <nav class="browse">${step(-1)}${nav(back, label("글", "Posts") + " " + (index + 1) + " / " + chronological.length)}${step(1)}</nav>
-  </main>
-</body>
-</html>`;
-}
 
 function allPosts() {
   const years = [...new Set(chronological.map(p => p.date.slice(0, 4)))];
@@ -349,7 +336,7 @@ function homeLinks() {
     const group = books.filter(book => book.volume === volume);
     return `<section class="shelf">
           <h2><a href="books.html#vol-${volume}">${label(ko, en)}</a></h2>
-          ${group.map(book => nav(path(book), title(book))).join(" ·\n          ")}
+          ${group.map(book => nav(path(book), caption(book))).join(" ·\n          ")}
         </section>`;
   });
   return html.slice(0, before) + start + "\n        " + links.join("\n        ") +
@@ -368,17 +355,15 @@ export function* printRun() {
   yield ["writing.html", writingLinks()];
   yield* printIssues({ entries, postPath, esc, label });
   yield* clippings({ entries, comments, postPath, esc, label });
-  const stamps = books.map(({ post, slug, line }) =>
-    JSON.stringify({ id: post.id, slug, line, ko: post.title, en: post.titleEn }));
-  yield ["stamp-data.js", "// Generated by node scripts/print.js\nwindow.stampBook = [\n  " +
-    stamps.join(",\n  ") + "\n];\n"];
+  const stamps = shelves.map(shelf => shelf.map(book => ({
+    id: book.post.id, path: path(book), ko: book.post.title, en: book.post.titleEn
+  })));
+  yield ["stamp-data.js", "// Generated by node scripts/print.js\nwindow.stampBook = " +
+    JSON.stringify(stamps, null, 2) + ";\n"];
   yield ["books.html", contents() + "\n"];
   yield ["book-routes.js", "// Generated by node scripts/print.js\nwindow.bookRoutes = " +
     JSON.stringify(Object.fromEntries(routes), null, 2) + ";\n"];
   for (const [i, book] of books.entries()) yield [path(book), page(book, i) + "\n"];
-  for (const [i, post] of chronological.entries()) {
-    if (!routes.has(post.id)) yield [postPath(post), slip(post, i) + "\n"];
-  }
   yield ["posts/all.html", allPosts() + "\n"];
   yield ["sitemap.xml", sitemap()];
   yield ["robots.txt", "User-agent: *\nAllow: /\n\nSitemap: " + site + "sitemap.xml\n"];

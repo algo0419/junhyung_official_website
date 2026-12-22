@@ -17,6 +17,10 @@
     nav.addEventListener("click", event => {
       const a = event.target.closest("a");
       if (!a) return;
+      if (window.scrollY === 0 && !location.hash) {
+        a.hash = "";
+        return;
+      }
       const top = nav.closest(".toolbar").getBoundingClientRect().bottom;
       const target = document.querySelector(".block:target");
       if (target && Math.abs(target.getBoundingClientRect().top - top) < 32) {

@@ -1,4 +1,4 @@
-/* One 9 × 10 contact sheet, in the same order as the illustrated index. */
+/* A single contact sheet, shared by the album, the home page and the mail. */
 .stamped {
   display: block;
   position: relative;
@@ -16,7 +16,9 @@
   content: "";
   display: block;
   aspect-ratio: 3/2;
-  background: #e5cd93 url("assets/postage.webp") calc(100% * var(--col) / 8) calc(100% * var(--row) / 9) / 900% 1000% no-repeat;
+}
+.post-stamp::before, .postcard i, .tile .picture {
+  background: #e5cd93 url("assets/postage.webp") calc(100% * var(--col, 0) / 8) calc(100% * var(--row, 0) / 21) / 900% 2200% no-repeat;
 }
 .post-stamp::after {
   content: "STAY TUNE ✶ " attr(data-number);
@@ -24,7 +26,7 @@
   padding-top: 1%;
   text-align: center;
   font: bold 9px/1 "Courier New", monospace;
-  font-size: 11cqw;
+  font-size: 10.5cqw;
   white-space: pre;
 }
 @supports (mask-composite: intersect) {
