@@ -63,7 +63,8 @@
       const [id, date, korean, english, paragraph] = piles[i][chosen[i]];
       const link = strip.querySelector("a");
       link.textContent = date;
-      link.href = "archive.html?id=" + id + "&lang=" + lang + "#p" + paragraph;
+      const route = window.bookRoutes?.[id];
+      link.href = (route ? route + "?" : "archive.html?id=" + id + "&") + "lang=" + lang + "#p" + paragraph;
       link.title = ko ? "이날의 글 읽기" : "Read the post";
       strip.querySelector("span").textContent = ko ? korean : english;
       const cut = strip.querySelector("button");
@@ -80,7 +81,7 @@
       el.lang = lang;
       el.textContent = el.dataset[lang];
     });
-    all(".archive-bar a[href^='archive'], .cuttings a").forEach(a => {
+    all(".archive-bar a:not(.snip), .cuttings a").forEach(a => {
       const target = new URL(a.href);
       target.searchParams.set("lang", lang);
       if (target.searchParams.get("id") === "223806145400") target.hash = "p3";

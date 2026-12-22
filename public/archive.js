@@ -1,20 +1,10 @@
 (() => {
-  const query = new URLSearchParams(location.search);
-  let preferred;
-  try { preferred = localStorage.getItem("stay-tune:lang"); } catch { /* file or private browsing */ }
-  const choice = query.get("lang");
-  const valid = value => value === "ko" || value === "en";
-  const lang = valid(choice) ? choice : valid(preferred) ? preferred
-    : navigator.language.startsWith("ko") ? "ko" : "en";
-  if (valid(choice)) {
-    try { localStorage.setItem("stay-tune:lang", lang); } catch { /* URL still keeps the language */ }
-  }
-  const t = (ko, en) => lang === "ko" ? ko : en;
-  document.documentElement.lang = lang;
+  const { query, lang, t, keepPlace } = window.reading;
+  const book = document.body.dataset.book;
   const catalog = document.querySelector("#catalog");
   const data = window.stayTune;
   if (!data?.posts || !data.comments) {
-    catalog.textContent = t("자료를 불러오지 못했습니다. 페이지를 새로 고쳐 주세요.", "The archive could not be loaded. Please reload this page.");
+    if (!book) catalog.textContent = t("자료를 불러오지 못했습니다. 페이지를 새로 고쳐 주세요.", "The archive could not be loaded. Please reload this page.");
     return;
   }
 
@@ -36,10 +26,27 @@
     for (const [key, value] of Object.entries({ lang, ...options })) {
       if (value) params.set(key, value);
     }
+    const route = window.bookRoutes?.[params.get("id")];
+    if (typeof route === "string") {
+      params.delete("id");
+      return route + "?" + params;
+    }
     return "archive.html?" + params;
   };
 
-  const id = query.get("id");
+  const id = book || query.get("id");
+  if (!book && typeof window.bookRoutes?.[id] === "string") {
+    // Keep existing citations to archive.html?id=…#pN working.
+    const url = new URL(window.bookRoutes[id], document.baseURI);
+    url.search = location.search;
+    url.searchParams.delete("id");
+    if (["q", "year", "month", "category", "sort"].some(key => query.has(key))) {
+      url.searchParams.set("from", "archive");
+    }
+    url.hash = location.hash;
+    location.replace(url.href);
+    return;
+  }
   const post = data.posts.find(item => item.id === id);
   const comment = data.comments.find(item => item.id === id);
   const entry = post || comment;
@@ -100,7 +107,8 @@
   const first = (page - 1) * size;
   const list = { ...section, ...filters };
   const current = entry ? { ...list, ...comparing, id } : { ...list, page };
-  const read = item => archive({ ...list, ...comparing, id: item.id });
+  const read = item => archive({ ...list, ...comparing, id: item.id,
+    from: window.bookRoutes?.[item.id] ? "archive" : "" });
   const back = archive({ ...list, page }) + "#row-" + id;
   const random = rows[Math.floor(Math.random() * rows.length)];
 
@@ -114,16 +122,26 @@
     }
     if (entry) {
       nav.append(link(archive({ ...current, compare: "1" }), t("나란히", "Both"), both));
-      // Keep the same paragraph in view when changing language mid-essay.
-      nav.addEventListener("click", event => {
-        const a = event.target.closest("a");
-        if (!a) return;
-        const top = nav.getBoundingClientRect().bottom;
-        const block = [...document.querySelectorAll(".block")].find(el => el.getBoundingClientRect().bottom > top);
-        a.hash = block && block.getBoundingClientRect().top <= top + 60 ? block.id : "";
-      });
+      keepPlace(nav);
     }
     return nav;
+  }
+
+  // The illustrated page already has its full text and language links.
+  // Use precisely the same filtered order and page number as the catalog.
+  if (book) {
+    if (!post) return;
+    document.querySelector(".toolbar > a").replaceWith(link(back, t("« 목록", "« Results")));
+    document.querySelector(".steps").replaceChildren(neighbor(-1), neighbor(1));
+    document.querySelector(".browse").replaceChildren(neighbor(-1),
+      link(back, label + " " + (position + 1) + " / " + rows.length), neighbor(1));
+    if (needle) {
+      for (const el of document.querySelectorAll(".passage p, .table [lang], h1 [lang]")) {
+        const text = el.firstElementChild || el;
+        if (contains(text.textContent)) text.replaceChildren(mark(text.textContent));
+      }
+    }
+    return;
   }
 
   const path = document.querySelector(".path");
@@ -146,6 +164,9 @@
       a.append(" ", node("b", "", String(count)));
       tabs.append(a);
     }
+    const album = link("books.html?lang=" + lang, t("그림 목차", "Illustrated index"));
+    album.className = "illustrated";
+    tabs.append(album);
     const drawer = document.querySelector(".drawer");
     if (random) {
       const text = t("아무거나 한 장", "Draw a slip");

@@ -99,8 +99,10 @@ html:lang(ko) body { font: 16px/1.6 Batang, "AppleMyungjo", serif; }
   position: relative;
   top: 1px;
 }
-.tabs a:last-child:nth-child(3) { margin-left: auto; font-style: italic; }
+.tabs a:nth-child(4) { margin-left: auto; font-style: italic; }
 .tabs b { font: bold 15px var(--mono); }
+.illustrated::before { content: "❖ "; color: var(--wine); }
+.tabs .illustrated:any-link { color: var(--wine); }
 .years, .search { padding: 9px 3%; }
 .years {
   gap: 5px 18px;
@@ -289,6 +291,10 @@ article time:lang(ko) { font-family: var(--mono); }
   .tabs:lang(ko) { font-size: 14px; }
   .tabs a { padding: 6px 4px; }
   .tabs b { font-size: 13px; }
+  .tabs { justify-content: space-between; gap: 0; }
+  .tabs a:nth-child(4) { margin-left: 0; }
+  .tabs .illustrated::before { content: ""; }
+  .tabs:lang(ko) a { font-size: 13px; }
   .search select { padding: 3px; font-size: 14px; }
   .years { font-size: 15px; gap: 6px 7px; }
   .toolbar, .browse { font-size: 15px; }

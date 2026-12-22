@@ -3,6 +3,32 @@
 .writing h1, .issue h1 { color: var(--wine); }
 .writing h1 { font-size: 44px; font-style: italic; }
 .manifesto, .margin-note { margin: 22px 0; text-align: center; font-style: italic; color: var(--navy); }
+.open-album {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4%;
+  padding: 10px 0;
+  text-align: center;
+}
+.open-album strong { font: bold 20px/1.6 Batang, "AppleMyungjo", serif; }
+.open-album small { color: var(--wine); }
+.open-album i {
+  width: 23%;
+  max-width: 132px;
+  aspect-ratio: 3 / 2;
+  background: #ebddb6 url(assets/folio-visions.webp) 1% 1% / 312% 312%;
+  border: 4px solid #fff9da;
+  outline: 1px dashed #9e8962;
+  transform: rotate(-5deg);
+  box-shadow: 2px 2px 1px #3d290c4d;
+}
+.open-album i:last-child {
+  background-image: url(assets/folio-collage.webp);
+  background-position: 50% 50%;
+  transform: rotate(4deg);
+}
+.open-album:hover i { transform: none; }
 .writing h2 {
   border-block: 1px solid var(--line);
   padding: 3px 8px;

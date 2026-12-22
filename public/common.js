@@ -4,7 +4,7 @@
 
   const tour = [
     "index", "about", "study", "research", "phoracle",
-    "siv", "graffiti", "darkroom", "sun", "maple", "dawn", "writing", "archive", "fourth-floor", "paper-boat",
+    "siv", "graffiti", "darkroom", "sun", "maple", "dawn", "writing", "archive", "books", "fourth-floor", "paper-boat",
     "sea", "helsinki", "music", "links", "mail",
     "fridge", "mirror", "guestbook", "secret", "coffee", "map"
   ];
@@ -31,7 +31,7 @@
     }
   } catch { /* The library also works without a borrowing record. */ }
 
-  if ($("#reading-list")) {
+  if ($("ol#reading-list")) {
     for (const name of history) {
       const row = document.createElement("li");
       const link = document.createElement("a");
