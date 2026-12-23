@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Gomoku Parlour · Junhyung Cho</title>
+  <link rel="icon" href="../assets/computer.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="omok.css">
+  <script src="../reading.js"></script>
+  <script defer src="../language.js"></script>
+  <script defer src="omok-rules.js"></script>
+  <script defer src="omok.js"></script>
+</head>
+<body>
+  <main>
+    <nav><a href="../index.html" data-keep-lang data-ko="« 대문">« Home</a>
+      <a class="language" href="?lang=ko" hidden>한국어</a></nav>
+    <h1>● <span data-ko="오 목 대 국 실">Gomoku Parlour</span> ○</h1>
+    <p class="unavailable" data-ko="주인장 부재중. 컴퓨터가 대신 둡니다.">Junhyung’s out. His computer will play you.</p>
+    <noscript>Please turn on JavaScript to play. 대국하려면 자바스크립트를 켜주세요.</noscript>
+    <div class="club">
+      <section class="table" aria-label="대국 / Match">
+        <p id="status" role="status"></p>
+        <div id="goban" role="group" aria-label="15×15 오목 / Gomoku" aria-describedby="rules"></div>
+        <div class="controls">
+          <button id="undo" disabled data-ko="한 수 무르기">Take back</button>
+          <button id="black" data-ko="새 판 · 흑 잡기">New · Black</button>
+          <button id="white" data-ko="새 판 · 백 잡기">New · White</button>
+        </div>
+        <form id="claim" hidden>
+          <label for="nickname" data-ko="대문에 걸 이름">Name for your banner</label>
+          <input type="text" maxlength="16" id="nickname" autocomplete="off" dir="auto">
+          <button data-ko="현수막 걸기!">Hang it up!</button>
+          <small data-ko="이 탭에서만 보입니다.">Only visible in this tab.</small>
+        </form>
+      </section>
+      <aside>
+        <p id="rules" data-ko="흑이 먼저 둡니다. 금수 없이 가로, 세로, 대각선으로 다섯 알 이상 이으면 승리!">Black goes first. Five or more stones in a row in any direction wins. All empty intersections are legal.</p>
+        <p class="reward" data-ko="이기시면 대문에 경축 현수막을 걸어드립니다. (이 탭 한정)">Win and get your own victory banner on the homepage. (In this tab only!)</p>
+        <a href="../posts/223488093776.html" data-keep-lang>
+          <img src="../archive-media/223488093776-0.jpg" width="900" height="1020" alt="Junhyung plays Gomoku" data-alt-ko="대전 나우플레잉 오목대회 대국 사진">
+        </a>
+        <p><q data-ko="이제 진짜 기사가 되어야지.">Time I became a real pro.</q></p>
+        <a href="../posts/223473140297.html" data-keep-lang data-ko="오목의 이해">Understanding Gomoku</a><br>
+        <a href="../posts/223488093776.html" data-keep-lang data-ko="오목의 심도깊은 이해">An In-Depth Understanding of Gomoku</a>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

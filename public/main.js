@@ -44,6 +44,9 @@
 
   window.addEventListener("pageshow", () => {
     try {
+      const winner = sessionStorage.getItem("stay-tune:omok-winner");
+      $("#victor").hidden = !winner;
+      $("#victor bdi").textContent = winner;
       if (sessionStorage.getItem("stay-tune:found") === "yes") {
         $(".found").classList.add("opened");
         $(".found span").textContent = t("아직도 있네.", "Still here.");
