@@ -2,11 +2,15 @@
 
 [조준형의 홈페이지](public/index.html) 대문에 [대전 나우플레잉 오목대회 3등 소식](public/posts/223488093776.html)을 걸었습니다. [딸기라떼를 주문한 카페와 같은 건물 4층 연구실](https://blog.naver.com/algo7112/224151247766)에서 [PhOracle](https://openreview.net/forum?id=MfUUE2aJTB)과 다이아몬드 나노공정 및 SiV 튜닝을 소개합니다. 정적 홈페이지에서 방명록을 열 때만 Vercel Function을 호출합니다.
 
-## 대문과 오목 대국실
+## 대문과 음악실
+
+대문에서 TV를 누르면 [KAIST 인피니트의 ‘반말마’ 공연 풀버전](https://www.youtube.com/watch?v=aao6tO_BaUs)이 열리고, 음반을 누르면 [Spotify의 보컬 트랙](https://open.spotify.com/track/4LNuYEQhbpBDX9qZaQkIsk)이 열립니다. 미리보기는 두 서비스의 공식 썸네일을 로컬에 저장해 사용합니다. 가요제 출연 예고 문구는 [2024년 10월 16일 글](public/books/reading-list.html)에서 발췌했습니다. [음악실](public/music.html)에도 같은 두 링크가 있습니다.
+
+## 오목 대국실
 
 현수막과 시상식 사진을 누르면 대회 후기가 열립니다. 대국 사진을 누르면 [오목 대국실](public/attic/omok.html)로 갑니다. 금수 없이 다섯 알 이상 이으면 이기는 15줄 자유 오목입니다. 클릭, 터치 또는 방향키와 Enter로 둡니다. 기보와 승리 현수막에 넣을 이름은 이 탭의 `sessionStorage`에 보관합니다. 대국 중에 한국어와 영어를 전환해도 같은 수에서 이어집니다.
 
-대문에 쓴 두 장의 사진은 게시물의 원본을 불러옵니다. 경축 현수막 원단은 ImageGen으로 만들고 한국어와 영어 문구는 HTML로 올렸습니다. 대문 아래의 2015년은 중학교 일기를 쓴 해입니다. 그 일기를 블로그에 공개한 해는 2021년입니다.
+시상식과 대국 사진은 게시물의 원본을 불러옵니다. 경축 현수막 원단은 ImageGen으로 만들고 한국어와 영어 문구는 HTML로 올렸습니다. 대국실 아래의 2015년은 중학교 일기를 쓴 해입니다. 그 일기를 블로그에 공개한 해는 2021년입니다.
 
 ## Stay Tune 자료실
 

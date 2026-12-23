@@ -63,6 +63,11 @@ aside { line-height: 1.5; font-size: 17px; }
 .reward { font-weight: bold; color: #a50024; }
 aside img { width: 80%; border: 2px solid; }
 aside q { font-style: italic; }
+.chronicle { margin: 2em auto 1em; font-size: 16px; line-height: 1.5; text-align: left; }
+.chronicle a { display: flex; align-items: baseline; margin: 6px 0; }
+.chronicle time { color: #790400; font-weight: bold; background: #fffde2; margin-right: .5em; padding: 0 .25em; }
+.chronicle a + a { margin-left: 6%; }
+.chronicle a:nth-child(3) { margin-left: 12%; }
 @media (max-width: 700px) {
   main { max-width: 520px; }
   .club { display: block; }

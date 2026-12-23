@@ -49,6 +49,20 @@ test("the tour visits every page once and works with JavaScript turned off", () 
   assert.deepEqual(seen, new Set(pages.keys()));
 });
 
+test("Infinite’s TV and record lead directly to the full performance and vocal track", () => {
+  const live = "https://www.youtube.com/watch?v=aao6tO_BaUs";
+  const song = "https://open.spotify.com/track/4LNuYEQhbpBDX9qZaQkIsk";
+  for (const file of ["index.html", "music.html"]) {
+    for (const link of [live, song]) assert.ok(pages.get(file).includes('href="' + link + '"'), file);
+  }
+  const home = pages.get("index.html");
+  for (const [link, image] of [[live, "infinite-live.jpg"], [song, "banmalma.jpg"]]) {
+    const body = home.split('href="' + link + '"')[1].split("</a>")[0];
+    assert.ok(body.includes('src="assets/' + image + '"'));
+  }
+  assert.ok(home.includes('href="books/reading-list.html" data-ko="TV조선 대학가요제에 제가 출연합니다."'));
+});
+
 test("the room and site map work as alternative entrances", () => {
   const room = pages.get("study.html").split('<nav aria-label="Explore my room">')[1].split("</nav>")[0];
   const spots = [...room.matchAll(/<a href="([^"]+)"[^>]*aria-label="([^"]+)"/g)];
