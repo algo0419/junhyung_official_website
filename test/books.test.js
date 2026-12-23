@@ -68,7 +68,8 @@ test("all posts preserve every numbered paragraph, translation and attachment wi
         assert.ok(blocks[i].includes('poster="' + block.poster + '"'));
       }
       if (block.rule) assert.ok(blocks[i].includes("<hr>"));
-      const plain = blocks[i].replace(/<\/?(?:strong|em|sup|u|span)(?: class="ink-[a-z]+")?>/g, "");
+      const plain = blocks[i].replace(/<a class="cross" [^>]*>|<\/a>/g, "")
+        .replace(/<\/?(?:strong|em|sup|u|span)(?: class="ink-[a-z]+")?>/g, "");
       for (const item of block.table?.flat() || [block]) {
         for (const code of ["ko", "en"]) {
           if (item[code]) assert.ok(plain.includes(escape(item[code])), route + " #" + (i+1));
@@ -132,6 +133,54 @@ test("the front page leads through five selected articles to the illustrated ind
     const links = [...text(route).matchAll(/<nav class="next-pick">.*?href="([^"]+)"/g)];
     assert.deepEqual(links.map(m => m[1]), i < 0 ? [] : [selection[i + 1] || "books.html"], route);
   }
+});
+
+test("bilingual cross-links and detours lead to whole articles and connect the entire archive", () => {
+  const paths = posts.map(p => routes[p.id] || "posts/" + p.id + ".html");
+  const graph = new Map(paths.map(path => [path, new Set()]));
+  for (const [path, targets] of graph) {
+    const html = text(path);
+    const body = html.split('<div class="paper">')[1].split('<nav class="detours"')[0];
+    const rows = html.match(/<nav class="detours"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    assert.ok(rows, path);
+    const cross = part => Array.from(part.matchAll(/<a class="cross" data-read href="([^"]+)" title="[^"]+">[^<]+<\/a>/g), m => m[1]);
+    const paired = [];
+    for (const [, ko, en] of body.matchAll(/<p lang="ko">([\s\S]*?)<\/p><p lang="en">([\s\S]*?)<\/p>/g)) {
+      const links = cross(ko);
+      assert.deepEqual(links.sort(), cross(en).sort(), path);
+      paired.push(...links);
+    }
+    assert.equal(paired.length * 2, body.match(/class="cross"/g)?.length || 0, path);
+    const further = Array.from(rows.matchAll(/<a data-read href="([^"]+)">/g), m => m[1]);
+    assert.ok(further.length >= 2 && further.length <= 4, path);
+    for (const dest of further) assert.ok(!body.includes(`href="${dest}"`), path);
+    for (const dest of [...paired, ...further]) {
+      if (dest === "attic/broth.html" && path === "books/naengmyeon.html") continue;
+      assert.ok(graph.has(dest) && dest !== path && !targets.has(dest), path + " → " + dest);
+      targets.add(dest);
+    }
+  }
+  // Count only the new links, ignoring the site directory and prev/next controls.
+  for (const path of paths) {
+    const seen = new Set([path]);
+    for (const page of seen) for (const dest of graph.get(page)) seen.add(dest);
+    assert.equal(seen.size, paths.length, path);
+  }
+  assert.ok(graph.get("books/heaven.html").has("posts/223823417542.html"));
+  assert.ok(graph.get("posts/223823417542.html").has("books/heaven.html"));
+});
+
+test("the same Borges title loops through three essays and the noodle aside leads to the first edition", () => {
+  const loop = ["egypt", "cyber-archaeology", "prophecy"];
+  for (const [i, name] of loop.entries()) {
+    const next = loop[(i + 1) % loop.length];
+    const html = text("books/" + name + ".html");
+    const phrases = [...html.matchAll(/<a class="cross" data-read href="books\/([^"]+)\.html" [^>]*>([^<]+)<\/a>/g)]
+      .filter(m => m[1] === next).map(m => m[2]);
+    assert.deepEqual(phrases, ["틀뢴, 우크바르, 오르비스 테르티우스", "Tlön, Uqbar, Orbis Tertius"]);
+  }
+  assert.ok(text("books/naengmyeon.html").includes('href="attic/broth.html"'));
+  assert.ok(text("attic/broth.html").includes("정정 전"));
 });
 
 test("static books retain dialogue, stanzas, footnotes and underlined text", () => {

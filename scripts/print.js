@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { volumes } from "./volumes.js";
 import { clippings } from "./clippings.js";
+import { phrases, threads } from "./hyperlinks.js";
 import { issues, pathToPiece, printIssues, writingIndex } from "./issues.js";
 import "../public/typography.js";
 
@@ -93,13 +94,61 @@ function source(link) {
   return url.href;
 }
 
+// Link just the chosen occurrence in each translation. Keep offsets in the
+// source text until the last moment so escaping and emphasis don't move them.
+const byKey = new Map(books.map(book => [book.slug || book.post.id, book]));
+function lookup(key) {
+  const book = byKey.get(key);
+  if (!book) throw new Error("Unknown article in hyperlinks: " + key);
+  return book;
+}
+
+const references = new Map();
+const clipping = { href: "attic/broth.html", ko: "초판", en: "First edition" };
+const linked = new Map(books.map(book => [book, new Set(
+  book.post.blocks.filter(b => b.url).map(b => source(b.url))
+)]));
+for (const [key, n, ko, en, dest] of phrases) {
+  const book = lookup(key);
+  const block = book.post.blocks[n - 1];
+  const other = dest === clipping.href ? null : lookup(dest);
+  const href = other ? path(other) : clipping.href;
+  if (!block?.ko || !block.en || block.url || other === book || linked.get(book).has(href)) {
+    throw new Error(`Invalid cross-reference ${key} #${n} → ${dest}`);
+  }
+  linked.get(book).add(href);
+  if (!references.has(block)) references.set(block, { ko: [], en: [] });
+  for (const [lang, phrase] of Object.entries({ ko, en })) {
+    const start = block[lang].indexOf(phrase);
+    const end = start + phrase.length;
+    const spans = references.get(block)[lang];
+    if (!phrase || start < 0 || spans.some(s => start < s.end && end > s.start)) {
+      throw new Error(`Missing or overlapping phrase in ${key} #${n}: ${phrase}`);
+    }
+    const hint = other ? other.post[lang === "ko" ? "title" : "titleEn"] : clipping[lang];
+    spans.push({ start, end, href, hint });
+    spans.sort((a, b) => a.start - b.start);
+  }
+}
+
 function prose(block, tag = "p") {
   const href = block.url && esc(source(block.url));
   return ["ko", "en"].map(lang => {
-    let text = "";
+    const spans = references.get(block)?.[lang] || [];
+    let text = "", offset = 0, next = 0;
     for (const [piece, wrappers] of stayTuneRuns(block, lang)) {
+      let inside = "", pos = 0;
+      while (next < spans.length && spans[next].start < offset + piece.length) {
+        const { start, end, href, hint } = spans[next++];
+        if (end > offset + piece.length) throw new Error("Link crosses emphasis boundary: " + hint);
+        inside += esc(piece.slice(pos, start - offset)) +
+          `<a class="cross" data-read href="${href}" title="${esc(hint)}">${esc(piece.slice(start - offset, end - offset))}</a>`;
+        pos = end - offset;
+      }
+      inside += esc(piece.slice(pos));
       text += wrappers.reduce((value, [tag, cls]) =>
-        `<${tag}${cls ? ' class="' + cls + '"' : ""}>${value}</${tag}>`, esc(piece));
+        `<${tag}${cls ? ' class="' + cls + '"' : ""}>${value}</${tag}>`, inside);
+      offset += piece.length;
     }
     const body = href ? `<a${href.startsWith("http") ? "" : " data-read"} href="${href}">${text || href}</a>` : text;
     return `<${tag} lang="${lang}">${body}</${tag}>`;
@@ -237,6 +286,32 @@ function nextPick(book) {
   return `<nav class="next-pick"><b>${label("추천 글", "Selected Articles")} · ${at + 1}/${picks.length}</b> ${link}</nav>\n        `;
 }
 
+const circuits = threads.map(([ko, en, keys]) => ({ heading: label(ko, en), ring: keys.map(lookup) }));
+
+// Offer the nearest neighbors in either direction on at most two threads.
+// Exclude this page, existing links in the article, and the other thread's picks.
+function detours(book) {
+  const used = new Set([path(book), ...linked.get(book)]);
+  const originalSize = used.size;
+  const rows = [];
+  for (const { heading, ring } of circuits) {
+    const i = ring.indexOf(book);
+    if (i < 0) continue;
+    const rest = ring.slice(i + 1).concat(ring.slice(0, i)).filter(b => !used.has(path(b)));
+    if (!rest.length) continue;
+    const neighbors = new Set([rest[0], rest.at(-1)]);
+    const links = [];
+    for (const b of neighbors) {
+      used.add(path(b));
+      links.push(nav(path(b), caption(b)));
+    }
+    rows.push(`<div><b><img src="assets/mosaic/hand.right.gif" width="20" height="22" alt=""> ${heading}</b> ${links.join(" · ")}</div>`);
+    if (rows.length === 2) break;
+  }
+  if (used.size - originalSize < 2) throw new Error("Add another detour for " + path(book));
+  return `<nav class="detours" aria-label="이어 읽기 / Further reading">${rows.join("\n          ")}</nav>`;
+}
+
 function page(book, index) {
   const { post, volume, line } = book;
   const scene = post.blocks[line-1];
@@ -268,6 +343,7 @@ function page(book, index) {
         <div class="running"><span>${nav("archive.html?category=" + encodeURIComponent(post.category), label(post.category,post.categoryEn))}</span>
 ${parts && "          " + parts + "\n"}        </div>
         ${post.blocks.map((b,i) => block(b,i,chapters)).join("\n        ")}
+        ${detours(book)}
         ${nextPick(book)}<div class="end">
           ${nav(path(book), label("고유 주소", "Permalink"))}
           <a href="https://blog.naver.com/algo7112/${post.id}" hreflang="ko">${label("네이버 원문 ↗", "Original on Naver ↗")}</a>
